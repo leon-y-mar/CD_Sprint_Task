@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" width="720" height="500" role="img" aria-labelledby="t d">
+  <title id="t">Orden programada</title>
+  <desc id="d">Tienda cerrada con el cartel "Abre 12:00", un reloj despertador marcando casi las 12 y una bolsa de pedido lista con su ticket confirmado.</desc>
+  <defs>
+    <style>
+      .blob{fill:#FDE9DD}.blob2{fill:#FBDCCB}.store{fill:#4F5BD5}.storeD{fill:#3F49B8}.navy{fill:#1B2559}
+      .aw-r{fill:#FF5A4A}.aw-d{fill:#C9463D}.aw-w{fill:#F7F2EE}.aw-g{fill:#DCDDF0}
+      .glass{fill:#D9DDF3}.leaf{fill:#A9AED6}.orange{fill:#F5A85A}.red{fill:#F25C4A}.redD{fill:#C9463D}
+      .white{fill:#FFFFFF}.kraft{fill:#E9B47A}.kraftD{fill:#D49A5C}.ok{fill:#2FA36B}
+      .stroke{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+
+  <!-- fondo -->
+  <path class="blob" d="M120 330c-30-70 10-150 80-180 50-22 80-70 150-80 80-12 130 30 190 40 70 12 110 70 100 140-8 55 30 90 10 140-20 50-80 70-150 70H210c-60 0-75-60-90-130z"/>
+  <circle class="blob2" cx="392" cy="58" r="18"/>
+  <path class="blob2" d="M62 316c8-10 22-6 22 6s-12 18-20 14-8-12-2-20z"/>
+  <path class="blob2" d="M640 262c8-6 20 0 18 12s-14 14-20 6-4-14 2-18z"/>
+  <g class="stroke" stroke="#D8735F" stroke-width="2.5"><path d="M104 150v18M95 159h18"/><path d="M556 400v18M547 409h18"/></g>
+  <g class="stroke" stroke="#4F5BD5" stroke-width="2.5"><circle cx="262" cy="120" r="7"/><circle cx="574" cy="384" r="7"/></g>
+
+  <!-- hojas -->
+  <path class="leaf" d="M120 446c-26-24-50-56-52-92 14 26 34 58 60 84zM126 440c-6-36 2-72 22-96-6 30-10 64-12 98zM114 446c-34-8-62-26-78-50 24 16 52 30 84 40z"/>
+  <path class="leaf" d="M606 446c24-26 44-60 44-96-12 28-30 60-54 88zM600 440c4-36-6-70-26-92 8 30 14 62 16 96zM612 446c34-10 60-30 74-56-22 18-50 34-80 46z"/>
+
+  <!-- tienda -->
+  <rect class="store" x="218" y="262" width="276" height="176"/>
+  <rect class="storeD" x="218" y="262" width="276" height="10"/>
+  <!-- toldo -->
+  <path class="aw-g" d="M206 236h300v30H206z"/>
+  <path class="aw-w" d="M222 172h268l16 64H206z"/>
+  <path class="aw-r" d="M222 172h40l-6 64h-50zM302 172h40l2 64h-50zM382 172h40l10 64h-50zM462 172h28l16 64h-34z"/>
+  <path class="aw-d" d="M206 236h50v24c0 8-50 8-50 0zM294 236h50v24c0 8-50 8-50 0zM382 236h50v24c0 8-50 8-50 0zM472 236h34v24c0 8-34 8-34 0z"/>
+  <path class="aw-w" d="M256 236h38v24c0 8-38 8-38 0zM344 236h38v24c0 8-38 8-38 0zM432 236h40v24c0 8-40 8-40 0z"/>
+  <!-- ventanas -->
+  <path class="navy" d="M232 344v-30a32 32 0 0 1 64 0v30z"/>
+  <path class="glass" d="M238 340v-26a26 26 0 0 1 52 0v26z"/>
+  <path class="white" opacity=".55" d="M246 336l30-40 6 6-30 34z"/>
+  <path class="navy" d="M416 344v-30a32 32 0 0 1 64 0v30z"/>
+  <path class="glass" d="M422 340v-26a26 26 0 0 1 52 0v26z"/>
+  <!-- puerta con persiana a media altura (cerrada) -->
+  <rect class="navy" x="310" y="290" width="92" height="148"/>
+  <rect class="glass" x="318" y="298" width="76" height="60"/>
+  <g fill="#B9BEE0"><rect x="318" y="298" width="76" height="8"/><rect x="318" y="310" width="76" height="8"/><rect x="318" y="322" width="76" height="8"/></g>
+  <circle class="orange" cx="386" cy="396" r="5"/>
+  <!-- cartel colgante -->
+  <path class="stroke" stroke="#1B2559" stroke-width="2.5" d="M338 284l18-14 18 14"/>
+  <rect class="white" x="322" y="332" width="68" height="40" rx="6" transform="rotate(-4 356 352)"/>
+  <g transform="rotate(-4 356 352)" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <text x="356" y="348" font-size="10" font-weight="700" fill="#C9463D" letter-spacing="1">ABRE</text>
+    <text x="356" y="365" font-size="15" font-weight="700" fill="#1B2559">12:00</text>
+  </g>
+  <path class="stroke" stroke="#1B2559" stroke-width="2" d="M338 284l-14 50M374 284l14 46"/>
+  <!-- base -->
+  <rect class="navy" x="206" y="436" width="300" height="10" rx="2"/>
+  <rect fill="#3A4486" x="190" y="446" width="332" height="10" rx="5"/>
+  <ellipse fill="#E8E2F3" cx="356" cy="468" rx="210" ry="8"/>
+
+  <!-- burbuja de notificación (campana) -->
+  <g transform="translate(-40 -16)"><path class="orange" d="M162 208a30 30 0 1 1 14 26l-18 8 6-16a30 30 0 0 1-2-18z"/>
+  <path class="white" d="M180 197a10 10 0 0 1 10 10v8l4 5h-28l4-5v-8a10 10 0 0 1 10-10z"/>
+  <circle class="white" cx="180" cy="224" r="3.5"/>
+  <circle class="red" cx="194" cy="193" r="5"/></g>
+
+  <!-- bolsa del pedido con ticket -->
+  <path class="kraftD" d="M126 352h86l-6 96h-74z"/>
+  <path class="kraft" d="M120 352h80l-4 96h-72z"/>
+  <path class="stroke" stroke="#8C5A2B" stroke-width="3" d="M142 352v-12a18 18 0 0 1 36 0v12"/>
+  <rect class="red" x="120" y="372" width="80" height="12"/>
+  <rect class="white" x="136" y="392" width="48" height="44" rx="4" transform="rotate(6 160 414)"/>
+  <g transform="rotate(6 160 414)">
+    <rect fill="#DCDDF0" x="144" y="400" width="32" height="4" rx="2"/>
+    <rect fill="#DCDDF0" x="144" y="408" width="22" height="4" rx="2"/>
+    <circle class="ok" cx="168" cy="424" r="8"/>
+    <path class="stroke" stroke="#fff" stroke-width="2.5" d="M164 424l3 3 5-6"/>
+  </g>
+
+  <!-- reloj despertador (reemplaza el pin) -->
+  <g>
+    <circle class="redD" cx="482" cy="262" r="24"/>
+    <circle class="redD" cx="590" cy="262" r="24"/>
+    <path class="stroke" stroke="#1B2559" stroke-width="5" d="M496 250l-10-10M576 250l10-10"/>
+    <rect class="navy" x="533" y="238" width="10" height="16" rx="3"/>
+    <path class="stroke" stroke="#1B2559" stroke-width="6" d="M494 392l-14 20M582 392l14 20"/>
+    <circle class="redD" cx="542" cy="324" r="78"/>
+    <circle class="red" cx="536" cy="322" r="76"/>
+    <circle class="white" cx="536" cy="322" r="58"/>
+    <g class="stroke" stroke="#1B2559" stroke-width="4">
+      <path d="M536 270v10M536 364v10M484 322h10M578 322h10"/>
+    </g>
+    <g class="stroke" stroke="#A9AED6" stroke-width="3">
+      <path d="M562 277l-4 7M581 296l-7 4M581 348l-7-4M562 367l-4-7M510 367l4-7M491 348l7-4M491 296l7 4M510 277l4 7"/>
+    </g>
+    <!-- 11:55: horario casi en 12, minutero en 11 -->
+    <path class="stroke" stroke="#1B2559" stroke-width="7" d="M536 322l-3-30"/>
+    <path class="stroke" stroke="#4F5BD5" stroke-width="5" d="M536 322l-22-38"/>
+    <circle class="navy" cx="536" cy="322" r="7"/>
+    <circle class="orange" cx="536" cy="322" r="3"/>
+  </g>
+</svg>
