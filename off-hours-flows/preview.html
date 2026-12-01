@@ -1,0 +1,790 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedido antes de la apertura</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: tablero de trabajo con pestañas (hash), contenido a 1100px; las propuestas se exploran como stepper + mock de teléfono */
+:root{
+  --bg:#F3F4F1; --surface:#FFFFFF; --sunk:#E8EAE5; --line:#D4D8D0;
+  --ink:#15201B; --muted:#5A665F; --accent:#2F49C9; --accent-soft:#E3E8FB;
+  --ok:#1C7A4A; --ok-soft:#DDF1E5; --warn:#A55A00; --warn-soft:#FCEBD3; --err:#B3261E; --err-soft:#FADCD9; --edge:#6A43B8; --edge-soft:#ECE4FA;
+  --phone:#FFFFFF; --phone-ink:#15201B; --phone-line:#E3E5E0; --brand:#D7262E;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111613; --surface:#1A201C; --sunk:#232A25; --line:#333C36;
+  --ink:#E8ECE7; --muted:#9BA69F; --accent:#8EA2FF; --accent-soft:#232C52;
+  --ok:#6FD39C; --ok-soft:#173526; --warn:#F2B25E; --warn-soft:#3A2A12; --err:#FF8A80; --err-soft:#3D1A18; --edge:#C3A6FF; --edge-soft:#2D2442;
+  --phone:#FFFFFF; --phone-ink:#15201B; --phone-line:#E3E5E0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111613; --surface:#1A201C; --sunk:#232A25; --line:#333C36;
+  --ink:#E8ECE7; --muted:#9BA69F; --accent:#8EA2FF; --accent-soft:#232C52;
+  --ok:#6FD39C; --ok-soft:#173526; --warn:#F2B25E; --warn-soft:#3A2A12; --err:#FF8A80; --err-soft:#3D1A18; --edge:#C3A6FF; --edge-soft:#2D2442;
+  --phone:#FFFFFF; --phone-ink:#15201B; --phone-line:#E3E5E0; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body);}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 64px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(28px,4.4vw,44px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:26px;font-weight:700}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.mono{font-family:var(--f-mono);font-size:.86em}
+.muted{color:var(--muted)}
+.eyebrow{font:600 11px/1 var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:12px}
+.lede{max-width:68ch;color:var(--muted);font-size:16px}
+
+/* Header */
+header.top{display:flex;flex-direction:column;gap:14px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.clockline{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sign{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1.5px solid var(--ink);border-radius:6px;font:500 13px var(--f-mono)}
+.sign b{color:var(--err)}
+.ca-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ca{font:500 12px var(--f-mono);padding:3px 8px;border-radius:999px;background:var(--sunk);color:var(--ink);border:1px solid var(--line);cursor:help}
+
+/* Tabs */
+nav.tabs{position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;background:var(--bg);display:flex;gap:4px;overflow-x:auto;padding:10px 0;margin-bottom:20px;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--bg)}
+nav.tabs a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;padding:8px 12px;border-radius:8px}
+nav.tabs a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+nav.tabs a:hover:not([aria-current="page"]){background:var(--sunk);color:var(--ink)}
+section.view{display:flex;flex-direction:column;gap:28px}
+
+/* Generic */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.tag{display:inline-flex;align-items:center;gap:5px;font:600 11px/1 var(--f-body);letter-spacing:.04em;text-transform:uppercase;padding:4px 7px;border-radius:5px}
+.t-happy{background:var(--ok-soft);color:var(--ok)}
+.t-unhappy{background:var(--err-soft);color:var(--err)}
+.t-edge{background:var(--edge-soft);color:var(--edge)}
+.t-warn{background:var(--warn-soft);color:var(--warn)}
+.t-acc{background:var(--accent-soft);color:var(--accent)}
+ul.clean{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.scroll-x{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;background:var(--sunk);position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+.yes{color:var(--ok);font-weight:600}.no{color:var(--err);font-weight:600}.part{color:var(--warn);font-weight:600}
+
+/* Reference */
+.ref-strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.ref-strip figure{margin:0;flex:0 0 190px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
+.ref-strip img{border-radius:10px;border:1px solid var(--line);background:#fff;width:100%}
+.ref-strip figcaption{font-size:13px;color:var(--muted)}
+.ref-strip figcaption b{color:var(--ink);display:block;font-size:13.5px}
+.finding{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.finding:first-child{border-top:0;padding-top:0}
+.sev{font:500 11px var(--f-mono);padding:3px 6px;border-radius:4px;white-space:nowrap}
+
+/* Benchmark */
+.bm-group{display:flex;flex-direction:column;gap:12px}
+.bm-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.bm{flex:0 0 200px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;margin:0}
+.bm img{border-radius:10px;border:1px solid var(--line);width:100%;aspect-ratio:300/600;object-fit:cover;object-position:top;background:#fff}
+.bm .app{font-weight:600;font-size:14px}
+.bm p{font-size:13px;color:var(--muted)}
+.bm .uses{display:flex;gap:4px;flex-wrap:wrap}
+.takeaway{border-left:3px solid var(--accent);padding:2px 0 2px 12px;max-width:80ch}
+
+/* Proposals */
+.prop-switch{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.prop-btn{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface)}
+.prop-btn[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.prop-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.prop-btn .pid{font:500 12px var(--f-mono);color:var(--accent)}
+.prop-btn .pn{font:700 17px var(--f-display)}
+.prop-btn .ps{font-size:13px;color:var(--muted)}
+.explorer{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+@media (max-width:820px){.explorer{grid-template-columns:minmax(0,1fr)}.phone-col{order:-1;justify-self:center}}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.step{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 12px;border-radius:10px;border:1px solid transparent;width:100%}
+.step:hover{background:var(--sunk)}
+.step[aria-current="step"]{background:var(--surface);border-color:var(--line)}
+.step:focus-visible{outline:2px solid var(--accent)}
+.step .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:500 12px var(--f-mono);background:var(--sunk);color:var(--ink)}
+.step[data-k="unhappy"] .n{background:var(--err-soft);color:var(--err)}
+.step[aria-current="step"] .n{background:var(--ink);color:var(--bg)}
+.step[data-k="unhappy"][aria-current="step"] .n{background:var(--err);color:#fff}
+.step .st{font-weight:600;font-size:14px}
+.step .sd{font-size:13px;color:var(--muted)}
+.step-detail{margin-top:14px}
+.step-detail .cas{display:flex;gap:6px;flex-wrap:wrap}
+.phone-col{position:sticky;top:calc(env(safe-area-inset-top, 0px) + 70px);display:flex;flex-direction:column;gap:10px;align-items:center}
+.pager{display:flex;gap:8px}
+.btn{all:unset;cursor:pointer;font-weight:600;font-size:13px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn:hover{background:var(--sunk)}
+.btn:focus-visible{outline:2px solid var(--accent)}
+.btn[disabled]{opacity:.4;cursor:default}
+
+/* Phone mock (siempre claro: representa la app) */
+.phone{width:280px;max-width:100%;height:560px;border-radius:34px;border:8px solid #1E2420;background:var(--phone);color:var(--phone-ink);position:relative;overflow:hidden;font-size:12px;line-height:1.4;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.ph-status{display:flex;justify-content:space-between;padding:8px 18px 4px;font:600 11px var(--f-body)}
+.ph-body{position:absolute;inset:26px 0 0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:6px 12px 14px}
+.ph-bar{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;padding:2px 0 6px;border-bottom:1px solid var(--phone-line)}
+.ph-bar::before{content:"←";font-weight:400}
+.ph-store{background:var(--brand);color:#fff;border-radius:10px;padding:10px}
+.ph-store b{display:block;font-size:13px}
+.ph-store span{font-size:11px;opacity:.95}
+.ph-banner{border-radius:8px;padding:8px 9px;font-size:11.5px;display:flex;gap:7px;align-items:flex-start}
+.ph-banner i{font-style:normal;font-weight:700}
+.b-info{background:#E8ECFB;color:#1F2E7A}.b-ok{background:#DDF1E5;color:#155A37}.b-warn{background:#FCEBD3;color:#7A4300}.b-err{background:#FADCD9;color:#8C1D17}.b-dark{background:#1E2420;color:#fff}
+.ph-prod{display:grid;grid-template-columns:40px 1fr auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--phone-line)}
+.ph-prod .im{width:40px;height:40px;border-radius:8px;background:repeating-linear-gradient(45deg,#F1E3D2,#F1E3D2 6px,#EAD8C2 6px,#EAD8C2 12px)}
+.ph-prod .nm{font-weight:600}
+.ph-prod .nt{font-size:10.5px;color:#5A665F}
+.ph-prod.off{opacity:.55}.ph-prod.off .nm{text-decoration:line-through}
+.ph-big{height:110px;border-radius:10px;background:repeating-linear-gradient(45deg,#F1E3D2,#F1E3D2 8px,#EAD8C2 8px,#EAD8C2 16px)}
+.ph-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--phone-line)}
+.ph-row span:first-child{color:#5A665F}
+.ph-row span:last-child{font-weight:600;text-align:right}
+.ph-row .lnk{color:#2F49C9}
+.ph-opts{display:flex;flex-direction:column;gap:4px}
+.ph-opts .ot{font-weight:600;margin-bottom:2px}
+.ph-opt{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;border:1px solid var(--phone-line);border-radius:8px}
+.ph-opt::before{content:"";flex:0 0 12px;height:12px;border-radius:50%;border:1.5px solid #8A938D;margin-top:1px}
+.ph-opt.on{border-color:#15201B}.ph-opt.on::before{border:4px solid #15201B}
+.ph-opt.dis{opacity:.45}
+.ph-opt small{display:block;color:#5A665F;font-size:10.5px}
+.ph-cta{background:var(--brand);color:#fff;text-align:center;font-weight:600;border-radius:9px;padding:10px}
+.ph-cta.ghost{background:transparent;color:#15201B;border:1px solid #15201B}
+.ph-cta.off{background:#D6D9D4;color:#7C847F}
+.ph-note{font-size:10.5px;color:#5A665F}
+.ph-total{display:flex;justify-content:space-between;font-weight:700;font-size:14px;padding:4px 0}
+.ph-hero{text-align:center;padding:14px 6px 6px;display:flex;flex-direction:column;gap:4px;align-items:center}
+.ph-hero .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:700}
+.ph-hero b{font-size:15px}
+.ph-hero span{color:#5A665F;font-size:11.5px}
+.ic-ok{background:#DDF1E5;color:#155A37}.ic-info{background:#E8ECFB;color:#1F2E7A}.ic-err{background:#FADCD9;color:#8C1D17}.ic-warn{background:#FCEBD3;color:#7A4300}
+.ph-track{display:flex;flex-direction:column;gap:0;padding:4px 0}
+.ph-track div{display:grid;grid-template-columns:14px 1fr;gap:8px;align-items:center;color:#8A938D;padding:4px 0;position:relative}
+.ph-track div::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid #C5CAC4;background:#fff}
+.ph-track div.done{color:#15201B}.ph-track div.done::before{background:#1C7A4A;border-color:#1C7A4A}
+.ph-track div.now{color:#15201B;font-weight:600}.ph-track div.now::before{background:#2F49C9;border-color:#2F49C9;box-shadow:0 0 0 3px #E3E8FB}
+.ph-track div.fail{color:#8C1D17;font-weight:600}.ph-track div.fail::before{background:#B3261E;border-color:#B3261E}
+.ph-overlay{position:absolute;inset:0;background:rgba(21,32,27,.55);display:flex;align-items:center;justify-content:center;padding:14px}
+.ph-overlay.bottom{align-items:flex-end;padding:0}
+.ph-modal{background:#fff;border-radius:14px;padding:16px 14px;display:flex;flex-direction:column;gap:8px;text-align:center}
+.ph-modal b{font-size:14px}
+.ph-sheet{background:#fff;border-radius:16px 16px 0 0;padding:14px 12px 16px;display:flex;flex-direction:column;gap:6px;width:100%}
+.ph-sheet b{font-size:14px}
+.ph-lock{position:absolute;inset:0;background:linear-gradient(160deg,#2A3A33,#121815);color:#fff;display:flex;flex-direction:column;align-items:center;padding:40px 12px 0;gap:6px}
+.ph-lock .tm{font:700 54px/1 var(--f-display)}
+.ph-lock .dt{font-size:12px;opacity:.8}
+.ph-push{margin-top:auto;margin-bottom:60px;width:100%;background:rgba(255,255,255,.92);color:#15201B;border-radius:14px;padding:10px;display:grid;grid-template-columns:28px 1fr;gap:8px}
+.ph-push .lg{width:28px;height:28px;border-radius:7px;background:var(--brand)}
+.ph-push b{display:block;font-size:12px}
+.ph-push small{font-size:10px;color:#5A665F}
+.ph-push p{font-size:11.5px}
+.ph-chip{align-self:flex-start;border:1px solid #15201B;border-radius:999px;padding:4px 10px;font-weight:600;font-size:11px}
+.ph-slot{display:flex;justify-content:space-between;padding:8px;border:1px solid var(--phone-line);border-radius:8px}
+.ph-slot.on{border-color:#15201B;box-shadow:inset 0 0 0 1px #15201B}
+.ph-slot.dis{opacity:.45}
+.ph-slot small{color:#5A665F}
+.ph-tabbar{margin-top:auto;display:flex;justify-content:space-around;border-top:1px solid var(--phone-line);padding-top:6px;font-size:10px;color:#5A665F}
+
+/* State machine */
+.states{display:flex;flex-direction:column;gap:14px}
+.lane{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.st-node{font:500 12.5px var(--f-mono);padding:6px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface)}
+.st-node.k-new{border-color:var(--accent);color:var(--accent)}
+.st-node.k-ok{border-color:var(--ok);color:var(--ok)}
+.st-node.k-err{border-color:var(--err);color:var(--err)}
+.arrow{color:var(--muted);font-family:var(--f-mono)}
+
+/* Cases */
+.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fchip{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.fchip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fchip:focus-visible{outline:2px solid var(--accent)}
+.cases{display:flex;flex-direction:column;gap:10px}
+details.case{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+details.case summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:14px 16px}
+details.case summary::-webkit-details-marker{display:none}
+details.case summary .cid{font:500 12px var(--f-mono);color:var(--muted)}
+details.case summary .ct{font-weight:600}
+details.case summary .chev{color:var(--muted);transition:transform .15s}
+details.case[open] summary .chev{transform:rotate(90deg)}
+.case-body{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px}
+.case-body .trig{font-size:14px;color:var(--muted)}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.res{grid-template-columns:minmax(0,1fr)}}
+.res > div{background:var(--sunk);border-radius:10px;padding:10px 12px;font-size:13.5px;display:flex;flex-direction:column;gap:4px}
+.res .rh{font:500 11.5px var(--f-mono);color:var(--accent)}
+.common{font-size:13.5px;background:var(--accent-soft);border-radius:10px;padding:10px 12px}
+.copy{font-size:13.5px;border:1px dashed var(--line);border-radius:10px;padding:10px 12px}
+.copy b{font-weight:600}
+
+/* Compare */
+.score{display:grid;grid-template-columns:repeat(5,10px);gap:3px}
+.score i{height:10px;border-radius:2px;background:var(--sunk);border:1px solid var(--line)}
+.score i.f{background:var(--accent);border-color:var(--accent)}
+td .why{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+.sum-row td{font-weight:700;background:var(--sunk)}
+.reco{border:2px solid var(--accent);border-radius:14px;padding:20px;background:var(--surface);display:flex;flex-direction:column;gap:12px}
+.phase{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.phase .pn{font:500 12px var(--f-mono);padding:4px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+ol.q{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media (max-width:600px){#caChips .cat{display:none}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">HU · CDSP multimarca · Delivery y Recojo en tienda</div>
+    <h1>Pedido antes de la apertura</h1>
+    <p class="lede">Tres flujos para que el cliente agregue al carrito y pague con la tienda cerrada, y que el pedido entre a cocina automáticamente cuando la tienda abre. Parte de la solución actual de KFC y de un benchmark en Mobbin; cada propuesta se puede recorrer pantalla por pantalla y comparar contra 20 casuísticas.</p>
+    <div class="clockline">
+      <span class="sign">Ahora <b>09:40</b> · Tienda San Isidro · abre <b>12:00</b></span>
+      <span class="muted" style="font-size:13px">Escenario de ejemplo usado en todos los mocks.</span>
+    </div>
+    <div class="ca-chips" id="caChips"></div>
+  </header>
+
+  <nav class="tabs" aria-label="Secciones">
+    <a href="#referencia">1 · Referencia KFC</a>
+    <a href="#benchmark">2 · Benchmark</a>
+    <a href="#propuestas">3 · Propuestas</a>
+    <a href="#casos">4 · Casuísticas</a>
+    <a href="#comparar">5 · Comparar</a>
+  </nav>
+
+  <!-- 1 REFERENCIA -->
+  <section class="view" id="v-referencia">
+    <div class="stack">
+      <div class="eyebrow">Cómo lo resolvió otra marca</div>
+      <h2>KFC: “Planifica tu pedido” guarda el carrito, pero no deja pagar</h2>
+      <p class="lede">El flujo de KFC (Figma, Delivery y Recojo) permite agregar productos con la tienda cerrada, bloquea el checkout y envía un push al abrir para que el cliente termine la compra. Resuelve la mitad “agregar al carrito” de la HU. La mitad “pagar antes e inyectar al abrir” no existe.</p>
+    </div>
+    <div class="ref-strip" id="refStrip"></div>
+
+    <div class="grid2">
+      <div class="card stack">
+        <h3>Reglas definidas en el archivo</h3>
+        <ul class="clean">
+          <li><b>Modal</b> al entrar a un producto (home, PDP o promos) fuera de horario. CTA “Planificar pedido”.</li>
+          <li><b>Carrito</b>: banner “¡Pedido guardado!” con el horario. Se puede editar o quitar productos, pero no continuar al checkout.</li>
+          <li>El banner cambia si el cliente tiene el push desactivado: CTA “Notificar” abre los ajustes del sistema.</li>
+          <li><b>Push al abrir</b>: solo si hay productos en el carrito, y no si alguno quedó no disponible. Se envía cada vez que abre la tienda y respeta el horario de delivery o de recojo.</li>
+        </ul>
+      </div>
+      <div class="card stack">
+        <h3>Cobertura de la HU</h3>
+        <div class="scroll-x" style="border:0">
+          <table id="refCoverage"><thead><tr><th>CA</th><th>Estado</th><th>Por qué</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:12px">Hallazgos para llevar a las propuestas</h3>
+      <div id="refFindings"></div>
+    </div>
+  </section>
+
+  <!-- 2 BENCHMARK -->
+  <section class="view" id="v-benchmark" hidden>
+    <div class="stack">
+      <div class="eyebrow">Mobbin · iOS · 18 pantallas de 13 apps</div>
+      <h2>Qué hacen las apps de delivery cuando la tienda está cerrada</h2>
+      <p class="lede">Cinco patrones aparecen una y otra vez. Cada tarjeta indica qué propuesta lo toma. Las imágenes enlazan a la pantalla original en Mobbin.</p>
+    </div>
+    <div id="bmGroups" class="stack" style="gap:32px"></div>
+  </section>
+
+  <!-- 3 PROPUESTAS -->
+  <section class="view" id="v-propuestas" hidden>
+    <div class="stack">
+      <div class="eyebrow">Explorar</div>
+      <h2>Tres formas de vender antes de abrir</h2>
+      <p class="lede">Las tres cumplen los 7 CA. Cambian en tres decisiones: cuándo se cobra, si el cliente elige una hora y qué pasa cuando algo se agota. Elige una propuesta y recorre sus pantallas; los pasos en rojo son ramas unhappy.</p>
+    </div>
+    <div class="prop-switch" id="propSwitch" role="group" aria-label="Propuesta"></div>
+    <div class="card stack" id="propSummary"></div>
+    <div class="explorer">
+      <div>
+        <div class="card stack" id="stepDetail" style="margin-bottom:14px"></div>
+        <ol class="steps" id="steps"></ol>
+      </div>
+      <div class="phone-col">
+        <div class="phone" id="phone" aria-live="polite"></div>
+        <div class="pager">
+          <button class="btn" id="prevBtn" type="button">← Anterior</button>
+          <button class="btn" id="nextBtn" type="button">Siguiente →</button>
+        </div>
+        <div class="muted" style="font-size:12px">También con ← → del teclado</div>
+      </div>
+    </div>
+
+    <div class="card stack">
+      <h3>Estados del pedido (comunes a las tres)</h3>
+      <p class="muted" style="font-size:14px">Nuevo estado para CA2 y CA6: <span class="mono">Programado</span>. La inyección es un evento del sistema, no una pantalla.</p>
+      <div class="states">
+        <div class="lane"><span class="st-node">Carrito guardado</span><span class="arrow">→</span><span class="st-node k-new">Programado · pendiente de apertura</span><span class="arrow">→ apertura →</span><span class="st-node k-new">Enviando a tienda</span><span class="arrow">→</span><span class="st-node k-ok">Recibido / En preparación</span><span class="arrow">→</span><span class="st-node">En camino · Listo para recoger</span><span class="arrow">→</span><span class="st-node">Entregado</span></div>
+        <div class="lane"><span class="st-node k-new">Programado</span><span class="arrow">→ cliente cancela →</span><span class="st-node k-err">Cancelado · reembolso o reserva liberada</span></div>
+        <div class="lane"><span class="st-node k-new">Enviando a tienda</span><span class="arrow">→ falla / sin stock / tienda no abre →</span><span class="st-node k-err">Reintentos</span><span class="arrow">→ agota tolerancia →</span><span class="st-node k-err">Anulado · devolución + reversión de estrellas</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 CASOS -->
+  <section class="view" id="v-casos" hidden>
+    <div class="stack">
+      <div class="eyebrow">Happy, unhappy y bordes</div>
+      <h2>Casuísticas y cómo las resuelve cada propuesta</h2>
+      <p class="lede">Incluye las dos preguntas abiertas de la HU: producto no disponible al abrir cuando i) solo estaba en el carrito, ii) el pedido ya estaba pagado. Abre un caso para ver la respuesta por propuesta y el mensaje sugerido.</p>
+    </div>
+    <div class="filters" id="caseFilters"></div>
+    <div class="cases" id="cases"></div>
+  </section>
+
+  <!-- 5 COMPARAR -->
+  <section class="view" id="v-comparar" hidden>
+    <div class="stack">
+      <div class="eyebrow">Decidir</div>
+      <h2>Comparación y recomendación</h2>
+      <p class="lede">Puntaje de 1 a 5, donde 5 es mejor; esfuerzo, riesgo y dependencias están invertidos (5 = menos). El total ponderado da peso doble a lo que define un primer lanzamiento: simplicidad, esfuerzo y dependencias. Sin ponderar gana P3; ponderado gana la opción recomendada (P1+). La columna P1+ es la recomendación de abajo. Son estimaciones de diseño para discutir con producto, tecnología y pagos, no mediciones.</p>
+    </div>
+    <div class="scroll-x"><table id="cmpTable"></table></div>
+    <div class="scroll-x"><table id="caTable"></table></div>
+    <div class="reco">
+      <div class="eyebrow">Recomendación</div>
+      <h3>Lanzar P1 con la preferencia “si se agota” de P2, y evolucionar por fases</h3>
+      <div class="phase"><span class="pn">Fase 1</span><p><b>P1 + preferencia simple.</b> Reusa el checkout actual con cobro inmediato, agrega el estado Programado y la inyección a la apertura. Del P2 toma solo la pregunta “si un producto se agota: quitarlo y devolver / cancelar todo”, que evita cancelar un pedido completo por una bebida. Es la ruta más corta que cumple los 7 CA.</p></div>
+      <div class="phase"><span class="pn">Fase 2</span><p><b>Reserva en vez de cobro (P2)</b> para tarjetas, si la pasarela de pagos soporta preautorización y captura parcial. Elimina la mayoría de reembolsos y reversiones de estrellas, que es donde CA7 se vuelve caro.</p></div>
+      <div class="phase"><span class="pn">Fase 3</span><p><b>Franjas (P3)</b> cuando entre al alcance “programar para otro día” o cuando la data muestre picos de cocina a la hora de apertura.</p></div>
+      <p class="muted" style="font-size:14px">P3 tiene el mejor puntaje simple porque resuelve capacidad y escala. Por qué no P3 de entrada: resuelve muy bien la capacidad, pero agrega una decisión (la franja) que la HU no pide y requiere cupos por tienda. Por qué no P2 de entrada: depende de una capacidad de la pasarela que aún no está confirmada.</p>
+    </div>
+    <div class="card stack">
+      <h3>Preguntas para validar con negocio antes de diseñar en alta</h3>
+      <ol class="q" id="questions"></ol>
+    </div>
+  </section>
+
+  <footer>
+    Fuentes: archivo de Figma “Agregar fuera de Horario” (secciones “Alerta y permitir agregar productos fuera de horario” y “Aviso de apertura”); Mobbin, búsquedas iOS de cierre de tienda, pedidos programados, seguimiento y productos agotados (diciembre 2026). Los mocks son wireframes de baja fidelidad con datos de ejemplo.
+  </footer>
+</div>
+
+<script>
+const CA = {
+  CA1:"Añadir al carrito con tienda cerrada", CA2:"Compra con tienda cerrada → estado programado", CA3:"Mensaje con horario en carrito, checkout y confirmación",
+  CA4:"Inyección automática al abrir", CA5:"Notificación de pedido en proceso", CA6:"Seguimiento: programado → en preparación", CA7:"Falla de inyección: anulación, devolución y reversión de estrellas"
+};
+document.getElementById('caChips').innerHTML = Object.entries(CA).map(([k,v])=>`<span class="ca" title="${v}">${k}<span class="cat"> · ${v}</span></span>`).join('');
+
+/* ---------- REFERENCIA ---------- */
+const refShots = [
+  ["kfc-home","Home fuera de horario","Sin señal de que la tienda está cerrada hasta tocar un producto."],
+  ["kfc-modal","Modal “¡Aprovecha y planifica tu pedido!”","Horario genérico (12pm a 11pm) y CTA “Planificar pedido”."],
+  ["kfc-pdp","PDP","Se puede “Agregar al pedido”, pero también se muestra “Ir a pagar (S/27.90)”."],
+  ["kfc-cart-push","Carrito con push activo","Banner “¡Pedido guardado!”. Continuar deshabilitado."],
+  ["kfc-cart-nopush","Carrito sin push","Mismo banner con CTA “Notificar”."],
+  ["kfc-settings","Ajustes del sistema","Deep link a las notificaciones de la app."],
+  ["kfc-push","Push de apertura","“¡Giancarlo, ya abrimos! Tienes productos esperándote en tu carrito.”"],
+  ["kfc-cart-open","Carrito con tienda abierta","Continuar se habilita. El cliente recién paga aquí."]
+];
+document.getElementById('refStrip').innerHTML = refShots.map(([f,t,d])=>`<figure><img src="img/${f}.jpg" alt="KFC: ${t}" loading="lazy"><figcaption><b>${t}</b>${d}</figcaption></figure>`).join('');
+const refCov = [
+  ["CA1","yes","Sí","Agrega al carrito con el modal y el PDP."],
+  ["CA2","no","No","El checkout está bloqueado. No hay pago anticipado."],
+  ["CA3","part","Parcial","Hay mensaje en modal y carrito. No hay checkout ni confirmación fuera de horario."],
+  ["CA4","no","No","No hay pedido que inyectar; el cliente compra después de abrir."],
+  ["CA5","part","Parcial","Push de “ya abrimos”, no de “tu pedido está en preparación”."],
+  ["CA6","no","No","No existe el estado programado."],
+  ["CA7","no","No","No hay pago, así que no hay anulación ni devolución."]
+];
+document.querySelector('#refCoverage tbody').innerHTML = refCov.map(r=>`<tr><td class="mono">${r[0]}</td><td class="${r[1]}">${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+const refFind = [
+  ["err","Brecha","Resuelve “guardar para después”, no “pedido anticipado”. La HU pide ambos caminos: esperar y pedir al abrir, o pagar ahora. Las tres propuestas conservan el camino de KFC como opción secundaria."],
+  ["err","Inconsistencia","El PDP muestra “Ir a pagar (S/27.90)” con la tienda cerrada, mientras el carrito bloquea “Continuar”. El cliente llega a un callejón sin salida."],
+  ["warn","Fricción","El modal aparece cada vez que se entra a un producto. Mejor un banner persistente y, si se usa modal, una vez por sesión y tienda."],
+  ["warn","Claridad","“Atendemos de 12pm a 11pm” es el horario general. La HU pide la hora de apertura de esa tienda y cuándo se atenderá el pedido (ej. “entregamos entre 12:30 y 12:50”)."],
+  ["warn","Accesibilidad","“Continuar” deshabilitado no explica por qué junto al botón; el motivo está en un banner al otro extremo de la pantalla."],
+  ["ok","Reusar","El banner que cambia según el permiso de push y el deep link a ajustes. Se mantiene en las tres propuestas para CA5."],
+  ["ok","Reusar","Respetar horarios distintos de delivery y recojo para el push de apertura."],
+  ["warn","Ajustar","KFC no envía el push si algún producto quedó no disponible. Eso deja sin aviso justo al cliente que más lo necesita. Proponemos enviarlo con el faltante mencionado y omitirlo solo si todo el carrito quedó agotado."]
+];
+const sevCls={err:"t-unhappy",warn:"t-warn",ok:"t-happy"};
+document.getElementById('refFindings').innerHTML = refFind.map(([s,l,t])=>`<div class="finding"><span class="sev tag ${sevCls[s]}">${l}</span><p>${t}</p></div>`).join('');
+
+/* ---------- BENCHMARK ---------- */
+const MB = "https://mobbin.com/";
+const bm = [
+  {g:"A · Avisar el cierre y ofrecer dos caminos", take:"Todas dicen cuándo abre la tienda y ofrecen una acción, nunca un bloqueo. Zomato separa “Avísame” de “Programar para más tarde”: son exactamente los dos caminos que pide la HU.", items:[
+    ["mb-zomato-notify","Zomato","“Notify me” y “Schedule for later” lado a lado.","screens/4e16b8b7-1ab9-4db9-9c0e-4d02c09425e2",["P1","P2"]],
+    ["mb-chopt-closed","CHOPT","Sheet “This location is closed · Opens tomorrow at 10:30am” con “Schedule an order”.","screens/fdce8ba5-1af6-44df-bcad-6e23a644d6f6",["P2"]],
+    ["mb-ubereats-unavailable","Uber Eats","Tienda no disponible: “Schedule order” o ver tienda, más alternativas similares.","screens/e0f35c2d-a1be-4dd9-9aaf-61e727c876e9",["P2"]],
+    ["mb-grab-later","Grab","“Closed · Order for 10 Jun, 10:30 AM or later” y salida directa “Order for later”.","screens/74d89bcf-3327-4d98-9903-db5d8103e89f",["P3"]],
+    ["mb-chickfila-opens","Chick-fil-A","Fila deshabilitada con “Delivery opens at 10:30 AM PDT”.","screens/534cde67-1ba8-4d4a-8ad1-ec519175f82c",["P1"]]
+  ]},
+  {g:"B · La hora de apertura vive en la tienda y en el carrito", take:"El dato “abre a las X” no está en un modal: está en el header de la tienda y en el carrito, siempre visible. Es lo que pide CA3.", items:[
+    ["mb-wolt-cart-opens","Wolt","Carrito: “Opens at 11.30” con CTA “Schedule order”.","screens/72d5d77e-54d1-442e-ab1f-d393ac5cfd15",["P1","P2"]],
+    ["mb-wolt-closed-store","Wolt","Tienda: “Closed · Opens at 10.00” y selector “Today at 12.00 PM”.","flows/99260064-42a6-4669-92be-acac8c5ce573",["P3"]],
+    ["mb-naturalai-pickup","Natural AI","Banner “Restaurant closed · Selected pickup time: Apr 7th at 9:45”.","screens/18228735-8d3b-4f30-ad84-0a65473328aa",["P3"]]
+  ]},
+  {g:"C · Elegir franja", take:"Primera opción preseleccionada, franjas de 30 min y franjas sin cupo deshabilitadas. Grab incluso cambia el costo por franja: la franja sirve para repartir demanda.", items:[
+    ["mb-wolt-schedule","Wolt","“When? Standard / Schedule” con picker de día y hora.","flows/99260064-42a6-4669-92be-acac8c5ce573",["P3"]],
+    ["mb-grab-slots","Grab","Días en tabs y franjas de 30 min con precio de envío.","flows/94d12553-73cf-4d2d-8196-a24d12f27ffb",["P3"]],
+    ["mb-shopee-slots","Shopee","Delivery/Pickup + Hoy/Mañana + franjas, con “Deliver now” arriba.","flows/6c90b596-4d09-45b5-a7ac-74ec16fa55d6",["P3"]]
+  ]},
+  {g:"D · Estado “programado” y seguimiento", take:"El pedido programado tiene su propio estado, con la hora comprometida y una acción para editar. Honest Greens muestra la línea de tiempo en gris hasta que empieza: el cliente ve lo que viene.", items:[
+    ["mb-deliveroo-scheduled","Deliveroo","“Your order has been scheduled · due for pickup 16:30–17:00” + “Edit order”.","screens/d5a2ec5e-cd78-4d1b-a583-018d8de9d412",["P1","P2","P3"]],
+    ["mb-honestgreens-scheduled","Honest Greens","Timeline atenuado + “Scheduled for … 10:15 PM – 10:45 PM”.","screens/08a6ad68-1467-457e-939b-3afbf10468db",["P1","P3"]],
+    ["mb-chipotle-status","Chipotle","Stepper horizontal: Order received → Arriving soon.","screens/7137ac0f-b796-48c6-afd5-e4f222fe1d76",["P2"]]
+  ]},
+  {g:"E · Qué hacer si algo se agota", take:"Se pregunta antes, no después. DoorDash ofrece 4 respuestas (recomendación de la tienda, reembolsar el ítem, contactarme, cancelar todo). Wolt aclara “sin costo extra”. Es la respuesta directa a la pregunta abierta de la HU sobre pedidos ya pagados.", items:[
+    ["mb-doordash-soldout","DoorDash","“If sold out”: merchant recommendation / refund item / contact me / cancel order.","screens/39228ce0-eb51-415d-977e-e56481555a43",["P2"]],
+    ["mb-wolt-substitutions","Wolt","Reemplazar o reembolsar por ítem, con “No extra cost”.","screens/b51733b2-39ba-42ed-a897-fa37fc81add0",["P2","P3"]],
+    ["mb-ubereats-oos","Uber Eats","“If this item is out of stock”: elegir reemplazo ahora, similar o no reemplazar.","screens/7029fcf2-5825-4994-be77-dc6ecee513b9",["P3"]],
+    ["mb-instacart-oos","Instacart","Reemplazo específico, mejor coincidencia o reembolso.","screens/ebbf2e22-e5ac-4c10-8c1a-b53e49f7f040",["P2"]]
+  ]}
+];
+document.getElementById('bmGroups').innerHTML = bm.map(g=>`
+  <div class="bm-group">
+    <h3>${g.g}</h3>
+    <p class="takeaway">${g.take}</p>
+    <div class="bm-row">${g.items.map(([f,app,d,u,uses])=>`
+      <figure class="bm">
+        <a href="${MB}${u}" target="_blank" rel="noopener"><img src="img/${f}.jpg" alt="${app}: ${d}" loading="lazy"></a>
+        <span class="app">${app}</span><p>${d}</p>
+        <span class="uses">${uses.map(p=>`<span class="tag t-acc">${p}</span>`).join('')}</span>
+      </figure>`).join('')}</div>
+  </div>`).join('');
+
+/* ---------- PROPUESTAS ---------- */
+const nav = {t:'tabs'};
+const P = {
+ P1:{name:"Pedido anticipado express", short:"Cobro inmediato. Checkout de siempre con contexto de horario.",
+  idea:"El cliente compra igual que siempre; lo único nuevo es que el pedido queda <b>Programado</b> y entra a cocina a las 12:00. Si algo falla, se anula todo y se devuelve el 100% con un atajo para volver a pedir.",
+  money:"Se cobra al pagar", time:"Hora fija: la apertura", oos:"Si falta algo: anula todo + reembolso + “Volver a pedir”",
+  steps:[
+   {k:"happy",t:"Tienda cerrada, sin bloqueo",d:"Banner persistente en lugar de modal",ca:["CA1","CA3"],ref:"Chick-fil-A, Wolt",
+    why:"Se reemplaza el modal de KFC por un banner fijo con la hora de apertura de esta tienda. Informa sin interrumpir cada vez que el cliente toca un producto.",
+    s:[{t:'store',n:"Delivery · San Isidro",s:"Cerrado · abre hoy a las 12:00"},{t:'banner',c:'info',x:"Puedes pedir ahora. Preparamos tu pedido apenas abramos, a las 12:00."},{t:'prod',n:"Combo Twister XL",p:"S/ 29.90"},{t:'prod',n:"Wings & Krunch",p:"S/ 29.90"},{t:'prod',n:"Puré familiar",p:"S/ 11.00"},nav]},
+   {k:"happy",t:"Agregar desde el PDP",d:"El CTA no cambia; la nota sí",ca:["CA1","CA3"],ref:"KFC (corregido)",
+    why:"Se mantiene “Agregar al carrito” y se elimina “Ir a pagar” directo del PDP para no saltarse el contexto del carrito. Confirmación con la hora.",
+    s:[{t:'bar',x:"Combo Twister XL"},{t:'big'},{t:'note',x:"1 Twister XL, 1 complemento regular y 1 bebida personal"},{t:'banner',c:'ok',x:"Agregado al carrito. La tienda abre a las 12:00."},{t:'cta',x:"Agregar al carrito · S/ 29.90"}]},
+   {k:"happy",t:"Carrito con los dos caminos",d:"Pedir ahora para las 12:00 o guardar y avisarme",ca:["CA1","CA3"],ref:"Zomato",
+    why:"La HU pide que el cliente pueda esperar o pedir anticipado. Ambos caminos viven en el carrito, con la ventana de entrega estimada.",
+    s:[{t:'bar',x:"Carrito (2)"},{t:'banner',c:'info',x:"<i>12:00</i> La tienda abre a las 12:00. Si pides ahora, llega entre 12:30 y 12:50."},{t:'prod',n:"Combo Twister XL",p:"S/ 29.90"},{t:'prod',n:"Inca Kola 1 L",p:"S/ 6.90"},{t:'row',a:"Delivery",b:"S/ 4.60"},{t:'total',x:"S/ 41.40"},{t:'cta',x:"Pedir para las 12:00"},{t:'cta',g:1,x:"Guardar y avisarme al abrir"}]},
+   {k:"happy",t:"Checkout",d:"“Cuándo” fijo + política de falla visible",ca:["CA2","CA3","CA7"],ref:"Deliveroo",
+    why:"El campo “Cuándo” deja explícito que no es un pedido inmediato. La política de anulación se dice antes de pagar, no después.",
+    s:[{t:'bar',x:"Pagar"},{t:'row',a:"Cuándo",b:"Hoy al abrir · 12:00"},{t:'row',a:"Entrega",b:"Av. Los Nogales 291"},{t:'row',a:"Pago",b:"Visa •• 4821 <span class='lnk'>Cambiar</span>"},{t:'note',x:"También Yape o Plin. Efectivo en pedidos anticipados: por validar."},{t:'banner',c:'warn',x:"Si al abrir un producto no está disponible, anulamos el pedido y te devolvemos el 100%."},{t:'row',a:"Productos + delivery",b:"S/ 36.80 + S/ 4.60"},{t:'total',x:"S/ 41.40"},{t:'cta',x:"Pagar S/ 41.40"}]},
+   {k:"happy",t:"Confirmación: Programado",d:"Nuevo estado con hora comprometida",ca:["CA2","CA3","CA6"],ref:"Deliveroo, Honest Greens",
+    why:"Confirmación con estado Programado y la línea de tiempo atenuada. La cancelación sin costo tiene hora límite visible.",
+    s:[{t:'hero',c:'info',i:"◷",b:"Pedido programado",x:"Lo enviamos a la tienda a las 12:00. Llega entre 12:30 y 12:50."},{t:'track',l:["Programado","En preparación","En camino","Entregado"],at:0},{t:'row',a:"Cancelar sin costo",b:"hasta las 11:55"},{t:'cta',g:1,x:"Cancelar pedido"}]},
+   {k:"happy",t:"12:00 · Inyección y aviso",d:"El sistema envía el pedido y notifica",ca:["CA4","CA5"],ref:"KFC (push de apertura)",
+    why:"A la apertura el pedido se inyecta a la tienda. Cuando la tienda lo recibe, el push dice que ya está en preparación (no solo “ya abrimos”).",
+    s:[{t:'lock',tm:"12:02",push:{b:"Tu pedido ya está en preparación",p:"San Isidro recibió tu pedido #7305. Llega entre 12:30 y 12:50."}}]},
+   {k:"happy",t:"Seguimiento",d:"Programado → En preparación",ca:["CA6"],ref:"Chipotle",
+    why:"El historial conserva el paso Programado para que el cliente entienda por qué su pedido de las 09:40 empezó a las 12:02.",
+    s:[{t:'bar',x:"Pedido #7305"},{t:'banner',c:'ok',x:"En preparación desde las 12:02"},{t:'track',l:["Programado · 09:41","En preparación · 12:02","En camino","Entregado"],at:1},{t:'row',a:"Llega",b:"12:30 – 12:50"}]},
+   {k:"unhappy",t:"Falla: producto agotado al abrir",d:"Anula todo, devuelve y ofrece rehacer",ca:["CA7"],ref:"—",
+    why:"Regla única y simple: cualquier faltante anula el pedido. Para que no sea un callejón sin salida, el CTA arma un carrito nuevo sin el producto faltante.",
+    s:[{t:'hero',c:'err',i:"!",b:"No pudimos preparar tu pedido",x:"Inca Kola 1 L se agotó al abrir la tienda."},{t:'row',a:"Devolución",b:"S/ 41.40 a Visa •• 4821"},{t:'row',a:"Estrellas",b:"41 revertidas"},{t:'note',x:"El tiempo en que verás la devolución depende de tu banco."},{t:'cta',x:"Volver a pedir sin Inca Kola"},{t:'cta',g:1,x:"Ver mis pedidos"}]}
+  ]},
+ P2:{name:"Pre-orden con pago reservado", short:"Se reserva el monto; se cobra cuando la tienda acepta.",
+  idea:"Evoluciona el modal de KFC hacia un pedido anticipado. El cliente elige antes de pagar qué hacer si algo se agota, y el dinero se <b>reserva</b> en la tarjeta: se cobra el monto final solo cuando la tienda acepta. Si nada se puede preparar, se libera la reserva y no hay reembolso que esperar.",
+  money:"Reserva al pagar, cobro al aceptar", time:"Hora fija: la apertura", oos:"El cliente lo decidió antes: quitar / cancelar / llamarme",
+  steps:[
+   {k:"happy",t:"Modal una vez por sesión",d:"Evolución de “Planifica tu pedido”",ca:["CA1","CA3"],ref:"KFC, CHOPT",
+    why:"Se conserva el modal de KFC (continuidad con la marca), pero aparece una vez por sesión y tienda, nombra la hora de apertura real y explica que no se cobra hasta que la tienda acepte.",
+    s:[{t:'store',n:"Delivery · San Isidro",s:"Cerrado · abre hoy a las 12:00"},{t:'prod',n:"Combo Twister XL",p:"S/ 29.90"},{t:'prod',n:"Wings & Krunch",p:"S/ 29.90"},nav,{t:'modal',b:"La tienda abre a las 12:00",x:"Deja tu pedido listo ahora. Solo lo cobramos cuando la tienda lo acepte.",c:"Hacer pedido anticipado",g:"Solo ver la carta"}]},
+   {k:"happy",t:"Carrito",d:"Etiqueta de pedido anticipado",ca:["CA1","CA3"],ref:"Wolt",
+    why:"El carrito explica que es un pedido anticipado y adelanta la preferencia de faltantes para que no sorprenda en el checkout.",
+    s:[{t:'bar',x:"Carrito (2)"},{t:'banner',c:'info',x:"<i>Anticipado</i> Se envía a la tienda a las 12:00. Llega entre 12:30 y 12:50."},{t:'prod',n:"Combo Twister XL",p:"S/ 29.90"},{t:'prod',n:"Inca Kola 1 L",p:"S/ 6.90"},{t:'row',a:"Delivery",b:"S/ 4.60"},{t:'row',a:"Si algo se agota",b:"<span class='lnk'>Quitarlo y no cobrarlo ›</span>"},{t:'total',x:"S/ 41.40"},{t:'cta',x:"Continuar"},{t:'cta',g:1,x:"Guardar y avisarme al abrir"}]},
+   {k:"happy",t:"Checkout con preferencia y reserva",d:"“Si un producto se agota” + monto reservado",ca:["CA2","CA3","CA7"],ref:"DoorDash, Wolt",
+    why:"Responde la pregunta abierta de la HU antes de que ocurra. El texto de pago aclara la diferencia entre reservar y cobrar. Yape, Plin y efectivo no admiten reserva: para esos medios se cobra al pagar y aplica la devolución de P1.",
+    s:[{t:'bar',x:"Pagar"},{t:'row',a:"Cuándo",b:"Hoy al abrir · 12:00"},{t:'opts',h:"Si un producto se agota al abrir",o:[["Quitarlo y no cobrarlo","Recomendado"],["Cancelar todo el pedido",""],["Llamarme para decidir","Si no contestas en 10 min, lo quitamos"]],sel:0},{t:'row',a:"Pago",b:"Visa •• 4821"},{t:'total',x:"S/ 41.40"},{t:'note',x:"Reservamos S/ 41.40 en tu tarjeta. El cobro se hace cuando la tienda acepte tu pedido, por el monto final."},{t:'cta',x:"Confirmar pedido anticipado"}]},
+   {k:"happy",t:"Confirmación",d:"Programado · monto reservado",ca:["CA2","CA3","CA6"],ref:"Deliveroo",
+    why:"El cliente puede editar o cancelar hasta la apertura. Cancelar libera la reserva al instante, sin esperar una devolución.",
+    s:[{t:'hero',c:'info',i:"◷",b:"Pedido anticipado confirmado",x:"Reservamos S/ 41.40. Aún no te cobramos."},{t:'track',l:["Programado","En preparación","En camino","Entregado"],at:0},{t:'row',a:"Se envía a la tienda",b:"12:00"},{t:'cta',g:1,x:"Editar pedido"},{t:'cta',g:1,x:"Cancelar y liberar reserva"}]},
+   {k:"unhappy",t:"12:00 · Inyección: falta un producto",d:"Se aplica “quitarlo” y se cobra el resto",ca:["CA4","CA5","CA7"],ref:"Wolt (“No extra cost”)",
+    why:"Al inyectar, la tienda confirma stock. Si falta algo se aplica la preferencia y se captura solo el monto final. El push explica el cambio de monto.",
+    s:[{t:'lock',tm:"12:03",push:{b:"Tu pedido está en preparación",p:"Inca Kola 1 L se agotó y la quitamos. Cobramos S/ 34.50 en lugar de S/ 41.40."}}]},
+   {k:"happy",t:"Seguimiento con ajuste",d:"Qué se cobró y qué se quitó",ca:["CA6"],ref:"Chipotle",
+    why:"El detalle muestra el producto quitado y el monto cobrado, para evitar reclamos por el monto reservado.",
+    s:[{t:'bar',x:"Pedido #7305"},{t:'banner',c:'ok',x:"En preparación desde las 12:03 · cobramos S/ 34.50"},{t:'track',l:["Programado · 09:41","En preparación · 12:03","En camino","Entregado"],at:1},{t:'row',a:"Cobrado",b:"S/ 34.50"},{t:'prod',n:"Inca Kola 1 L",p:"S/ 0.00",nt:"Agotado · no cobrado",off:1},{t:'row',a:"Reserva no usada",b:"S/ 6.90 liberados"}]},
+   {k:"unhappy",t:"Rama: eligió “cancelar todo”",d:"Se libera la reserva, sin cobro",ca:["CA7"],ref:"DoorDash",
+    why:"Si el cliente prefirió cancelar todo ante un faltante, el pedido se anula al inyectar y la reserva se libera. No hay devolución que esperar ni estrellas que revertir, porque nunca se cobró.",
+    s:[{t:'hero',c:'err',i:"!",b:"Cancelamos tu pedido, como pediste",x:"Inca Kola 1 L se agotó al abrir la tienda."},{t:'row',a:"Cobro",b:"Ninguno"},{t:'row',a:"Reserva",b:"S/ 41.40 liberados"},{t:'cta',x:"Volver a pedir sin Inca Kola"}]},
+   {k:"unhappy",t:"Falla: la tienda no abre",d:"Se libera la reserva; se ofrece otra tienda",ca:["CA7"],ref:"Uber Eats (alternativas)",
+    why:"Pasada la tolerancia, el pedido se anula sin cobro. Si otra tienda abierta cubre la dirección, se ofrece reasignar con confirmación del cliente.",
+    s:[{t:'hero',c:'err',i:"!",b:"San Isidro no abrió hoy",x:"Liberamos tu reserva de S/ 41.40. No se hizo ningún cobro."},{t:'banner',c:'info',x:"Miraflores está abierta y llega a tu dirección en 25–35 min."},{t:'cta',x:"Pedir lo mismo en Miraflores"},{t:'cta',g:1,x:"No, gracias"}]}
+  ]},
+ P3:{name:"Elige tu franja", short:"El cliente elige una franja de 30 min desde la apertura.",
+  idea:"La tienda cerrada muestra un selector <b>Cuándo</b> con la primera franja preseleccionada. Cada franja tiene cupo y el pedido se inyecta escalonado (unos minutos antes de su franja), lo que reparte el pico de cocina a la apertura. Deja lista la base para “programar otro día”.",
+  money:"Se cobra al pagar", time:"Franja elegida desde la apertura", oos:"El cliente decide en el momento (10 min) o se quita y devuelve",
+  steps:[
+   {k:"happy",t:"Tienda cerrada con selector “Cuándo”",d:"Primera franja preseleccionada",ca:["CA1","CA3"],ref:"Wolt, Grab, Shopee",
+    why:"El cliente no tiene que entender reglas: ve una hora de entrega concreta desde el inicio y puede cambiarla.",
+    s:[{t:'store',n:"Delivery · San Isidro",s:"Cerrado · abre hoy a las 12:00"},{t:'chip',x:"Cuándo: Hoy 12:30 – 13:00 ▾"},{t:'prod',n:"Combo Twister XL",p:"S/ 29.90"},{t:'prod',n:"Wings & Krunch",p:"S/ 29.90"},{t:'prod',n:"Puré familiar",p:"S/ 11.00"},nav]},
+   {k:"happy",t:"Selector de franja",d:"Franjas con cupo; mañana deshabilitado",ca:["CA1","CA3"],ref:"Grab, Shopee",
+    why:"La primera franja de delivery empieza a las 12:30: apertura + preparación + reparto. Solo franjas del mismo día dentro de la ventana de anticipación. “Mañana” se muestra deshabilitado para que el alcance quede claro sin esconderlo.",
+    s:[{t:'store',n:"Delivery · San Isidro",s:"Cerrado · abre hoy a las 12:00"},{t:'sheet',b:"¿Cuándo lo quieres?",slots:[["12:30 – 13:00","Primera al abrir",0],["13:00 – 13:30","",1],["13:30 – 14:00","Últimos cupos",0],["14:00 – 14:30","Sin cupos",2]],sel:1,n:"Mañana · Pronto",c:"Confirmar franja"}]},
+   {k:"happy",t:"Carrito",d:"Franja visible y editable",ca:["CA1","CA3"],ref:"Natural AI",
+    why:"La franja acompaña al carrito. El camino “avisarme al abrir” se mantiene para quien no quiere comprometer una hora.",
+    s:[{t:'bar',x:"Carrito (2)"},{t:'row',a:"Entrega",b:"Hoy 13:00 – 13:30 <span class='lnk'>Cambiar</span>"},{t:'prod',n:"Combo Twister XL",p:"S/ 29.90"},{t:'prod',n:"Inca Kola 1 L",p:"S/ 6.90"},{t:'row',a:"Delivery",b:"S/ 4.60"},{t:'total',x:"S/ 41.40"},{t:'cta',x:"Ir a pagar"},{t:'cta',g:1,x:"Guardar y avisarme al abrir"}]},
+   {k:"happy",t:"Checkout",d:"Franja, pago y política de faltantes",ca:["CA2","CA3","CA7"],ref:"Wolt",
+    why:"El checkout repite la franja elegida (CA3) y avisa que, si algo se agota, el cliente decidirá en el momento.",
+    s:[{t:'bar',x:"Pagar"},{t:'row',a:"Cuándo",b:"Hoy 13:00 – 13:30 <span class='lnk'>Cambiar</span>"},{t:'row',a:"Entrega",b:"Av. Los Nogales 291"},{t:'row',a:"Pago",b:"Visa •• 4821 <span class='lnk'>Cambiar</span>"},{t:'note',x:"También Yape o Plin."},{t:'banner',c:'warn',x:"Si al preparar tu pedido algo se agota, te preguntamos qué hacer."},{t:'total',x:"S/ 41.40"},{t:'cta',x:"Pagar S/ 41.40"}]},
+   {k:"happy",t:"Confirmación",d:"Programado para la franja",ca:["CA2","CA3","CA6"],ref:"Honest Greens",
+    why:"Editar productos o franja se permite hasta 5 min antes de que el pedido entre a cocina (12:35 para esta franja). Después ya está en preparación.",
+    s:[{t:'hero',c:'info',i:"◷",b:"Programado para hoy",x:"13:00 – 13:30 · Pedido #7305"},{t:'track',l:["Programado","En preparación","En camino","Entregado"],at:0},{t:'row',a:"Editar o cancelar",b:"hasta las 12:30"},{t:'cta',g:1,x:"Editar pedido"}]},
+   {k:"happy",t:"Inyección escalonada",d:"Entra a cocina antes de su franja",ca:["CA4","CA5"],ref:"—",
+    why:"Los pedidos de la franja 12:30 entran a la apertura (12:00); los de 13:00 entran a las 12:35. La cocina recibe una cola ordenada en vez de una avalancha.",
+    s:[{t:'lock',tm:"12:35",push:{b:"Empezamos a preparar tu pedido",p:"San Isidro ya lo tiene. Llega entre 13:00 y 13:30."}}]},
+   {k:"happy",t:"Seguimiento",d:"Programado → En preparación",ca:["CA6"],ref:"Chipotle",
+    why:"El historial muestra cuándo se programó y cuándo entró a cocina, con la franja comprometida.",
+    s:[{t:'bar',x:"Pedido #7305"},{t:'banner',c:'ok',x:"En preparación desde las 12:35"},{t:'track',l:["Programado · 09:41","En preparación · 12:35","En camino","Entregado"],at:1},{t:'row',a:"Llega",b:"13:00 – 13:30"}]},
+   {k:"unhappy",t:"Producto agotado: decide el cliente",d:"10 min para elegir; si no, se quita y devuelve",ca:["CA7"],ref:"Uber Eats, Instacart",
+    why:"Como hay margen antes de la franja, se le pregunta al cliente. El pedido no se detiene: el resto ya está en cocina.",
+    s:[{t:'bar',x:"Pedido #7305"},{t:'banner',c:'warn',x:"<i>!</i> Inca Kola 1 L se agotó en San Isidro."},{t:'opts',h:"¿Qué hacemos?",o:[["Cambiar por Inca Kola 500 ml × 2","Sin costo extra"],["Quitarla y devolverme S/ 6.90",""]],sel:0},{t:'note',x:"Si no eliges en 10 minutos, la quitamos y te devolvemos el monto."},{t:'cta',x:"Confirmar"}]},
+   {k:"unhappy",t:"La tienda abre tarde",d:"Se mueve la franja y se avisa",ca:["CA7","CA6"],ref:"—",
+    why:"Con franjas, un retraso se resuelve moviendo la franja en lugar de anular. El cliente puede aceptar o cancelar con devolución.",
+    s:[{t:'bar',x:"Pedido #7305"},{t:'banner',c:'warn',x:"San Isidro abrirá más tarde hoy."},{t:'hero',c:'warn',i:"↻",b:"Nueva franja: 13:30 – 14:00",x:"Antes: 13:00 – 13:30"},{t:'cta',x:"Aceptar nueva franja"},{t:'cta',g:1,x:"Cancelar y devolverme S/ 41.40"}]}
+  ]}
+};
+
+function block(b){
+  switch(b.t){
+    case 'store': return `<div class="ph-store"><b>${b.n}</b><span>${b.s}</span></div>`;
+    case 'banner': return `<div class="ph-banner b-${b.c}">${b.x}</div>`;
+    case 'prod': return `<div class="ph-prod${b.off?' off':''}"><div class="im"></div><div><div class="nm">${b.n}</div>${b.nt?`<div class="nt">${b.nt}</div>`:''}</div><b>${b.p}</b></div>`;
+    case 'bar': return `<div class="ph-bar">${b.x}</div>`;
+    case 'big': return `<div class="ph-big" role="img" aria-label="Foto del producto"></div><b style="font-size:15px">Combo Twister XL</b><b>S/ 29.90</b>`;
+    case 'note': return `<p class="ph-note">${b.x}</p>`;
+    case 'row': return `<div class="ph-row"><span>${b.a}</span><span>${b.b}</span></div>`;
+    case 'total': return `<div class="ph-total"><span>Total</span><span>${b.x}</span></div>`;
+    case 'cta': return `<div class="ph-cta${b.g?' ghost':''}">${b.x}</div>`;
+    case 'chip': return `<div class="ph-chip">${b.x}</div>`;
+    case 'hero': return `<div class="ph-hero"><div class="ic ic-${b.c}">${b.i}</div><b>${b.b}</b><span>${b.x}</span></div>`;
+    case 'track': return `<div class="ph-track">${b.l.map((l,i)=>`<div class="${i<b.at?'done':i===b.at?'now':''}">${l}</div>`).join('')}</div>`;
+    case 'opts': return `<div class="ph-opts"><div class="ot">${b.h}</div>${b.o.map(([l,s],i)=>`<div class="ph-opt${i===b.sel?' on':''}"><div>${l}${s?`<small>${s}</small>`:''}</div></div>`).join('')}</div>`;
+    case 'tabs': return `<div class="ph-tabbar"><span>Inicio</span><span>Promos</span><span>Carta</span><span>Cupones</span><span>Perfil</span></div>`;
+    default: return '';
+  }
+}
+function overlay(b){
+  if(b.t==='modal') return `<div class="ph-overlay"><div class="ph-modal"><div class="ph-hero" style="padding:0"><div class="ic ic-info">◷</div></div><b>${b.b}</b><p style="color:#5A665F">${b.x}</p><div class="ph-cta">${b.c}</div><div class="ph-cta ghost" style="border:0">${b.g}</div></div></div>`;
+  if(b.t==='sheet') return `<div class="ph-overlay bottom"><div class="ph-sheet"><b>${b.b}</b>${b.slots.map(([h,s,st],i)=>`<div class="ph-slot${i===b.sel?' on':''}${st===2?' dis':''}"><span>${h}</span><small>${s}</small></div>`).join('')}<div class="ph-slot dis"><span>${b.n}</span></div><div class="ph-cta">${b.c}</div></div></div>`;
+  if(b.t==='lock') return `<div class="ph-lock"><div class="dt">martes 1 de diciembre</div><div class="tm">${b.tm}</div><div class="ph-push"><div class="lg"></div><div><small>CDSP · ahora</small><b>${b.push.b}</b><p>${b.push.p}</p></div></div></div>`;
+  return '';
+}
+function renderPhone(s){
+  const ov = s.filter(b=>['modal','sheet','lock'].includes(b.t));
+  const body = s.filter(b=>!['modal','sheet','lock'].includes(b.t)).map(block).join('');
+  const lock = ov.find(b=>b.t==='lock');
+  return `<div class="ph-status"><span>${lock?'':'09:40'}</span><span>●●● ▮</span></div><div class="ph-body">${body}</div>${ov.map(overlay).join('')}`;
+}
+
+let curP='P1', curS=0;
+const sw=document.getElementById('propSwitch');
+sw.innerHTML = Object.entries(P).map(([k,p])=>`<button class="prop-btn" type="button" data-p="${k}" aria-pressed="false"><span class="pid">${k}</span><span class="pn">${p.name}</span><span class="ps">${p.short}</span></button>`).join('');
+sw.addEventListener('click',e=>{const b=e.target.closest('.prop-btn'); if(!b) return; curP=b.dataset.p; curS=0; renderProp(); try{localStorage.setItem('oh-prop',curP)}catch(_){} });
+document.getElementById('steps').addEventListener('click',e=>{const b=e.target.closest('.step'); if(!b) return; curS=+b.dataset.i; renderStep();});
+document.getElementById('prevBtn').onclick=()=>{if(curS>0){curS--;renderStep();}};
+document.getElementById('nextBtn').onclick=()=>{if(curS<P[curP].steps.length-1){curS++;renderStep();}};
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('v-propuestas').hidden) return;
+  if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+  if(e.key==='ArrowRight') document.getElementById('nextBtn').click();
+  if(e.key==='ArrowLeft') document.getElementById('prevBtn').click();
+});
+function renderProp(){
+  const p=P[curP];
+  sw.querySelectorAll('.prop-btn').forEach(b=>b.setAttribute('aria-pressed', b.dataset.p===curP));
+  document.getElementById('propSummary').innerHTML = `<div class="eyebrow">${curP} · idea central</div><p style="max-width:80ch">${p.idea}</p>
+    <div class="grid3" style="gap:10px">
+      <div><div class="eyebrow">Dinero</div><b>${p.money}</b></div>
+      <div><div class="eyebrow">Hora</div><b>${p.time}</b></div>
+      <div><div class="eyebrow">Producto agotado</div><b>${p.oos}</b></div>
+    </div>`;
+  document.getElementById('steps').innerHTML = p.steps.map((s,i)=>`<li><button class="step" type="button" data-i="${i}" data-k="${s.k}"><span class="n">${i+1}</span><span><span class="st">${s.t}</span><br><span class="sd">${s.d}</span></span></button></li>`).join('');
+  renderStep();
+}
+function renderStep(){
+  const p=P[curP], s=p.steps[curS];
+  document.querySelectorAll('#steps .step').forEach((b,i)=>{ if(i===curS) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); });
+  document.getElementById('phone').innerHTML = renderPhone(s.s);
+  document.getElementById('stepDetail').innerHTML = `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="tag ${s.k==='happy'?'t-happy':'t-unhappy'}">${s.k==='happy'?'Happy path':'Unhappy path'}</span><span class="mono muted">Paso ${curS+1} de ${p.steps.length}</span></div>
+    <h3>${s.t}</h3><p>${s.why}</p>
+    <div class="cas">${s.ca.map(c=>`<span class="ca" title="${CA[c]}">${c}</span>`).join('')}${s.ref!=='—'?`<span class="tag t-acc">Ref: ${s.ref}</span>`:''}</div>`;
+  document.getElementById('prevBtn').disabled = curS===0;
+  document.getElementById('nextBtn').disabled = curS===p.steps.length-1;
+}
+try{ const sp=localStorage.getItem('oh-prop'); if(sp && P[sp]) curP=sp; }catch(_){}
+renderProp();
+
+/* ---------- CASOS ---------- */
+const cases = [
+ {id:"H1",k:"happy",t:"Agrega con la tienda cerrada y prefiere esperar a que abra",trig:"Cliente arma el carrito a las 09:40 y no quiere pagar todavía (camino actual de KFC).",ca:["CA1","CA3"],
+  common:"Carrito guardado + push “ya abrimos” a la hora de apertura del canal elegido (delivery o recojo). Reusa la solución de KFC.",
+  p1:"CTA secundario “Guardar y avisarme al abrir” en el carrito.",p2:"“Solo ver la carta” en el modal o “Guardar y avisarme” en el carrito.",p3:"“Guardar y avisarme” en el carrito; no exige elegir franja.",
+  copy:"Push: <b>Ya abrimos, Giancarlo.</b> Tu carrito te espera en San Isidro. ¿Hacemos el pedido?"},
+ {id:"H2",k:"happy",t:"Paga antes de abrir y recibe por delivery",trig:"Cliente paga a las 09:40; la tienda abre a las 12:00.",ca:["CA2","CA3","CA4","CA5","CA6"],
+  p1:"Programado → inyección 12:00 → push “en preparación”.",p2:"Programado con reserva → inyección 12:00 → cobro del monto final → push.",p3:"Programado en franja → inyección escalonada antes de la franja → push.",
+  copy:"Confirmación: <b>Pedido programado.</b> Lo enviamos a la tienda a las 12:00 y llega entre 12:30 y 12:50."},
+ {id:"H3",k:"happy",t:"Paga antes de abrir y recoge en tienda",trig:"Cliente elige Recojo en tienda con la tienda cerrada.",ca:["CA2","CA3","CA6"],
+  common:"Usar el horario de recojo de la tienda, que puede ser distinto al de delivery (regla del archivo de KFC). El mensaje dice desde qué hora puede recoger, no solo cuándo abre.",
+  p1:"“Recoge desde las 12:15”.",p2:"Igual que P1; el cobro ocurre al aceptar.",p3:"Franjas de recojo; la primera empieza a la apertura + tiempo de preparación (12:15).",
+  copy:"<b>Tu pedido estará listo desde las 12:15.</b> Te avisamos cuando puedas pasar por él."},
+ {id:"U1",k:"unhappy",t:"Al abrir, un producto del carrito (sin pagar) ya no está disponible",trig:"Pregunta abierta de la HU, caso i). El producto estaba en el carrito, el cliente aún no pagó.",ca:["CA1","CA3"],
+  common:"Al abrir, el carrito marca el producto como agotado y lo excluye del total. Cambio deliberado a la regla de KFC (que omite el push si algún producto no está disponible): si el faltante es parcial, el push se envía y lo menciona; solo se omite si todo el carrito quedó agotado.",
+  p1:"Marca y excluye; el cliente decide al entrar.",p2:"Marca y sugiere un reemplazo similar en el mismo lugar.",p3:"Marca y además revalida las franjas disponibles.",
+  copy:"Push parcial: <b>Ya abrimos.</b> 1 producto de tu carrito se agotó; revisa tu pedido antes de pagar."},
+ {id:"U2",k:"unhappy",t:"Al abrir, un producto ya pagado no está disponible",trig:"Pregunta abierta de la HU, caso ii). El pedido está Programado y pagado; la tienda no tiene stock al inyectar.",ca:["CA7"],
+  p1:"Anula todo el pedido, devuelve el 100%, revierte estrellas y ofrece “Volver a pedir sin [producto]”. (En la recomendación de Fase 1 se suma la preferencia “quitar y devolver”).",
+  p2:"Aplica la preferencia elegida en el checkout: quitar y no cobrar (captura menor), cancelar todo (libera la reserva) o llamarme (10 min; si no contesta, quita).",
+  p3:"Inyecta el resto y pregunta al cliente: reemplazo equivalente sin costo o quitar y devolver. Sin respuesta en 10 min, quita y devuelve.",
+  copy:"<b>Inca Kola 1 L se agotó.</b> La quitamos y cobramos S/ 34.50 en lugar de S/ 41.40."},
+ {id:"U3",k:"unhappy",t:"La tienda no abre (feriado, cierre imprevisto)",trig:"Pasa la tolerancia definida tras la hora de apertura y la tienda no recibe pedidos.",ca:["CA7"],
+  common:"Monitoreo: si la tienda no está operativa X min después de su apertura, se declara la falla y se notifica por push y por un canal de respaldo.",
+  p1:"Anula, devuelve el 100% y revierte estrellas.",p2:"Libera la reserva sin cobro y ofrece reasignar a una tienda abierta que cubra la dirección.",p3:"Ofrece otra tienda con la siguiente franja libre, o anular con devolución.",
+  copy:"<b>San Isidro no abrió hoy.</b> Liberamos tu reserva de S/ 41.40; no se hizo ningún cobro."},
+ {id:"U4",k:"unhappy",t:"La tienda abre con retraso",trig:"La tienda abre 20 minutos tarde; el pedido sigue Programado.",ca:["CA6","CA7"],
+  common:"El seguimiento pasa de “12:00” a “Esperando que la tienda abra”. Si se supera la tolerancia, se pasa a U3.",
+  p1:"Aviso de demora con opción de cancelar sin costo.",p2:"Igual que P1; la reserva no corre riesgo.",p3:"Mueve automáticamente a la siguiente franja y pide aceptar o cancelar.",
+  copy:"<b>San Isidro abrirá un poco más tarde.</b> Tu pedido sigue en la fila; puedes cancelarlo sin costo."},
+ {id:"U5",k:"unhappy",t:"Falla técnica de inyección",trig:"La integración con la tienda o el POS no responde a la hora de apertura.",ca:["CA4","CA7"],
+  common:"Reintentos automáticos, alerta a operaciones y canal alterno (call center o tablet de tienda ingresa el pedido). El cliente ve “Estamos enviando tu pedido a la tienda”. Si no se resuelve en el tiempo definido, se trata como U3.",
+  p1:"Devolución si se anula.",p2:"No hay cobro hasta que se acepte; anular solo libera la reserva.",p3:"Devolución si se anula; o mover franja si se resuelve tarde.",
+  copy:"<b>Estamos enviando tu pedido a la tienda.</b> Te avisamos apenas lo reciban."},
+ {id:"U6",k:"unhappy",t:"Al abrir no hay repartidores o la cobertura cambió",trig:"Delivery no puede atender la dirección a la apertura.",ca:["CA6","CA7"],
+  p1:"Avisa la nueva hora estimada; ofrece cambiar a recojo o anular con devolución.",p2:"Igual que P1, sin cobro mientras el cliente decide.",p3:"Mueve a la siguiente franja con capacidad de reparto.",
+  copy:"<b>Tu pedido llegará más tarde de lo previsto.</b> Ahora estimamos 13:00 – 13:20. ¿Prefieres recogerlo?"},
+ {id:"U7",k:"unhappy",t:"Cambia el precio o termina una promoción",trig:"Entre que armó el carrito y la apertura cambia el precio o vence una promo de horario.",ca:["CA1","CA2"],
+  common:"Carrito sin pagar: se recalcula al abrir y se muestra el cambio en la línea del producto. Pedido pagado: se respeta el precio pagado.",
+  p1:"Precio congelado al pagar.",p2:"El cobro final nunca supera el monto reservado.",p3:"Precio congelado al pagar, sin importar la franja.",
+  copy:"Carrito: <b>Este precio cambió</b> de S/ 23.90 a S/ 25.90."},
+ {id:"U8",k:"unhappy",t:"Pago rechazado o reserva no disponible",trig:"La tarjeta rechaza el cobro o la reserva; o el medio no admite reservas.",ca:["CA2"],
+  p1:"Mismo manejo que el checkout actual.",p2:"Yape, Plin y efectivo no admiten reserva: se cobra al pagar y aplica el manejo de P1. Si la reserva vence antes de capturar, se reintenta el cobro.",p3:"Mismo manejo que el checkout actual.",
+  copy:"<b>No pudimos reservar el monto.</b> Prueba con otra tarjeta o paga con Yape."},
+ {id:"U9",k:"unhappy",t:"El cliente tiene las notificaciones desactivadas",trig:"CA5 depende del push.",ca:["CA5"],
+  common:"Banner con CTA “Activar avisos” que abre los ajustes del sistema (patrón KFC). Para estados críticos (en preparación, anulado, devuelto) se usa también un canal de respaldo: SMS, WhatsApp o correo.",
+  p1:"Igual en las tres.",p2:"Igual en las tres.",p3:"Igual en las tres.",
+  copy:"<b>Activa los avisos</b> para saber cuándo tu pedido entra a cocina."},
+ {id:"U10",k:"unhappy",t:"Fuera de la ventana de anticipación",trig:"Son las 23:30, la tienda cerró y abre mañana a las 12:00. Pedir para otro día está fuera de alcance.",ca:["CA1","CA3"],
+  common:"Solo se permite agregar al carrito; el pago se habilita desde la hora en que empieza la ventana. El botón deshabilitado explica junto a él desde cuándo se puede pedir.",
+  p1:"CTA “Pedir para las 12:00” se reemplaza por “Podrás pedir desde las 08:00”.",p2:"Igual que P1.",p3:"El selector muestra “Mañana · Pronto” deshabilitado.",
+  copy:"<b>Podrás hacer tu pedido anticipado desde las 08:00.</b> Guardamos tu carrito."},
+ {id:"U11",k:"unhappy",t:"Avalancha de pedidos a la hora de apertura",trig:"Muchos pedidos programados se inyectan a la vez a las 12:00.",ca:["CA4"],
+  p1:"Riesgo alto. Mitigar con tope de pedidos anticipados por tienda y una ventana de entrega honesta.",p2:"Igual que P1.",p3:"Resuelto por diseño: cupos por franja e inyección escalonada.",
+  copy:"Carrito con tope alcanzado: <b>Ya no quedan cupos para la apertura.</b> Puedes guardarlo y pedir cuando abramos."},
+ {id:"B1",k:"edge",t:"El cliente quiere editar el pedido programado",trig:"Quiere agregar un producto o cambiar la dirección antes de la apertura.",ca:["CA6"],
+  p1:"No editable: “Cancelar y volver a pedir” restaura el carrito, hasta las 11:55.",p2:"Editable hasta las 11:55; solo ajusta la reserva.",p3:"Editable (productos y franja) hasta 5 min antes de entrar a cocina.",
+  copy:"<b>Puedes cambiar tu pedido hasta que lo enviemos a la tienda</b> (11:55 en P1 y P2; 12:30 para la franja 13:00 – 13:30 en P3)."},
+ {id:"B2",k:"edge",t:"El cliente cancela antes de la apertura",trig:"Cancelación voluntaria con el pedido Programado.",ca:["CA6","CA7"],
+  p1:"Sin costo hasta la inyección; devolución y reversión de estrellas.",p2:"Libera la reserva al instante; no hay devolución que esperar.",p3:"Sin costo hasta 5 min antes de entrar a cocina.",
+  copy:"<b>Pedido cancelado.</b> Liberamos S/ 41.40 en tu tarjeta."},
+ {id:"B3",k:"edge",t:"Cambia de dirección, tienda o canal con el carrito armado",trig:"La nueva tienda tiene otro horario o carta; o cambia de delivery a recojo.",ca:["CA1","CA3"],
+  common:"Revalidar el carrito contra la nueva tienda: nuevo horario de apertura en el banner, productos no disponibles marcados y, si aplica, nueva ventana de entrega.",
+  p1:"Igual en las tres.",p2:"Igual en las tres.",p3:"Además se recalculan las franjas.",
+  copy:"<b>Cambiaste a Miraflores, que abre a las 11:00.</b> Revisamos tu carrito."},
+ {id:"B4",k:"edge",t:"Estrellas del programa de lealtad",trig:"CA7 pide revertir estrellas si corresponde.",ca:["CA7"],
+  common:"Recomendación: acreditar estrellas cuando el pedido se entrega, no al pagar. Así no hay nada que revertir en la mayoría de fallas.",
+  p1:"Si hoy se acreditan al pagar, revertir en toda anulación.",p2:"Acreditar al capturar el cobro; las anulaciones previas no generan estrellas.",p3:"Igual que P1.",
+  copy:"<b>Revertimos 41 estrellas</b> de este pedido anulado."},
+ {id:"B5",k:"edge",t:"El cupón vence antes de la apertura",trig:"Pagó a las 09:40 con un cupón que vence a las 11:59.",ca:["CA2"],
+  common:"Si pagó con el cupón vigente, se respeta. Si solo estaba en el carrito, se revalida al pagar.",
+  p1:"Igual en las tres.",p2:"Se valida al reservar, no al capturar.",p3:"Igual que P1.",
+  copy:"<b>Tu cupón se aplicó</b> y se mantiene aunque tu pedido se prepare más tarde."},
+ {id:"B6",k:"edge",t:"Un combo pierde uno de sus componentes",trig:"La bebida del combo se agota, pero el resto sí está.",ca:["CA7"],
+  common:"Por validar con cada marca: ¿el combo se invalida o tiene sustitutos equivalentes predefinidos (ej. otra bebida del mismo tamaño)? Con sustitutos, se aplica sin preguntar y sin costo.",
+  p1:"Sin sustituto, el combo cuenta como agotado (anula).",p2:"Aplica la preferencia del cliente.",p3:"Pregunta al cliente con el sustituto sugerido.",
+  copy:"<b>Cambiamos la bebida de tu combo</b> por Coca-Cola personal, sin costo extra."}
+];
+const kinds={all:"Todos",happy:"Happy",unhappy:"Unhappy",edge:"Bordes"};
+let fk='all', fca='all';
+function renderFilters(){
+  document.getElementById('caseFilters').innerHTML =
+    Object.entries(kinds).map(([k,l])=>`<button class="fchip" type="button" data-f="k" data-v="${k}" aria-pressed="${fk===k}">${l} <span class="mono">${k==='all'?cases.length:cases.filter(c=>c.k===k).length}</span></button>`).join('') +
+    `<span class="muted" style="margin:0 4px">·</span>` +
+    ['all',...Object.keys(CA)].map(c=>`<button class="fchip" type="button" data-f="ca" data-v="${c}" aria-pressed="${fca===c}" ${c!=='all'?`title="${CA[c]}"`:''}>${c==='all'?'Todos los CA':c}</button>`).join('');
+}
+document.getElementById('caseFilters').addEventListener('click',e=>{const b=e.target.closest('.fchip'); if(!b) return; if(b.dataset.f==='k') fk=b.dataset.v; else fca=b.dataset.v; renderFilters(); renderCases();});
+const ktag={happy:["t-happy","Happy"],unhappy:["t-unhappy","Unhappy"],edge:["t-edge","Borde"]};
+function renderCases(){
+  const list=cases.filter(c=>(fk==='all'||c.k===fk)&&(fca==='all'||c.ca.includes(fca)));
+  document.getElementById('cases').innerHTML = list.length? list.map(c=>`
+    <details class="case">
+      <summary><span class="tag ${ktag[c.k][0]}">${ktag[c.k][1]}</span><span><span class="cid">${c.id}</span> <span class="ct">${c.t}</span></span><span class="chev" aria-hidden="true">›</span></summary>
+      <div class="case-body">
+        <p class="trig">${c.trig}</p>
+        <div class="cas" style="display:flex;gap:6px;flex-wrap:wrap">${c.ca.map(x=>`<span class="ca" title="${CA[x]}">${x}</span>`).join('')}</div>
+        ${c.common?`<div class="common"><b>Para las tres:</b> ${c.common}</div>`:''}
+        <div class="res">${['p1','p2','p3'].map((p,i)=>`<div><span class="rh">P${i+1} · ${P['P'+(i+1)].name}</span>${c[p]}</div>`).join('')}</div>
+        <div class="copy"><span class="eyebrow">Mensaje sugerido</span><br>${c.copy}</div>
+      </div>
+    </details>`).join('') : `<p class="muted">Ningún caso con ese filtro.</p>`;
+}
+renderFilters(); renderCases();
+
+/* ---------- COMPARAR ---------- */
+const COLS=[["P1",P.P1.name],["P2",P.P2.name],["P3",P.P3.name],["P1+","P1 + preferencia de P2 (recomendada)"]];
+const crit = [
+ ["Simplicidad para el cliente",2,[5,3,3,4],["Mismo checkout de siempre","Una decisión extra (si se agota)","Una decisión extra (franja)","Una pregunta corta en el checkout"]],
+ ["Esfuerzo de implementación (5 = menos)",2,[4,2,2,4],["Estado nuevo + job de inyección","Preautorización y captura parcial","Cupos, franjas, inyección escalonada","P1 + un campo y devolución parcial"]],
+ ["Dependencias externas (5 = ninguna)",2,[5,1,4,5],["Ninguna nueva","Depende de la pasarela de pagos","Depende de definir cupos por tienda","Ninguna nueva"]],
+ ["Manejo de producto agotado",1,[2,5,4,4],["Anula todo por un faltante","Decidido antes de pagar","Decide en el momento","Decidido antes de pagar"]],
+ ["Riesgo financiero y operativo (5 = menos)",1,[2,5,3,3],["Cada falla es una devolución","Anular solo libera la reserva","Devoluciones parciales","Devoluciones parciales, menos anulaciones"]],
+ ["Control de capacidad a la apertura",1,[2,2,5,2],["Pico a las 12:00","Pico a las 12:00","Cupos y escalonado","Pico a las 12:00 (tope por tienda)"]],
+ ["Escala a “programar otro día”",1,[2,3,5,2],["Habría que rehacer el checkout","Reserva sirve, falta la hora","Ya tiene selector de día","Igual que P1"]],
+ ["Continuidad con la solución de KFC",1,[4,5,3,4],["Reusa banner y push","Evoluciona el modal","Cambia la entrada a la tienda","Reusa banner y push"]]
+];
+const bars=n=>`<span class="score" aria-label="${n} de 5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')}</span>`;
+const tot=COLS.map((_,i)=>crit.reduce((a,c)=>a+c[2][i],0));
+const wtot=COLS.map((_,i)=>crit.reduce((a,c)=>a+c[2][i]*c[1],0));
+const wmax=crit.reduce((a,c)=>a+5*c[1],0);
+document.getElementById('cmpTable').innerHTML = `<thead><tr><th>Criterio</th><th>Peso</th>${COLS.map(([k,n])=>`<th>${k} · ${n}</th>`).join('')}</tr></thead><tbody>
+  ${crit.map(c=>`<tr><td>${c[0]}</td><td class="mono">×${c[1]}</td>${c[2].map((n,i)=>`<td>${bars(n)}<span class="why">${c[3][i]}</span></td>`).join('')}</tr>`).join('')}
+  <tr class="sum-row"><td>Total simple (máx. ${crit.length*5})</td><td></td>${tot.map(t=>`<td class="mono">${t}</td>`).join('')}</tr>
+  <tr class="sum-row"><td>Total ponderado para un primer lanzamiento (máx. ${wmax})</td><td></td>${wtot.map(t=>`<td class="mono">${t}</td>`).join('')}</tr></tbody>`;
+const caHow = {
+ CA1:["Banner + carrito","Modal 1 vez + carrito","Selector “Cuándo”"],
+ CA2:["Cobro inmediato","Reserva → cobro al aceptar","Cobro inmediato con franja"],
+ CA3:["Tienda, carrito, checkout, confirmación","Modal, carrito, checkout, confirmación","Tienda, selector, carrito, checkout, confirmación"],
+ CA4:["A la apertura","A la apertura + validación de stock","Escalonado por franja"],
+ CA5:["Push + respaldo","Push con monto final","Push + respaldo"],
+ CA6:["Programado → En preparación","Programado → En preparación (+ monto cobrado)","Programado (franja) → En preparación"],
+ CA7:["Anula todo + devuelve + revierte","Preferencia; libera reserva","Pregunta; devuelve parcial"]
+};
+document.getElementById('caTable').innerHTML = `<thead><tr><th>Criterio de aceptación</th><th>Ref. KFC</th><th>P1</th><th>P2</th><th>P3</th></tr></thead><tbody>
+ ${Object.keys(CA).map((k,i)=>`<tr><td><span class="mono">${k}</span> ${CA[k]}</td><td class="${refCov[i][1]}">${refCov[i][2]}</td>${caHow[k].map(h=>`<td><span class="yes">✓</span> ${h}</td>`).join('')}</tr>`).join('')}</tbody>`;
+const qs = [
+ "Ventana de anticipación: ¿desde qué hora del mismo día se habilita el pago? (ej. desde las 08:00 para una tienda que abre a las 12:00).",
+ "Pagos: ¿la pasarela actual soporta preautorización y captura parcial con tarjeta? Define si P2 es viable.",
+ "Combos: ¿un componente agotado invalida el combo o cada marca define sustitutos equivalentes?",
+ "Estrellas: ¿hoy se acreditan al pagar o al entregar?",
+ "Efectivo contra entrega: ¿se permite en pedidos anticipados?",
+ "Capacidad: ¿tope de pedidos anticipados por tienda o por franja?",
+ "Tolerancia: ¿cuántos minutos después de la hora de apertura se declara que la tienda no abrió?",
+ "Carta: con la tienda cerrada, ¿se muestra la carta de la hora de apertura (sin desayunos ni promos de horario ya vencidas)?",
+ "Horarios: confirmar que delivery y recojo tienen horarios propios por tienda y marca.",
+ "Canal de respaldo para quien no tiene push: ¿SMS, WhatsApp o correo?"
+];
+document.getElementById('questions').innerHTML = qs.map(q=>`<li>${q}</li>`).join('');
+
+/* ---------- ROUTING ---------- */
+const views=['referencia','benchmark','propuestas','casos','comparar'];
+function route(){
+  const h=(location.hash||'').slice(1); const v=views.includes(h)?h:'referencia';
+  views.forEach(x=>document.getElementById('v-'+x).hidden = x!==v);
+  document.querySelectorAll('nav.tabs a').forEach(a=>{ if(a.getAttribute('href')==='#'+v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+}
+window.addEventListener('hashchange',()=>{route(); window.scrollTo({top:0});});
+route();
+</script>
+</html>
