@@ -245,7 +245,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
     <h1>Pedido antes de la apertura</h1>
     <p class="lede">Tres flujos para que el cliente agregue al carrito y pague con la tienda cerrada, y que el pedido entre a cocina automáticamente cuando la tienda abre. Parte de la solución actual de KFC y de un benchmark en Mobbin; cada propuesta se puede recorrer pantalla por pantalla y comparar contra 20 casuísticas.</p>
     <div class="clockline">
-      <span class="sign">Ahora <b>09:40</b> · Tienda San Isidro · abre <b>12:00</b></span>
+      <span class="sign"><span style="white-space:nowrap">Ahora <b>09:40</b></span> · <span style="white-space:nowrap">San Isidro abre <b>12:00</b></span></span>
       <span class="muted" style="font-size:13px">Escenario de ejemplo usado en todos los mocks.</span>
     </div>
     <div class="ca-chips" id="caChips"></div>
@@ -360,7 +360,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
     <div class="reco">
       <div class="eyebrow">Recomendación</div>
       <h3>Lanzar P1 con la preferencia “si se agota” de P2, y evolucionar por fases</h3>
-      <div class="phase"><span class="pn">Fase 1</span><p><b>P1 + preferencia simple.</b> Reusa el checkout actual con cobro inmediato, agrega el estado Programado y la inyección a la apertura. Del P2 toma solo la pregunta “si un producto se agota: quitarlo y devolver / cancelar todo”, que evita cancelar un pedido completo por una bebida. Es la ruta más corta que cumple los 7 CA.</p></div>
+      <div class="phase"><span class="pn">Fase 1</span><p><b>P1 + preferencia simple.</b> Reusa el checkout actual con cobro inmediato, agrega el estado Programado y la inyección a la apertura. Del P2 toma solo la pregunta “si un producto se agota: quitarlo y devolver / cancelar todo”, que evita cancelar un pedido completo por una bebida: el checkout de P1 incorpora el bloque “Si un producto se agota” del paso 3 de P2 (sin la reserva) y su banner cambia a “aplicamos lo que elegiste”. Es la ruta más corta que cumple los 7 CA.</p></div>
       <div class="phase"><span class="pn">Fase 2</span><p><b>Reserva en vez de cobro (P2)</b> para tarjetas, si la pasarela de pagos soporta preautorización y captura parcial. Elimina la mayoría de reembolsos y reversiones de estrellas, que es donde CA7 se vuelve caro.</p></div>
       <div class="phase"><span class="pn">Fase 3</span><p><b>Franjas (P3)</b> cuando entre al alcance “programar para otro día” o cuando la data muestre picos de cocina a la hora de apertura.</p></div>
       <p class="muted" style="font-size:14px">P3 tiene el mejor puntaje simple porque resuelve capacidad y escala. Por qué no P3 de entrada: resuelve muy bien la capacidad, pero agrega una decisión (la franja) que la HU no pide y requiere cupos por tienda. Por qué no P2 de entrada: depende de una capacidad de la pasarela que aún no está confirmada.</p>
@@ -508,7 +508,7 @@ const P = {
     why:"Responde la pregunta abierta de la HU antes de que ocurra. El texto de pago aclara la diferencia entre reservar y cobrar. Yape, Plin y efectivo no admiten reserva: para esos medios se cobra al pagar y aplica la devolución de P1.",
     s:[{t:'bar',x:"Pagar"},{t:'row',a:"Cuándo",b:"Hoy al abrir · 12:00"},{t:'opts',h:"Si un producto se agota al abrir",o:[["Quitarlo y no cobrarlo","Recomendado"],["Cancelar todo el pedido",""],["Llamarme para decidir","Si no contestas en 10 min, lo quitamos"]],sel:0},{t:'row',a:"Pago",b:"Visa •• 4821"},{t:'total',x:"S/ 41.40"},{t:'note',x:"Reservamos S/ 41.40 en tu tarjeta. El cobro se hace cuando la tienda acepte tu pedido, por el monto final."},{t:'cta',x:"Confirmar pedido anticipado"}]},
    {k:"happy",t:"Confirmación",d:"Programado · monto reservado",ca:["CA2","CA3","CA6"],ref:"Deliveroo",
-    why:"El cliente puede editar o cancelar hasta la apertura. Cancelar libera la reserva al instante, sin esperar una devolución.",
+    why:"El cliente puede editar o cancelar hasta las 11:55, antes de que el pedido se envíe a la tienda. Cancelar libera la reserva al instante, sin esperar una devolución.",
     s:[{t:'hero',c:'info',i:"◷",b:"Pedido anticipado confirmado",x:"Reservamos S/ 41.40. Aún no te cobramos."},{t:'track',l:["Programado","En preparación","En camino","Entregado"],at:0},{t:'row',a:"Se envía a la tienda",b:"12:00"},{t:'cta',g:1,x:"Editar pedido"},{t:'cta',g:1,x:"Cancelar y liberar reserva"}]},
    {k:"unhappy",t:"12:00 · Inyección: falta un producto",d:"Se aplica “quitarlo” y se cobra el resto",ca:["CA4","CA5","CA7"],ref:"Wolt (“No extra cost”)",
     why:"Al inyectar, la tienda confirma stock. Si falta algo se aplica la preferencia y se captura solo el monto final. El push explica el cambio de monto.",
@@ -686,7 +686,7 @@ const cases = [
   p1:"No editable: “Cancelar y volver a pedir” restaura el carrito, hasta las 11:55.",p2:"Editable hasta las 11:55; solo ajusta la reserva.",p3:"Editable (productos y franja) hasta 5 min antes de entrar a cocina.",
   copy:"<b>Puedes cambiar tu pedido hasta que lo enviemos a la tienda</b> (11:55 en P1 y P2; 12:30 para la franja 13:00 – 13:30 en P3)."},
  {id:"B2",k:"edge",t:"El cliente cancela antes de la apertura",trig:"Cancelación voluntaria con el pedido Programado.",ca:["CA6","CA7"],
-  p1:"Sin costo hasta la inyección; devolución y reversión de estrellas.",p2:"Libera la reserva al instante; no hay devolución que esperar.",p3:"Sin costo hasta 5 min antes de entrar a cocina.",
+  p1:"Sin costo hasta las 11:55; devolución y reversión de estrellas.",p2:"Libera la reserva al instante; no hay devolución que esperar.",p3:"Sin costo hasta 5 min antes de entrar a cocina.",
   copy:"<b>Pedido cancelado.</b> Liberamos S/ 41.40 en tu tarjeta."},
  {id:"B3",k:"edge",t:"Cambia de dirección, tienda o canal con el carrito armado",trig:"La nueva tienda tiene otro horario o carta; o cambia de delivery a recojo.",ca:["CA1","CA3"],
   common:"Revalidar el carrito contra la nueva tienda: nuevo horario de apertura en el banner, productos no disponibles marcados y, si aplica, nueva ventana de entrega.",
