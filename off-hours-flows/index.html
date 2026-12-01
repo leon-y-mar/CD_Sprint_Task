@@ -236,6 +236,32 @@ td .why{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
 ol.q{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
 footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 @media (max-width:600px){#caChips .cat{display:none}}
+/* Journey */
+.persona{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:700 20px var(--f-display)}
+.persona dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 20px;margin:8px 0 0}
+.persona dt{font:600 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.persona dd{margin:2px 0 0;font-size:14px}
+.jmode{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.jgrid{display:grid;grid-template-columns:140px repeat(var(--n),210px);min-width:max-content}
+.jgrid > div{padding:10px 12px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);font-size:13.5px;min-width:0}
+.jgrid > .jl{position:sticky;left:0;z-index:1;background:var(--sunk);font:600 11.5px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.jgrid > .jh{background:var(--surface);display:flex;flex-direction:column;gap:4px}
+.jh .jt{font:700 16px var(--f-display)}
+.jh .jtime{font:500 12px var(--f-mono);color:var(--muted)}
+.jh .mot{align-self:flex-start}
+.jgrid > .jcurve{grid-column:2 / -1;padding:0;background:var(--surface)}
+.jcurve svg{display:block}
+.jgrid .think{font-style:italic}
+.jgrid .pain{background:var(--err-soft)}
+.jgrid .opp{background:var(--ok-soft)}
+.jgrid .fail{background:var(--warn-soft)}
+.jgrid .back{color:var(--muted)}
+.card > .tag{align-self:flex-start}
+.cid-chip{font:500 11px var(--f-mono);padding:1px 5px;border-radius:4px;background:var(--surface);border:1px solid var(--line);white-space:nowrap}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid var(--accent);vertical-align:middle;margin-right:6px}
+.legend i.d{border-top:3px dashed var(--muted)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 
@@ -255,8 +281,9 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
     <a href="#referencia">1 · Referencia KFC</a>
     <a href="#benchmark">2 · Benchmark</a>
     <a href="#propuestas">3 · Propuestas</a>
-    <a href="#casos">4 · Casuísticas</a>
-    <a href="#comparar">5 · Comparar</a>
+    <a href="#journey">4 · Journey</a>
+    <a href="#casos">5 · Casuísticas</a>
+    <a href="#comparar">6 · Comparar</a>
   </nav>
 
   <!-- 1 REFERENCIA -->
@@ -334,6 +361,39 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
         <div class="lane"><span class="st-node k-new">Programado</span><span class="arrow">→ cliente cancela →</span><span class="st-node k-err">Cancelado · reembolso o reserva liberada</span></div>
         <div class="lane"><span class="st-node k-new">Enviando a tienda</span><span class="arrow">→ falla / sin stock / tienda no abre →</span><span class="st-node k-err">Reintentos</span><span class="arrow">→ agota tolerancia →</span><span class="st-node k-err">Anulado · devolución + reversión de estrellas</span></div>
       </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section class="view" id="v-journey" hidden>
+    <div class="stack">
+      <div class="eyebrow">De la referencia a la necesidad</div>
+      <h2>User journey: pedir el almuerzo antes de que abra la tienda</h2>
+      <p class="lede">El mismo cliente y la misma mañana, en dos versiones. <b>Hoy</b> es el recorrido con la solución de KFC (guardar el carrito y esperar). <b>Propuesto</b> es el recorrido que pide la HU, resuelto con la recomendación P1+ (P1 con la preferencia “si algo se agota” de P2). La curva emocional es una hipótesis de diseño para validar en pruebas con usuarios.</p>
+    </div>
+    <div class="card persona">
+      <div class="avatar" aria-hidden="true">A</div>
+      <div>
+        <h3>Andrea, 31 · trabaja en San Isidro</h3>
+        <dl>
+          <div><dt>Meta</dt><dd>Dejar el almuerzo resuelto a las 09:40 y recibirlo antes de su reunión de las 13:00.</dd></div>
+          <div><dt>Contexto</dt><dd>Delivery desde la tienda San Isidro, que abre a las 12:00. Paga con Yape o tarjeta.</dd></div>
+          <div><dt>Le preocupa</dt><dd>Olvidarse de pedir, que llegue tarde o pagar por algo que no llegue completo.</dd></div>
+          <div><dt>Éxito</dt><dd>Pide una sola vez, no tiene que acordarse de nada y recibe entre 12:30 y 12:50.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="jmode" role="group" aria-label="Versión del journey">
+      <button class="fchip" type="button" data-j="pro" aria-pressed="true">Propuesto · P1+</button>
+      <button class="fchip" type="button" data-j="hoy" aria-pressed="false">Hoy · referencia KFC</button>
+      <span class="legend"><span><i></i>Propuesto</span><span><i class="d"></i>Hoy</span><span>◆ Momento de verdad</span></span>
+    </div>
+    <div class="scroll-x" id="journeyWrap"></div>
+    <p class="muted" style="font-size:13px">En pantallas angostas, desliza la tabla hacia los lados. Los códigos (U2, B3…) son casos de la pestaña Casuísticas.</p>
+    <div class="grid3">
+      <div class="card stack"><span class="tag t-unhappy">Mayor dolor hoy</span><h3>09:47 · No poder pagar</h3><p>El objetivo de la HU muere en el carrito. Andrea depende de recordar y de tener el push activo, y su pedido compite con todos los de la apertura.</p></div>
+      <div class="card stack"><span class="tag t-acc">Momentos de verdad</span><h3>Pagar y la apertura</h3><p>Al pagar, Andrea confía si entiende qué pasa si algo falla. A las 12:00, confía si recibe “tu pedido está en preparación”, no un simple “ya abrimos”.</p></div>
+      <div class="card stack"><span class="tag t-happy">Lo que se gana</span><h3>Unos 20 minutos y cero recordatorios</h3><p>Hoy pide a las 12:05 y recibe cerca de las 12:50–13:10 (estimado). Con el pedido programado recibe entre 12:30 y 12:50 sin volver a abrir la app.</p></div>
     </div>
   </section>
 
@@ -776,8 +836,65 @@ const qs = [
 ];
 document.getElementById('questions').innerHTML = qs.map(q=>`<li>${q}</li>`).join('');
 
+/* ---------- JOURNEY ---------- */
+const J = [
+ {t:"Descubre",tm:"09:40",ca:["CA1","CA3"],
+  hoy:{do:"Abre la app para resolver el almuerzo antes de su reunión.",tp:"Home",th:"“¿Ya puedo pedir?”",e:3,pain:"Nada indica que la tienda está cerrada hasta que toca un producto."},
+  pro:{do:"Abre la app y ve la tienda con su hora de apertura.",tp:"Home con banner “Abre hoy a las 12:00”",th:"“Está cerrada, pero puedo dejarlo listo.”",e:4,opp:"Banner fijo con la hora de esta tienda y del canal elegido.",back:"Lee el horario de delivery o recojo de la tienda.",fail:[["U10","fuera de la ventana: solo carrito"]]}},
+ {t:"Arma el carrito",tm:"09:42",ca:["CA1"],
+  hoy:{do:"Toca un producto, aparece el modal, lo cierra y agrega.",tp:"Modal + PDP",th:"“Otra vez el aviso…”",e:2,pain:"El modal se repite en cada producto y el PDP ofrece “Ir a pagar” aunque no se puede."},
+  pro:{do:"Agrega productos sin interrupciones.",tp:"PDP + “Agregado · abre 12:00”",th:"“Igual que siempre.”",e:4,opp:"Quitar “Ir a pagar” del PDP; confirmar con la hora de apertura.",back:"Muestra la carta de la hora de apertura (sin promos que ya habrán vencido).",fail:[["B3","cambia de tienda o canal"],["U7","cambia un precio"]]}},
+ {t:"Decide",tm:"09:45",ca:["CA1","CA3"],
+  hoy:{do:"Ve “¡Pedido guardado!” y el botón Continuar deshabilitado.",tp:"Carrito bloqueado",th:"“¿Tengo que volver a las 12?”",e:2,pain:"Solo existe el camino de esperar, y el motivo del bloqueo está lejos del botón."},
+  pro:{do:"Elige “Pedir para las 12:00” en vez de “Guardar y avisarme”.",tp:"Carrito con dos caminos y entrega estimada",th:"“Lo pido ya y me olvido.”",e:4,opp:"Dos caminos explícitos con la ventana de entrega (12:30 – 12:50).",back:"Calcula la entrega estimada (apertura + preparación + reparto) y revisa el tope de pedidos anticipados.",fail:[["U11","sin cupos: guarda el carrito"]]}},
+ {t:"Paga",tm:"09:47",mot:1,ca:["CA2","CA3","CA7"],
+  hoy:{do:"No puede pagar. Cierra la app y tendrá que acordarse.",tp:"—",th:"“Ojalá me acuerde.”",e:1,pain:"No existe el pedido anticipado: aquí falla el objetivo de la HU."},
+  pro:{do:"Elige qué hacer si algo se agota y paga con Yape.",tp:"Checkout con “Cuándo: hoy al abrir” y la preferencia",th:"“Si falta algo, me lo devuelven. Bien.”",e:4,opp:"Decir la política de faltantes antes de cobrar.",back:"Crea el pedido en estado Programado, cobra y guarda la preferencia.",fail:[["U8","pago rechazado"],["B5","cupón que vence antes"]]}},
+ {t:"Espera",tm:"09:48 – 12:00",ca:["CA3","CA6"],
+  hoy:{do:"Sigue con su día y tiene un carrito guardado.",tp:"Ninguno, o banner “Notificar” si no tiene push",th:"(no piensa en el pedido, y ese es el riesgo)",e:2,pain:"No hay estado ni confirmación. Sin push, nadie le avisa."},
+  pro:{do:"Ve la confirmación; puede revisar o cancelar hasta las 11:55.",tp:"“Pedido programado” + Mis pedidos",th:"“Listo, está en fila.”",e:4,opp:"Estado Programado con su línea de tiempo y respaldo por SMS o WhatsApp.",back:"Cola de pedidos programados por tienda.",fail:[["B1","quiere editar"],["B2","cancela"],["U9","push desactivado"]]}},
+ {t:"La tienda abre",tm:"12:00",mot:1,ca:["CA4","CA5"],
+  hoy:{do:"Recibe “¡Ya abrimos!” y vuelve a la app para pagar.",tp:"Push de apertura",th:"“Ah, cierto, el almuerzo.”",e:4,pain:"El push recuerda, pero el pedido recién empieza. Si algo se agotó, no se envía."},
+  pro:{do:"Recibe “Tu pedido ya está en preparación”.",tp:"Push + seguimiento",th:"“Perfecto, llega a tiempo.”",e:5,opp:"Avisar que el pedido entró a cocina (CA5), no solo que abrió la tienda.",back:"Inyecta el pedido al POS, valida stock, aplica la preferencia y reintenta si falla.",fail:[["U2","producto agotado"],["U3","no abre"],["U4","abre tarde"],["U5","falla técnica"]]}},
+ {t:"Recibe",tm:"12:30 – 12:50",ca:["CA6"],
+  hoy:{do:"Paga a las 12:05 y recibe cerca de las 12:50 – 13:10 (estimado).",tp:"Checkout + seguimiento normal",th:"“Llegó justo para la reunión.”",e:3,pain:"Compite con todos los pedidos de la apertura y pierde el tiempo que ganó."},
+  pro:{do:"Sigue el pedido y lo recibe en la ventana prometida.",tp:"Seguimiento: Programado → En preparación → En camino",th:"“Cumplieron lo que dijeron.”",e:5,opp:"El historial conserva el paso Programado; las estrellas se acreditan al entregar.",back:"Reparto; acredita estrellas al entregar.",fail:[["U6","sin repartidores"],["B4","estrellas"]]}}
+];
+let jm='pro';
+function curve(){
+  const cw=210,h=130,pad=18,W=cw*J.length; const y=e=>pad+(5-e)*(h-2*pad)/4; const x=i=>i*cw+cw/2;
+  const path=k=>J.map((s,i)=>`${i?'L':'M'}${x(i)},${y(s[k].e)}`).join(' ');
+  const grid=[1,2,3,4,5].map(e=>`<line x1="0" x2="${W}" y1="${y(e)}" y2="${y(e)}" stroke="var(--line)" stroke-width="1"/>`).join('');
+  const lab=[[5,'Alta'],[3,'Media'],[1,'Baja']].map(([e,t])=>`<text x="6" y="${y(e)+4}" font-size="11" fill="var(--muted)">${t}</text>`).join('');
+  const dots=k=>J.map((s,i)=>s.mot&&k==='pro'?`<rect x="${x(i)-6}" y="${y(s[k].e)-6}" width="12" height="12" transform="rotate(45 ${x(i)} ${y(s[k].e)})" fill="var(--accent)"/>`:`<circle cx="${x(i)}" cy="${y(s[k].e)}" r="${k===jm?5:3.5}" fill="${k==='pro'?'var(--accent)':'var(--muted)'}"/>`).join('');
+  return `<svg width="${W}" height="${h}" viewBox="0 0 ${W} ${h}" role="img" aria-label="Curva emocional: hoy ${J.map(s=>s.hoy.e).join(', ')}; propuesto ${J.map(s=>s.pro.e).join(', ')} (escala 1 a 5)">${grid}${lab}
+    <path d="${path('hoy')}" fill="none" stroke="var(--muted)" stroke-width="${jm==='hoy'?3:2}" stroke-dasharray="6 5"/>
+    <path d="${path('pro')}" fill="none" stroke="var(--accent)" stroke-width="${jm==='pro'?3:2}" opacity="${jm==='pro'?1:.5}"/>${dots('hoy')}${dots('pro')}</svg>`;
+}
+function renderJourney(){
+  const L=(l)=>`<div class="jl">${l}</div>`;
+  const row=(lab,fn,cls='')=>L(lab)+J.map(s=>`<div class="${cls}">${fn(s)}</div>`).join('');
+  let h=`<div class="jgrid" style="--n:${J.length}">`;
+  h+=L('Etapa')+J.map(s=>`<div class="jh"><span class="jtime">${s.tm}</span><span class="jt">${s.t}</span>${s.mot?'<span class="tag t-acc mot">◆ Momento de verdad</span>':''}</div>`).join('');
+  h+=L('Emoción')+`<div class="jcurve">${curve()}</div>`;
+  h+=row('Hace',s=>s[jm].do);
+  h+=row('Touchpoint',s=>s[jm].tp);
+  h+=row('Piensa',s=>s[jm].th,'think');
+  if(jm==='hoy'){ h+=row('Dolor',s=>s.hoy.pain,'pain'); }
+  else{
+    h+=row('Oportunidad',s=>s.pro.opp,'opp');
+    h+=row('Detrás de escena',s=>s.pro.back,'back');
+    h+=row('Si algo falla',s=>s.pro.fail.map(([c,t])=>`<span class="cid-chip">${c}</span> ${t}`).join('<br>'),'fail');
+  }
+  h+=row('CA',s=>s.ca.map(c=>`<span class="ca" title="${CA[c]}">${c}</span>`).join(' '));
+  document.getElementById('journeyWrap').innerHTML=h+'</div>';
+  document.querySelectorAll('[data-j]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.j===jm));
+}
+document.querySelector('.jmode').addEventListener('click',e=>{const b=e.target.closest('[data-j]'); if(!b) return; jm=b.dataset.j; renderJourney();});
+renderJourney();
+
 /* ---------- ROUTING ---------- */
-const views=['referencia','benchmark','propuestas','casos','comparar'];
+const views=['referencia','benchmark','propuestas','journey','casos','comparar'];
 function route(){
   const h=(location.hash||'').slice(1); const v=views.includes(h)?h:'referencia';
   views.forEach(x=>document.getElementById('v-'+x).hidden = x!==v);
