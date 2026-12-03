@@ -48,9 +48,13 @@ out["portfolio"] = dict(nov=summ(nov), oct=summ(octo), p=ztest(summ(octo)["k"], 
 both = nov+octo
 out["portfolio"]["comment_by_score"] = [sum(r["has_comment"] for r in both if r["score"] == s)/max(1, sum(1 for r in both if r["score"] == s)) for s in range(1, 6)]
 # weekly series (ISO weeks Oct1..Nov30)
-def wk(d): return dt.date.fromisoformat(d).isocalendar()[1]
-weeks = sorted({wk(r["date"]) for r in both})
-out["weeks"] = [dict(w=w, start=str(dt.date.fromisocalendar(2026, w, 1))) for w in weeks]
+# month-aligned 7-day buckets: days 1-7, 8-14, 15-21, 22-28, 29-end (partial)
+def wk(d):
+    x = dt.date.fromisoformat(d); return (x.month, min(4, (x.day - 1)//7))
+weeks = [(m, i) for m in (10, 11) for i in range(5)]
+ends = {10: 31, 11: 30}
+out["weeks"] = [dict(w=f"{m}-{i}", start=f"2026-{m:02d}-{i*7+1:02d}", end=f"2026-{m:02d}-{min(ends[m], i*7+7):02d}",
+                     partial=(i == 4)) for m, i in weeks]
 
 for b in ORDER:
     bn = [r for r in nov if r["brand"] == b]; bo = [r for r in octo if r["brand"] == b]
