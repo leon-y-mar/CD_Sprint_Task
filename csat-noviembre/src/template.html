@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSAT delivery noviembre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a graphics-desk report for brand, ops and growth leads
+   IDEA every answer is a dot: the month's 250 surveys poured into five score columns, like a ballot count
+   PICTURE unit chart of 250 responses by score; brand tabs filter it, theme bars light up the dots that mention a theme
+   COLOUR ice #dff1f7 ground, ink #06222e, hot pink #ff2e7e for the failing point; night #06222e
+   TYPE Space Grotesk 500/600 + Inter
+   LAYOUT laptop: finding + figures left, unit chart right; phone: title, chart, figures, then sections stacked */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--panel:light-dark(#ffffff,#0b2f3d);--ink:light-dark(#06222e,#e6f4f9);--mute:light-dark(#3f5f6c,#9fbfcc);--line:light-dark(#b9d9e4,#1f4a5a);--dot:light-dark(#06222e,#cfe9f2);--hot:#ff2e7e;--hot2:light-dark(#d4105c,#ff6ea4);--good:light-dark(#0b7a5a,#4fd1a5);--soft:light-dark(#c4e3ee,#123c4c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.2vw,48px)}
+h2{font-size:clamp(24px,2.8vw,34px);margin-bottom:8px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:17px;color:var(--mute);max-width:62ch;margin-top:14px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.hot{color:var(--hot2)}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,48px);align-items:stretch}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
+.kpi{background:var(--bg);padding:14px 16px}
+.kpi b{display:block;font:600 clamp(28px,3.4vw,40px)/1 "Space Grotesk",sans-serif;letter-spacing:-.02em}
+.kpi span{display:block;font-size:14px;color:var(--mute);margin-top:6px}
+.kpi i{font-style:normal;font-size:13px;font-weight:600}
+.up{color:var(--good)}.down{color:var(--hot2)}.flat{color:var(--mute)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.tab{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.tab:hover{border-color:var(--ink)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab:focus-visible,.th:focus-visible,.chip:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:clamp(14px,2vw,22px)}
+.fig{position:relative;min-height:380px}
+.hero{display:flex;flex-direction:column}.hero .fig{flex:1}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.tip{position:fixed;z-index:9;pointer-events:none;max-width:300px;background:var(--ink);color:var(--bg);padding:10px 12px;border-radius:6px;font-size:14px;line-height:1.4;opacity:0;transition:opacity .12s}
+.tip b{display:block;font-size:13px;opacity:.75;font-weight:500;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.th{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;width:100%;min-height:44px;padding:4px 6px;border:0;border-radius:4px;background:none;color:var(--ink);font:15px Inter,sans-serif;text-align:left;cursor:pointer}
+.th:hover{background:var(--soft)}
+.th[aria-pressed=true]{background:color-mix(in srgb,var(--hot) 14%,transparent)}
+.track{position:relative;height:14px;background:var(--soft);border-radius:2px}
+.track .bar{position:absolute;left:0;top:0;bottom:0;background:var(--dot);border-radius:2px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.th[aria-pressed=true] .bar{background:var(--hot)}
+.track .tick{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--hot2);transition:left .6s}
+.th .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.note{font-size:14px;color:var(--mute)}
+.forest{display:grid;gap:4px}
+.fr{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.2em 5.2em;gap:10px;align-items:center;min-height:40px;font-size:15px}
+.fr .ax{position:relative;height:26px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.fr .ci{position:absolute;top:12px;height:3px;background:var(--dot);opacity:.35;border-radius:2px}
+.fr .pt{position:absolute;top:6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--hot)}
+.fr .oc{position:absolute;top:7px;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2px solid var(--dot);background:var(--panel)}
+.fr .mid{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.fr.sel{font-weight:600}
+.r{text-align:right}
+.quotes{display:grid;gap:10px;max-height:520px;overflow:auto;padding-right:4px}
+.q{border-left:3px solid var(--line);padding:6px 0 6px 12px;font-size:15px}
+.q.neg{border-color:var(--hot)}
+.q small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chip{font:500 14px Inter,sans-serif;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mini{display:inline-block;width:80px;height:8px;background:var(--soft);vertical-align:middle;margin-right:8px;border-radius:2px;position:relative}
+.mini i{position:absolute;left:0;top:0;bottom:0;background:var(--dot);border-radius:2px}
+.scroll{overflow-x:auto}
+.insight{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.insight li{padding:12px 14px;background:var(--bg);border-radius:4px}
+.insight b{font-family:"Space Grotesk",sans-serif}
+.opp{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.opp .k{font:600 28px/1 "Space Grotesk",sans-serif;color:var(--hot2)}
+.opp p{margin:4px 0 0;font-size:15px}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;background:var(--soft);margin:6px 6px 0 0;white-space:nowrap}
+.raul{background:var(--ink);color:var(--bg)}
+.raul .card{background:color-mix(in srgb,var(--bg) 6%,var(--ink));border-color:color-mix(in srgb,var(--bg) 18%,var(--ink));color:var(--bg)}
+.raul .note,.raul th,.raul .lede{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.raul th,.raul td{border-color:color-mix(in srgb,var(--bg) 18%,var(--ink))}
+.raul .tag{background:color-mix(in srgb,var(--bg) 14%,var(--ink))}
+.mde{display:grid;gap:6px}
+.mr{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+.mr .t{position:relative;height:16px;background:color-mix(in srgb,var(--bg) 12%,var(--ink));border-radius:2px}
+.mr .t i{position:absolute;left:0;top:0;bottom:0;background:var(--hot);border-radius:2px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.mr .t s{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed color-mix(in srgb,var(--bg) 80%,var(--ink))}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.exp .card h3{font-size:18px}
+.exp dl{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:4px 10px;margin:10px 0 0;font-size:14px}
+.exp dt{color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
+.exp dd{margin:0}
+.ice{display:flex;gap:6px;margin-top:10px}
+.ice span{font-size:13px;padding:2px 8px;border-radius:10px;border:1px solid color-mix(in srgb,var(--bg) 30%,var(--ink))}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:18px 0 6px;counter-reset:s}
+.steps div{padding:14px 16px 14px 0;border-top:3px solid var(--hot);font-size:15px}
+.steps b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px;margin-bottom:4px}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.top,.grid2{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.fig{min-height:320px}.th{grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;font-size:14px}.fr{grid-template-columns:6em minmax(0,1fr) 3.6em}.fr .hide{display:none}.steps{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.mini{width:44px}.kpi{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band" id="inicio">
+ <div class="wrap top">
+  <div>
+   <h1 id="headline">En noviembre, 1 de cada 2 pedidos a domicilio decepcionó al cliente, y la queja que más creció fue la demora</h1>
+   <p class="lede" id="lede">250 encuestas CSAT de 5 marcas (1–30 nov 2026). La satisfacción no se movió frente a octubre, pero está partida en dos: o el pedido llega bien y a tiempo, o el cliente pone 1★.</p>
+   <div class="tabs" role="tablist" aria-label="Marca" id="tabs"></div>
+   <div class="kpis" id="kpis"></div>
+  </div>
+  <div class="card hero">
+   <h3 id="dotsTitle">Cada punto es una respuesta</h3>
+   <p class="note" id="dotsNote">Resaltados en rosa: comentarios que mencionan el tema seleccionado abajo. Pasa el cursor por un punto para leerlo.</p>
+   <div class="fig" id="dotsFig"><svg id="dots" role="img" aria-label="Respuestas de noviembre por puntaje"></svg></div>
+   <div class="legend"><span><i style="background:var(--hot)"></i><span id="legHot">Menciona demora</span></span><span><i style="background:var(--dot);opacity:.8"></i>Con comentario</span><span><i style="background:var(--dot);opacity:.35"></i>Sin comentario</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="porque" style="padding-top:0">
+ <div class="wrap grid2">
+  <div class="card">
+   <h2 id="whyTitle">Por qué fallan los pedidos</h2>
+   <p class="note" id="whyNote">Porcentaje de comentarios de clientes insatisfechos (1–3★) que mencionan cada tema. Barra = noviembre; marca rosa = octubre. Toca un tema para resaltarlo en los puntos y filtrar las citas.</p>
+   <div id="themes" role="group" aria-label="Temas"></div>
+  </div>
+  <div class="card">
+   <h2>Lo que dicen, textual</h2>
+   <div class="chips" id="qchips" role="group" aria-label="Filtro de citas"></div>
+   <div class="quotes" id="quotes" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="marca" style="padding-top:0">
+ <div class="wrap">
+  <div class="card">
+   <h2 id="brandTitle">Lectura por marca</h2>
+   <div class="grid2" style="margin-top:12px">
+    <div>
+     <ul class="insight" id="insights"></ul>
+    </div>
+    <div>
+     <h3>CSAT por marca con su margen de error</h3>
+     <p class="note">Punto rosa = noviembre; círculo = octubre; línea = rango probable (IC 95%). Si la línea es larga, el dato aún no alcanza para concluir.</p>
+     <div class="forest" id="forest"></div>
+     <h3 style="margin-top:22px" id="trendTitle">Semana a semana (oct–nov)</h3>
+     <div class="fig" style="min-height:170px" id="trendFig"><svg id="trend" role="img" aria-label="CSAT semanal"></svg></div>
+    </div>
+   </div>
+   <h3 style="margin-top:24px" id="storeTitle">Tiendas con 3 o más respuestas en noviembre</h3>
+   <div class="scroll"><table id="stores"><thead><tr><th>Tienda</th><th class="r">Resp.</th><th>CSAT</th><th class="r">1★</th></tr></thead><tbody></tbody></table></div>
+   <p class="note" style="margin-top:8px">Con menos de 10 respuestas por tienda, este ranking sirve para saber dónde mirar, no para premiar ni sancionar.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="oportunidades" style="padding-top:0">
+ <div class="wrap card">
+  <h2>Seis oportunidades de negocio, ordenadas por impacto y facilidad</h2>
+  <p class="note">Cada una nace de comentarios reales; el número entre paréntesis es cuántas veces aparece en octubre y noviembre.</p>
+  <div id="opps"></div>
+ </div>
+</section>
+
+<section class="band raul" id="raul">
+ <div class="wrap">
+  <h2>Para Raúl: de lo que dicen los clientes a lo que podemos medir</h2>
+  <p class="lede">Los comentarios dicen <em>qué</em> se rompe. No dicen <em>cuánto</em> vale arreglarlo. El paso siguiente es convertir cada tema en una hipótesis medible con una métrica que tenga volumen suficiente.</p>
+  <div class="steps">
+   <div><b>1. Codificar</b>Cada comentario lleva un tema (13 hoy). Pasarlo a motivos predefinidos en la encuesta.</div>
+   <div><b>2. Unir</b>Ligar cada respuesta a su order_id: minutos de entrega, ETA prometido, ítems, cupón, tienda.</div>
+   <div><b>3. Cuantificar</b>Modelo de drivers: cuánto baja la probabilidad de 4–5★ por cada 10 min de retraso o ítem faltante.</div>
+   <div><b>4. Experimentar</b>A/B o switchback con métricas de comportamiento; CSAT como guardrail.</div>
+  </div>
+  <div class="grid2" style="margin-top:22px">
+   <div class="card">
+    <h3>Hoy el CSAT no alcanza para medir experimentos por marca</h3>
+    <p class="note">Cambio mínimo detectable en CSAT con las respuestas de un mes (80% de potencia, α = 0,05). La línea punteada marca 10 puntos, un efecto ambicioso pero realista.</p>
+    <div class="mde" id="mde"></div>
+   </div>
+   <div class="card">
+    <h3>Cuántas respuestas hacen falta</h3>
+    <p class="note">Por grupo, con CSAT base de 47%.</p>
+    <div class="scroll"><table><thead><tr><th>Efecto a detectar</th><th class="r">Respuestas por grupo</th><th class="r">Meses al ritmo actual*</th></tr></thead><tbody id="ss"></tbody></table></div>
+    <p class="note" style="margin-top:10px">*Portafolio completo, 250 respuestas/mes repartidas en dos grupos. Por eso la métrica principal de cada experimento debe ser de comportamiento (conversión, ticket, recompra, reembolsos), que se mide en <em>todos</em> los pedidos y no solo en quienes responden.</p>
+   </div>
+  </div>
+  <h3 style="margin-top:28px;font-size:22px">Backlog de experimentos</h3>
+  <p class="note">Ordenados por ICE (impacto, confianza, facilidad, de 1 a 10). La confianza sale de cuántas veces aparece el problema en los comentarios.</p>
+  <div class="exp" id="exps"></div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <h3>Método y límites</h3>
+  <p id="method"></p>
+  <details><summary>Cómo se codificaron los temas</summary><p>Reglas de palabras clave sobre los comentarios, con revisión manual de falsos positivos. Un comentario puede tener varios temas. Las cuotas se calculan sobre los comentarios de respuestas 1–3★. Es un primer corte rápido: antes de tomar decisiones de inversión, conviene validar la codificación con una muestra revisada por dos personas.</p></details>
+ </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+{
+const D = /*DATA*/null;
+const ORDER = ["ALL","SB","CH","MT","PB","WT"];
+const NAME = {ALL:"Todas",SB:"Starbucks",CH:"Chili's",MT:"Madam Tusan",PB:"Pinkberry",WT:"Wanta"};
+const HASH = {ALL:"todas",SB:"starbucks",CH:"chilis",MT:"madam-tusan",PB:"pinkberry",WT:"wanta"};
+const SHORT = {tiempo:"Demora",incompleto:"Incompleto",promo:"Promos y delivery",tracking:"Tracking",plataforma:"App, web, pagos",error:"Pedido errado",calidad:"Calidad",rider:"Repartidor",atencion:"Atención",soporte:"Encuesta como soporte",loyalty:"Rewards",catalogo:"Catálogo",empaque:"Empaque"};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = (x, d=0) => (x*100).toFixed(d).replace(".", ",") + "%";
+const pp = x => { const v = Math.round(x*1000)/10; return (v>0?"+":v<0?"−":"±") + Math.abs(v).toFixed(1).replace(".", ",") + " pp"; };
+const sig = p => p == null ? "" : p < 0.05 ? "significativo" : "no significativo";
+
+const NARR = {
+ ALL:{h:"En noviembre, 1 de cada 2 pedidos a domicilio decepcionó al cliente, y la queja que más creció fue la demora",
+  l:"250 encuestas CSAT de 5 marcas (1–30 nov 2026). La satisfacción no se movió frente a octubre, pero está partida en dos: o el pedido llega bien y a tiempo, o el cliente pone 1★.",
+  ins:[["Experiencia binaria.","41% puso 1★ y 42% puso 5★; solo 17% quedó en medio. El CSAT está midiendo sobre todo si la operación falló o no."],
+   ["La demora pasó de 25% a 37% de las quejas.","Es el tema que más subió. 12 comentarios de noviembre hablan de una hora o más de espera. El tracking también se duplicó (7% → 14%): cuando el pedido tarda, el cliente no sabe dónde está."],
+   ["El 93% de quienes ponen 1★ explican por qué.","Entre los de 5★ comenta solo el 35%. El texto libre es un mapa de fallas casi completo, no una muestra sesgada de quejosos."],
+   ["La encuesta llega antes que el pedido.","7 clientes la usaron para pedir ayuda (“quiero cambiar de dirección”, “¿puedo recoger mi pedido?”). Eso ensucia la nota y además es una necesidad de soporte sin atender."]]},
+ SB:{h:"Starbucks: la app tiene 23 puntos menos de CSAT que la web, y la espera explica casi la mitad de las quejas",
+  l:"132 respuestas, el 53% del volumen del portafolio. CSAT 48% (44% en octubre), sin cambio significativo.",
+  ins:[["App 45% vs web 68%.","Diferencia significativa (p = 0,04), aunque la web tiene solo 22 respuestas. Vale revisar si la app asigna peor la tienda o promete peores tiempos."],
+   ["Demora en 44% de las quejas.","“40 minutos esperando cuando el Starbucks está a 5 minutos”. 8 comentarios en dos meses dicen que les asignaron una tienda lejana o que el rider tenía 3 marcas por entregar."],
+   ["Rewards no viaja al delivery.","12 menciones en dos meses: estrellas que no cargan, descuento de los lunes solo presencial, beneficios que no se canjean en la app. Es la base más fiel de la marca y se frustra justo en el canal digital."],
+   ["Pagan venti, reciben grande.","5 casos en noviembre. Es un error de preparación que además se siente como cobro indebido."]]},
+ CH:{h:"Chili's: la promesa de delivery gratis desde S/60 falla y erosiona la confianza; es la marca con menor CSAT",
+  l:"54 respuestas, CSAT 41% (39% en octubre). 25 de las 54 son 1★.",
+  ins:[["La promo de delivery gratis no se aplica.","15 comentarios en dos meses, algunos de clientes que igual pusieron 4★. Lenguaje fuerte: “publicidad falsa”, “es una estafa”. Es un problema de lógica del cupón y de comunicación del umbral."],
+   ["Lo que falta son los acompañamientos.","39% de las quejas son pedidos incompletos: gaseosas, salsas, papas, chips, cubiertos. Casi nunca falta el plato principal."],
+   ["La demora subió de 5 a 9 menciones.","“Ya pasó 1 hora y no llega mi pedido” se repite en San Miguel (CSAT 17% con 6 respuestas)."],
+   ["Señal positiva frente a agregadores.","“Me encantan las promociones… ya no pediré x Rappi”. Cuando la promo funciona, el canal propio gana."]]},
+ MT:{h:"Madam Tusan: cayó 14 puntos y el patrón es claro, faltan wantanes, salsas y bebidas",
+  l:"40 respuestas, CSAT 45% (59% en octubre). La caída no es significativa con este volumen (p = 0,19), pero la dirección y los motivos son consistentes.",
+  ins:[["Incompleto en 8 de 21 quejas.","Wantán frito, salsa del chijaukay, jugo, inka kola, un chaufa. Son ítems sueltos que se olvidan al cerrar la bolsa."],
+   ["El cupón de bienvenida falla en la primera compra.","6 menciones en dos meses (S/20, 20%, 50%). Rompe la adquisición en el momento más caro: el primer pedido."],
+   ["Tracking aparece en noviembre.","“Ya va 1 hora, sigue en cocina y no se actualiza el seguimiento”, “no llegó y sale que llegó”. En octubre no había menciones."],
+   ["Calidad percibida por debajo del salón.","“No se parece al contenido que sirven en salón”, siu mai ácido, comida fría."]]},
+ PB:{h:"Pinkberry: mejora sin significancia, pero hay un caso de alérgeno que se debe atender ya",
+  l:"20 respuestas, CSAT 55% (40% en octubre). Con este volumen el rango probable va de 34% a 74%.",
+  ins:[["Riesgo de seguridad alimentaria.","“Mi helado vino con algo rojo que era del red velvet de mi compañera y yo soy alérgica a eso”. Un solo caso basta para revisar el armado y etiquetado de pedidos múltiples."],
+   ["Toppings y sabores equivocados o faltantes.","Arándano y cheesecake bites reemplazados, 2 de 4 helados faltantes."],
+   ["El recojo en tienda funciona.","“Cuando llegué al local mi pedido ya estaba listo, 100% recomendado”. Es un canal a empujar para un producto que sufre con el calor y la demora."]]},
+ WT:{h:"Wanta: 4 respuestas en noviembre no alcanzan para concluir nada",
+  l:"Wanta opera desde las cocinas de Madam Tusan (sus tiendas aparecen con código MT). Con 4 respuestas el rango probable de CSAT va de 30% a 95%.",
+  ins:[["Comparte cocina y problemas con Madam Tusan.","Pedido incompleto o errado y una salsa olvidada en octubre: el mismo patrón."],
+   ["Lo que gusta es el sabor.","“Rapidez y platos deliciosos”, “Muy rico. Bravissimo”."],
+   ["Acción: juntarla con Madam Tusan para el análisis operativo","y subir la tasa de respuesta antes de leer su CSAT por separado."]]}
+};
+
+const OPPS = [
+ {t:"Arreglar el motor de promociones y cupones", b:"CH, MT, SB", ev:"Delivery gratis desde S/60 que no se aplica (15), cupón de bienvenida que no valida (6), descuento de los lunes solo en tienda. Es una corrección de producto con retorno inmediato: cada falla convierte una promo pagada en un cliente que se siente engañado.", tags:["Rápido de implementar","Protege reputación"]},
+ {t:"Prometer un tiempo de entrega honesto y mostrarlo en vivo", b:"Todas", ev:"Demora es el tema #1 (37% de quejas, subió 12 pp). Tracking se duplicó. Un ETA visible antes de pagar deja elegir al cliente; uno incumplido lo pierde.", tags:["Mayor impacto","Requiere datos de operación"]},
+ {t:"Checklist de acompañamientos antes de cerrar la bolsa", b:"CH, MT, PB", ev:"Gaseosas, salsas, wantanes, cubiertos, toppings. Cada faltante es un reembolso o un cliente que no vuelve. Medible en reembolsos por cada 100 pedidos.", tags:["Bajo costo","Operación en tienda"]},
+ {t:"Llevar Rewards al delivery", b:"SB", ev:"Estrellas, beneficios y descuento de los lunes en la app (12). El cliente más fiel paga envío y además pierde su beneficio.", tags:["Retención","Ticket"]},
+ {t:"Rehacer el momento de la encuesta", b:"Todas", ev:"Dispararla después de la entrega confirmada y agregar un botón de ayuda. Hoy hay clientes pidiendo soporte dentro del CSAT.", tags:["Mejor dato","Costo casi cero"]},
+ {t:"Asignar la tienda más cercana y limitar pedidos por rider", b:"SB", ev:"“Hay dos Starbucks cerca y lo envían desde El Olivar”, “tiene 3 marcas que atender”. Bebidas heladas no resisten un ruteo largo.", tags:["Tiempo de entrega","Costo logístico"]}
+];
+
+const EXPS = [
+ {t:"Barra de progreso hacia el delivery gratis + beneficio aplicado solo", b:"CH, MT", h:"Si el cliente ve cuánto le falta y el beneficio se aplica sin código, sube el ticket y desaparecen las quejas de “publicidad falsa”.", m:"Ticket promedio y % de pedidos ≥ S/60", g:"Margen por pedido, CSAT", d:"A/B por usuario en checkout", n:"~2.000 sesiones de checkout por grupo para +3% de ticket", ice:[8,8,8]},
+ {t:"ETA en rango, visible antes de pagar", b:"Todas", h:"Mostrar un rango honesto (35–50 min) baja cancelaciones y consultas de “¿dónde está mi pedido?” aunque el tiempo real no cambie.", m:"Tasa de cancelación y contactos por pedido", g:"Conversión checkout, CSAT", d:"Switchback por tienda y franja horaria (la flota es compartida)", n:"4 semanas, todas las tiendas Lima", ice:[9,7,6]},
+ {t:"Checklist de acompañamientos en el POS", b:"CH, MT, PB", h:"Confirmar salsas, bebidas y cubiertos al cerrar la bolsa reduce pedidos incompletos a la mitad.", m:"Reembolsos por ítem faltante cada 100 pedidos", g:"Tiempo de despacho", d:"Stepped-wedge: se activa por tiendas en olas", n:"20+ tiendas, 6 semanas", ice:[7,8,7]},
+ {t:"Rewards en delivery: descuento de los lunes y canje en la app", b:"SB", h:"Socios que pueden usar su beneficio en delivery piden con más frecuencia.", m:"Pedidos delivery por socio a 30 días", g:"Margen, canibalización de tienda", d:"Holdout del 10% de socios", n:"Depende de la base activa; con 10.000 socios se detecta +5%", ice:[8,6,5]},
+ {t:"Encuesta post-entrega con motivos y botón de ayuda", b:"Todas", h:"Encuestar después de la entrega confirmada sube la tasa de respuesta y da una nota más limpia.", m:"Tasa de respuesta y % de comentarios que piden soporte", g:"Contactos al call center", d:"A/B del disparador (al pagar vs al entregar)", n:"2 semanas", ice:[6,9,9]},
+ {t:"Asignación a tienda más cercana y tope de pedidos por rider", b:"SB", h:"Ruteos más cortos bajan el percentil 90 del tiempo de entrega y los derrames.", m:"P90 de minutos de entrega", g:"Costo por entrega, utilización de riders", d:"Switchback por zona y hora", n:"3–4 semanas", ice:[8,6,4]},
+ {t:"Yape y Plin en el checkout", b:"CH, SB", h:"Billeteras locales reducen el abandono por fallas de tarjeta (“no se puede pagar con tarjeta”, “código SMS”).", m:"Conversión del checkout", g:"Costo de procesamiento", d:"A/B por usuario", n:"~3.000 checkouts por grupo para +2 pp", ice:[6,6,6]}
+].map(e => ({...e, s:(e.ice[0]+e.ice[1]+e.ice[2])/3})).sort((a,b) => b.s - a.s);
+
+let brand = "ALL", theme = "tiempo", qf = "neg";
+const tip = document.getElementById("tip");
+const rowsFor = b => D.rows.filter(r => b === "ALL" || r[0] === b);
+const stat = b => b === "ALL" ? D.portfolio : D.brands[b];
+
+function showTip(e, html){ tip.innerHTML = html; tip.style.opacity = 1; const w = tip.offsetWidth, h = tip.offsetHeight; let x = e.clientX + 14, y = e.clientY + 14; if (x + w > innerWidth - 8) x = e.clientX - w - 14; if (y + h > innerHeight - 8) y = e.clientY - h - 14; tip.style.left = Math.max(8,x) + "px"; tip.style.top = Math.max(8,y) + "px"; }
+function hideTip(){ tip.style.opacity = 0; }
+
+function renderTabs(){
+ document.getElementById("tabs").innerHTML = ORDER.map(b => `<button class="tab" role="tab" id="tab-${b}" aria-selected="${b===brand}" data-b="${b}">${NAME[b]}${b==="ALL"?"":` <span class="num" style="opacity:.6">${D.brands[b].nov.n}</span>`}</button>`).join("");
+}
+
+function renderKpis(){
+ const S = stat(brand), n = S.nov, o = S.oct, d = n.csat - o.csat;
+ const cls = Math.abs(d) < 0.005 ? "flat" : d > 0 ? "up" : "down";
+ const th = S.themes.items[0];
+ document.getElementById("kpis").innerHTML = [
+  `<div class="kpi"><b class="num">${pct(n.csat)}</b><span>CSAT noviembre (4–5★) <i class="${cls}">${pp(d)} vs oct</i><br>${sig(S.p)} · rango ${pct(n.lo)}–${pct(n.hi)}</span></div>`,
+  `<div class="kpi"><b class="num">${n.n}</b><span>respuestas en noviembre<br>${o.n} en octubre</span></div>`,
+  `<div class="kpi"><b class="num hot">${pct(n.ones)}</b><span>pusieron 1★<br>${pct(o.ones)} en octubre</span></div>`,
+  `<div class="kpi"><b class="num">${th ? pct(th.share) : "—"}</b><span>${th ? `de las quejas menciona <strong>${esc(SHORT[th.key].toLowerCase())}</strong>, el tema #1` : "sin quejas con comentario"}</span></div>`
+ ].join("");
+}
+
+/* unit chart */
+const svg = document.getElementById("dots");
+let layoutCache = null;
+function drawDots(){
+ const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
+ const rs = rowsFor(brand);
+ const cols = [1,2,3,4,5].map(s => rs.filter(r => r[1] === s).sort((a,b) => (b[6].includes(theme)) - (a[6].includes(theme)) || (b[5]?1:0) - (a[5]?1:0)));
+ const padB = 46, padT = 26, gw = W / 5, maxN = Math.max(8, ...cols.map(c => c.length));
+ const cw = gw - 14, chh = H - padB - padT; let per = 1, cell = 0;
+ for (let k = 1; k <= 60; k++) { const c = Math.min(cw / k, chh / Math.ceil(maxN / k)); if (c > cell) { cell = c; per = k; } }
+ cell = Math.min(cell, 22); const r = Math.max(1.6, cell / 2 - 0.7);
+ let out = "";
+ cols.forEach((c, i) => {
+  const x0 = i * gw + (gw - per * cell) / 2 + cell / 2;
+  c.forEach((row, j) => {
+   const cx = x0 + (j % per) * cell, cy = H - padB - cell / 2 - Math.floor(j / per) * cell;
+   const on = row[6].includes(theme);
+   const idx = D.rows.indexOf(row);
+   out += `<circle data-i="${idx}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${on ? "var(--hot)" : "var(--dot)"}" fill-opacity="${on ? 1 : row[5] ? .78 : .38}" style="animation-delay:${(j*6 + i*40)}ms"/>`;
+  });
+  const lab = i * gw + gw / 2, n = c.length, k = c.filter(rw => rw[6].includes(theme)).length;
+  out += `<text x="${lab}" y="${H - 24}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${i+1}★</text><text x="${lab}" y="${H - 6}" text-anchor="middle">${n}${W > 420 ? " resp." : ""}</text>`;
+  if (n) out += `<text x="${lab}" y="${Math.max(14, H - padB - Math.ceil(n / per) * cell - 8)}" text-anchor="middle" style="fill:var(--ink)">${pct(n / rs.length)}</text>`;
+ });
+ svg.innerHTML = `<style>circle{animation:drop .7s cubic-bezier(.2,.8,.2,1) both;cursor:pointer}@keyframes drop{from{transform:translateY(-40px);opacity:0}}</style>` + out;
+}
+svg.addEventListener("mousemove", e => {
+ const c = e.target.closest("circle"); if (!c) return hideTip();
+ const r = D.rows[+c.dataset.i];
+ showTip(e, `<b>${"★".repeat(r[1])}${"☆".repeat(5-r[1])} · ${esc(NAME[r[0]])} · ${esc(r[2].replace(/^\w+ \d+ ?-? ?/,""))} · ${esc(r[3].slice(8))}/${esc(r[3].slice(5,7))}</b>${r[5] ? esc(r[5]) : "<i>Sin comentario</i>"}`);
+});
+svg.addEventListener("mouseleave", hideTip);
+const roDots = new ResizeObserver(() => drawDots()); roDots.observe(svg);
+
+function renderThemes(){
+ const S = stat(brand), items = S.themes.items, base = S.themes.base;
+ const octMap = {}; S.themes_oct.items.forEach(t => octMap[t.key] = t.share);
+ const max = Math.max(0.4, ...items.map(t => t.share), ...Object.values(octMap));
+ if (!items.length){ document.getElementById("themes").innerHTML = `<p class="note">No hay comentarios de clientes insatisfechos en noviembre para esta marca.</p>`; return; }
+ if (!items.find(t => t.key === theme)) theme = items[0].key;
+ document.getElementById("whyNote").textContent = `Porcentaje de los ${base} comentarios de clientes insatisfechos (1–3★) que menciona cada tema. Barra = noviembre; marca rosa = octubre. Toca un tema para resaltarlo en los puntos y filtrar las citas.`;
+ document.getElementById("themes").innerHTML = items.map(t => {
+  const o = octMap[t.key] || 0;
+  return `<button class="th" data-t="${t.key}" aria-pressed="${t.key===theme}" title="${esc(D.themes[t.key])}"><span>${esc(SHORT[t.key])}</span><span class="track"><span class="bar" style="width:${(t.share/max*100).toFixed(1)}%"></span><span class="tick" style="left:${(o/max*100).toFixed(1)}%"></span></span><span class="v">${pct(t.share)}</span></button>`;
+ }).join("");
+ document.getElementById("legHot").textContent = "Menciona " + SHORT[theme].toLowerCase();
+}
+
+function renderQuotes(){
+ const qs = rowsFor(brand).filter(r => r[5]);
+ const chips = [["neg","Insatisfechos"],["pos","Satisfechos"],["theme","Tema: " + SHORT[theme].toLowerCase()]];
+ document.getElementById("qchips").innerHTML = chips.map(([k,l]) => `<button class="chip" data-q="${k}" aria-pressed="${qf===k}">${esc(l)}</button>`).join("");
+ const list = qs.filter(r => qf === "neg" ? r[1] <= 3 : qf === "pos" ? r[1] >= 4 : r[6].includes(theme)).sort((a,b) => a[1]-b[1] || (b[5].length - a[5].length));
+ document.getElementById("quotes").innerHTML = list.length ? list.map(r => `<div class="q ${r[1]<=3?"neg":""}">${esc(r[5])}<small>${r[1]}★ · ${esc(NAME[r[0]])} · ${esc(r[2])} · ${esc(r[3].slice(8))}/${esc(r[3].slice(5,7))}</small></div>`).join("") : `<p class="note">Sin comentarios en este filtro.</p>`;
+}
+
+function renderBrand(){
+ const N = NARR[brand];
+ document.getElementById("headline").textContent = N.h;
+ document.getElementById("lede").textContent = N.l;
+ document.getElementById("brandTitle").textContent = brand === "ALL" ? "Lectura del portafolio" : "Lectura de " + NAME[brand];
+ document.getElementById("insights").innerHTML = N.ins.map(([a,b]) => `<li><b>${esc(a)}</b> ${esc(b)}</li>`).join("");
+ /* forest */
+ const list = ["ALL","SB","CH","MT","PB","WT"];
+ document.getElementById("forest").innerHTML = `<div class="fr note"><span></span><span style="display:flex;justify-content:space-between"><span>0%</span><span>50%</span><span>100%</span></span><span class="r">Nov</span><span class="r hide">Δ vs oct</span></div>` + list.map(b => {
+  const S = stat(b), n = S.nov, o = S.oct, d = n.csat - o.csat;
+  return `<div class="fr ${b===brand?"sel":""}"><span>${NAME[b]==="Todas"?"Portafolio":NAME[b]}</span><span class="ax"><span class="mid" style="left:50%"></span><span class="ci" style="left:${n.lo*100}%;width:${(n.hi-n.lo)*100}%"></span><span class="oc" style="left:${o.csat*100}%"></span><span class="pt" style="left:${n.csat*100}%"></span></span><span class="r num">${pct(n.csat)}</span><span class="r num hide ${Math.abs(d)<.005?"flat":d>0?"up":"down"}">${pp(d)}</span></div>`;
+ }).join("");
+ /* stores */
+ const tb = document.querySelector("#stores tbody");
+ const st = brand === "ALL" ? Object.keys(D.brands).flatMap(b => D.brands[b].stores) : D.brands[brand].stores;
+ const rows = st.filter(s => s.n >= 3).sort((a,b) => a.csat - b.csat || b.n - a.n);
+ document.getElementById("storeTitle").textContent = brand === "ALL" ? "Tiendas con 3 o más respuestas en noviembre, de menor a mayor CSAT" : `Tiendas de ${NAME[brand]} con 3 o más respuestas, de menor a mayor CSAT`;
+ tb.innerHTML = rows.length ? rows.slice(0, brand === "ALL" ? 12 : 20).map(s => `<tr><td>${esc(s.store)}</td><td class="n">${s.n}</td><td class="n" style="text-align:left"><span class="mini"><i style="width:${s.csat*100}%"></i></span>${pct(s.csat)}</td><td class="n">${s.dist[0]}</td></tr>`).join("") : `<tr><td colspan="4" class="note">Ninguna tienda llega a 3 respuestas este mes.</td></tr>`;
+ drawTrend();
+}
+
+const tsvg = document.getElementById("trend");
+function drawTrend(){
+ const W = tsvg.clientWidth, H = tsvg.clientHeight; if (!W || !H) return;
+ const ser = brand === "ALL" ? D.weeks.map((w,i) => { let n = 0, k = 0; Object.values(D.brands).forEach(B => { const s = B.series[i]; if (s.n){ n += s.n; k += s.csat * s.n; } }); return {n, csat: n ? k/n : null}; }) : D.brands[brand].series;
+ const m = {l:34, r:10, t:12, b:26}, iw = W - m.l - m.r, ih = H - m.t - m.b, nW = ser.length;
+ const x = i => m.l + (i + .5) * iw / nW, y = v => m.t + ih * (1 - v);
+ const maxN = Math.max(...ser.map(s => s.n));
+ let g = [0,.5,1].map(v => `<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v*100}%</text>`).join("");
+ const novStart = D.weeks.findIndex(w => w.start >= "2026-10-27");
+ g += `<rect x="${m.l + novStart*iw/nW}" y="${m.t}" width="${(nW-novStart)*iw/nW}" height="${ih}" fill="var(--soft)" opacity=".55"/><text x="${m.l + novStart*iw/nW + 6}" y="${m.t+12}">noviembre</text>`;
+ const pts = ser.map((s,i) => s.csat == null ? null : [x(i), y(s.csat), s]).filter(Boolean);
+ g += `<path d="${pts.map((p,i) => (i?"L":"M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("")}" fill="none" stroke="var(--dot)" stroke-width="2"/>`;
+ g += pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="${(2.5 + 5*Math.sqrt(p[2].n/maxN)).toFixed(1)}" fill="var(--hot)" fill-opacity=".85"><title>${pct(p[2].csat)} · ${p[2].n} resp.</title></circle>`).join("");
+ g += D.weeks.map((w,i) => (W < 520 && i % 2) ? "" : `<text x="${x(i)}" y="${H-6}" text-anchor="middle">${w.start.slice(8)}/${w.start.slice(5,7)}</text>`).join("");
+ tsvg.innerHTML = g;
+ document.getElementById("trendTitle").textContent = "Semana a semana (oct–nov), tamaño del punto = respuestas";
+}
+const roTrend = new ResizeObserver(() => drawTrend()); roTrend.observe(tsvg);
+
+function renderStatic(){
+ document.getElementById("opps").innerHTML = OPPS.map((o,i) => `<div class="opp"><span class="k">${i+1}</span><div><h3>${esc(o.t)} <span class="note" style="font-weight:400;font-family:Inter">· ${esc(o.b)}</span></h3><p>${esc(o.ev)}</p>${o.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div></div>`).join("");
+ const mlist = ["ALL","SB","CH","MT","PB","WT"].map(b => [b === "ALL" ? "Portafolio" : NAME[b], stat(b).mde, stat(b).nov.n]);
+ document.getElementById("mde").innerHTML = mlist.map(([l,v,n]) => `<div class="mr"><span>${l} <span class="note num">(${n})</span></span><span class="t"><i style="width:0" data-w="${Math.min(100, v*100/0.9*100/100).toFixed(1)}"></i><s style="left:${(10/90*100).toFixed(1)}%"></s></span><span class="r num">±${Math.round(v*100)} pp</span></div>`).join("");
+ requestAnimationFrame(() => setTimeout(() => document.querySelectorAll("#mde i").forEach(i => i.style.width = i.dataset.w + "%"), 120));
+ const base = D.portfolio.nov.csat;
+ document.getElementById("ss").innerHTML = [5,10,15].map(e => { const n = Math.ceil(7.84 * 2 * base * (1-base) / (e/100)**2); return `<tr><td>${e} puntos</td><td class="n">${n.toLocaleString("es-PE")}</td><td class="n">${(2*n/D.portfolio.nov.n).toFixed(1).replace(".",",")}</td></tr>`; }).join("");
+ document.getElementById("exps").innerHTML = EXPS.map(e => `<div class="card"><h3>${esc(e.t)}</h3><span class="tag">${esc(e.b)}</span><p style="margin-top:10px;font-size:15px">${esc(e.h)}</p><dl><dt>Métrica</dt><dd>${esc(e.m)}</dd><dt>Guardrail</dt><dd>${esc(e.g)}</dd><dt>Diseño</dt><dd>${esc(e.d)}</dd><dt>Tamaño</dt><dd>${esc(e.n)}</dd></dl><div class="ice"><span>I ${e.ice[0]}</span><span>C ${e.ice[1]}</span><span>E ${e.ice[2]}</span><span style="border-color:var(--hot);font-weight:600">ICE ${e.s.toFixed(1).replace(".",",")}</span></div></div>`).join("");
+ const M = D.meta;
+ document.getElementById("method").textContent = `Fuente: ${M.source}. Las exportaciones traen respuestas desde el 1 de octubre; el reporte usa noviembre (${D.portfolio.nov.n} respuestas) y octubre (${D.portfolio.oct.n}) como línea base, y excluye ${M.excluded} respuestas del 1–2 de diciembre. CSAT = % de respuestas 4–5★. Rangos con intervalo de Wilson al 95%; comparaciones con prueba z de dos proporciones. Starbucks registra canal App/Web; las demás marcas solo Web. Se ocultaron un DNI y un mensaje personal que aparecían en comentarios. Los tamaños de muestra de los experimentos son estimaciones de orden de magnitud y deben recalcularse con el tráfico real.`;
+}
+
+function setBrand(b, push){
+ brand = b; renderTabs(); renderKpis(); renderThemes(); drawDots(); renderQuotes(); renderBrand();
+ if (push) { try { history.replaceState(null, "", "#" + HASH[b]); } catch(e) { location.hash = HASH[b]; } }
+}
+document.getElementById("tabs").addEventListener("click", e => { const t = e.target.closest(".tab"); if (t) setBrand(t.dataset.b, true); });
+document.getElementById("tabs").addEventListener("keydown", e => {
+ if (!["ArrowRight","ArrowLeft"].includes(e.key)) return;
+ const i = ORDER.indexOf(brand), j = (i + (e.key === "ArrowRight" ? 1 : ORDER.length - 1)) % ORDER.length;
+ setBrand(ORDER[j], true); document.getElementById("tab-" + ORDER[j]).focus();
+});
+document.getElementById("themes").addEventListener("click", e => { const t = e.target.closest(".th"); if (!t) return; theme = t.dataset.t; qf = "theme"; renderThemes(); drawDots(); renderQuotes(); });
+document.getElementById("qchips").addEventListener("click", e => { const c = e.target.closest(".chip"); if (!c) return; qf = c.dataset.q; renderQuotes(); });
+function fromHash(){ const h = location.hash.slice(1); const b = Object.keys(HASH).find(k => HASH[k] === h); return b || "ALL"; }
+addEventListener("hashchange", () => setBrand(fromHash(), false));
+renderStatic(); setBrand(fromHash(), false);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,4136 @@
+{
+ "meta": {
+  "source": "Google Drive · Noviembre/{marca}/XX CSAT 1-5.xlsx (24 archivos)",
+  "period": "1–30 nov 2026",
+  "baseline": "1–31 oct 2026",
+  "excluded": 15,
+  "total_rows": 537,
+  "scale": "CSAT = % de respuestas 4–5 (top-2-box) sobre escala 1–5"
+ },
+ "themes": {
+  "tiempo": "Demora / tiempo de entrega",
+  "incompleto": "Pedido incompleto / faltantes",
+  "error": "Pedido errado / mal preparado",
+  "calidad": "Calidad / temperatura del producto",
+  "empaque": "Empaque / derrames",
+  "promo": "Promos, cupones y costo de delivery",
+  "plataforma": "App / web / pagos",
+  "tracking": "Tracking y comunicación del pedido",
+  "rider": "Repartidor / ruteo",
+  "loyalty": "Rewards / fidelización",
+  "catalogo": "Catálogo y personalización",
+  "soporte": "Encuesta usada como canal de soporte",
+  "atencion": "Atención / servicio general"
+ },
+ "brands": {
+  "SB": {
+   "name": "Starbucks",
+   "nov": {
+    "n": 132,
+    "csat": 0.48484848484848486,
+    "lo": 0.40123120484700636,
+    "hi": 0.5693227344469949,
+    "avg": 3.0757575757575757,
+    "dist": [
+     52,
+     6,
+     10,
+     8,
+     56
+    ],
+    "ones": 0.3939393939393939,
+    "comment_rate": 0.7121212121212122,
+    "k": 64
+   },
+   "oct": {
+    "n": 133,
+    "csat": 0.44360902255639095,
+    "lo": 0.3619360654685559,
+    "hi": 0.528448145180837,
+    "avg": 2.9849624060150375,
+    "dist": [
+     50,
+     11,
+     13,
+     9,
+     50
+    ],
+    "ones": 0.37593984962406013,
+    "comment_rate": 0.6917293233082706,
+    "k": 59
+   },
+   "p": 0.500910886974766,
+   "themes": {
+    "base": 66,
+    "items": [
+     {
+      "key": "tiempo",
+      "label": "Demora / tiempo de entrega",
+      "n": 29,
+      "share": 0.4393939393939394
+     },
+     {
+      "key": "plataforma",
+      "label": "App / web / pagos",
+      "n": 12,
+      "share": 0.18181818181818182
+     },
+     {
+      "key": "tracking",
+      "label": "Tracking y comunicación del pedido",
+      "n": 12,
+      "share": 0.18181818181818182
+     },
+     {
+      "key": "error",
+      "label": "Pedido errado / mal preparado",
+      "n": 10,
+      "share": 0.15151515151515152
+     },
+     {
+      "key": "rider",
+      "label": "Repartidor / ruteo",
+      "n": 9,
+      "share": 0.13636363636363635
+     },
+     {
+      "key": "promo",
+      "label": "Promos, cupones y costo de delivery",
+      "n": 9,
+      "share": 0.13636363636363635
+     },
+     {
+      "key": "atencion",
+      "label": "Atención / servicio general",
+      "n": 8,
+      "share": 0.12121212121212122
+     },
+     {
+      "key": "soporte",
+      "label": "Encuesta usada como canal de soporte",
+      "n": 6,
+      "share": 0.09090909090909091
+     },
+     {
+      "key": "loyalty",
+      "label": "Rewards / fidelización",
+      "n": 6,
+      "share": 0.09090909090909091
+     },
+     {
+      "key": "incompleto",
+      "label": "Pedido incompleto / faltantes",
+      "n": 5,
+      "share": 0.07575757575757576
+     },
+     {
+      "key": "calidad",
+      "label": "Calidad / temperatura del producto",
+      "n": 4,
+      "share": 0.06060606060606061
+     },
+     {
+      "key": "catalogo",
+      "label": "Catálogo y personalización",
+      "n": 4,
+      "share": 0.06060606060606061
+     }
+    ]
+   },
+   "themes_oct": {
+    "base": 69,
+    "items": [
+     {
+      "key": "tiempo",
+      "label": "Demora / tiempo de entrega",
+      "n": 24,
+      "share": 0.34782608695652173
+     },
+     {
+      "key": "plataforma",
+      "label": "App / web / pagos",
+      "n": 12,
+      "share": 0.17391304347826086
+     },
+     {
+      "key": "error",
+      "label": "Pedido errado / mal preparado",
+      "n": 10,
+      "share": 0.14492753623188406
+     },
+     {
+      "key": "catalogo",
+      "label": "Catálogo y personalización",
+      "n": 10,
+      "share": 0.14492753623188406
+     },
+     {
+      "key": "rider",
+      "label": "Repartidor / ruteo",
+      "n": 8,
+      "share": 0.11594202898550725
+     },
+     {
+      "key": "incompleto",
+      "label": "Pedido incompleto / faltantes",
+      "n": 8,
+      "share": 0.11594202898550725
+     },
+     {
+      "key": "tracking",
+      "label": "Tracking y comunicación del pedido",
+      "n": 7,
+      "share": 0.10144927536231885
+     },
+     {
+      "key": "promo",
+      "label": "Promos, cupones y costo de delivery",
+      "n": 7,
+      "share": 0.10144927536231885
+     },
+     {
+      "key": "empaque",
+      "label": "Empaque / derrames",
+      "n": 6,
+      "share": 0.08695652173913043
+     },
+     {
+      "key": "calidad",
+      "label": "Calidad / temperatura del producto",
+      "n": 6,
+      "share": 0.08695652173913043
+     },
+     {
+      "key": "atencion",
+      "label": "Atención / servicio general",
+      "n": 4,
+      "share": 0.057971014492753624
+     },
+     {
+      "key": "soporte",
+      "label": "Encuesta usada como canal de soporte",
+      "n": 4,
+      "share": 0.057971014492753624
+     },
+     {
+      "key": "loyalty",
+      "label": "Rewards / fidelización",
+      "n": 3,
+      "share": 0.043478260869565216
+     }
+    ]
+   },
+   "stores": [
+    {
+     "store": "SB 011 - PARQUE SUR",
+     "n": 17,
+     "csat": 0.47058823529411764,
+     "lo": 0.26164801196088106,
+     "hi": 0.6903710268845051,
+     "avg": 3.0,
+     "dist": [
+      7,
+      1,
+      1,
+      1,
+      7
+     ],
+     "ones": 0.4117647058823529,
+     "comment_rate": 0.5882352941176471,
+     "k": 8
+    },
+    {
+     "store": "SB 010 - CONQUISTADORES",
+     "n": 13,
+     "csat": 0.46153846153846156,
+     "lo": 0.23205754301488138,
+     "hi": 0.7085656756816795,
+     "avg": 2.8461538461538463,
+     "dist": [
+      7,
+      0,
+      0,
+      0,
+      6
+     ],
+     "ones": 0.5384615384615384,
+     "comment_rate": 0.6923076923076923,
+     "k": 6
+    },
+    {
+     "store": "SB 066 - AREQUIPA 1300",
+     "n": 10,
+     "csat": 0.4,
+     "lo": 0.16817758120350967,
+     "hi": 0.6873304525498135,
+     "avg": 2.4,
+     "dist": [
+      6,
+      0,
+      0,
+      2,
+      2
+     ],
+     "ones": 0.6,
+     "comment_rate": 0.9,
+     "k": 4
+    },
+    {
+     "store": "SB 099 - PEDRO VENTURO",
+     "n": 10,
+     "csat": 0.4,
+     "lo": 0.16817758120350967,
+     "hi": 0.6873304525498135,
+     "avg": 3.0,
+     "dist": [
+      4,
+      0,
+      2,
+      0,
+      4
+     ],
+     "ones": 0.4,
+     "comment_rate": 0.7,
+     "k": 4
+    },
+    {
+     "store": "SB 084 - MEGAPLAZA II",
+     "n": 8,
+     "csat": 0.375,
+     "lo": 0.13684175946152105,
+     "hi": 0.6942621454161982,
+     "avg": 2.375,
+     "dist": [
+      5,
+      0,
+      0,
+      1,
+      2
+     ],
+     "ones": 0.625,
+     "comment_rate": 0.875,
+     "k": 3
+    },
+    {
+     "store": "SB 106 - METRO CANADA",
+     "n": 8,
+     "csat": 0.5,
+     "lo": 0.2152125268244419,
+     "hi": 0.7847874731755581,
+     "avg": 3.125,
+     "dist": [
+      2,
+      1,
+      1,
+      2,
+      2
+     ],
+     "ones": 0.25,
+     "comment_rate": 0.75,
+     "k": 4
+    },
+    {
+     "store": "SB 065 - LA MARINA II",
+     "n": 8,
+     "csat": 0.5,
+     "lo": 0.2152125268244419,
+     "hi": 0.7847874731755581,
+     "avg": 3.0,
+     "dist": [
+      4,
+      0,
+      0,
+      0,
+      4
+     ],
+     "ones": 0.5,
+     "comment_rate": 0.5,
+     "k": 4
+    },
+    {
+     "store": "SB 064 - DOS DE MAYO",
+     "n": 6,
+     "csat": 0.3333333333333333,
+     "lo": 0.09676933255921684,
+     "hi": 0.7000116786584712,
+     "avg": 2.3333333333333335,
+     "dist": [
+      4,
+      0,
+      0,
+      0,
+      2
+     ],
+     "ones": 0.6666666666666666,
+     "comment_rate": 0.8333333333333334,
+     "k": 2
+    },
+    {
+     "store": "SB 038 - JUAN DE ALIAGA",
+     "n": 6,
+     "csat": 0.6666666666666666,
+     "lo": 0.2999883213415286,
+     "hi": 0.903230667440783,
+     "avg": 4.0,
+     "dist": [
+      0,
+      1,
+      1,
+      1,
+      3
+     ],
+     "ones": 0.0,
+     "comment_rate": 0.8333333333333334,
+     "k": 4
+    },
+    {
+     "store": "SB 124 - CAMACHO II",
+     "n": 5,
+     "csat": 0.6,
+     "lo": 0.23071993220883702,
+     "hi": 0.8823817688407467,
+     "avg": 3.8,
+     "dist": [
+      1,
+      0,
+      1,
+      0,
+      3
+     ],
+     "ones": 0.2,
+     "comment_rate": 0.8,
+     "k": 3
+    },
+    {
+     "store": "SB 119 - MALL AVENTURA CHICLAYO",
+     "n": 5,
+     "csat": 0.6,
+     "lo": 0.23071993220883702,
+     "hi": 0.8823817688407467,
+     "avg": 3.8,
+     "dist": [
+      1,
+      0,
+      1,
+      0,
+      3
+     ],
+     "ones": 0.2,
+     "comment_rate": 0.8,
+     "k": 3
+    },
+    {
+     "store": "SB 083 - MOLICENTRO",
+     "n": 4,
+     "csat": 0.25,
+     "lo": 0.045586062644636216,
+     "hi": 0.6993639475573634,
+     "avg": 2.5,
+     "dist": [
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "ones": 0.25,
+     "comment_rate": 1.0,
+     "k": 1
+    },
+    {
+     "store": "SB 049 - AVENTURA TRUJILLO",
+     "n": 4,
+     "csat": 0.5,
+     "lo": 0.15003570882017145,
+     "hi": 0.8499642911798285,
+     "avg": 3.5,
+     "dist": [
+      1,
+      0,
+      1,
+      0,
+      2
+     ],
+     "ones": 0.25,
+     "comment_rate": 0.5,
+     "k": 2
+    },
+    {
+     "store": "SB 012 - TAIPEI",
+     "n": 4,
+     "csat": 0.5,
+     "lo": 0.15003570882017145,
+     "hi": 0.8499642911798285,
+     "avg": 3.0,
+     "dist": [
+      2,
+      0,
+      0,
+      0,
+      2
+     ],
+     "ones": 0.5,
+     "comment_rate": 1.0,
+     "k": 2
+    },
+    {
+     "store": "SB 040 - CASA LEURO",
+     "n": 4,
+     "csat": 0.75,
+     "lo": 0.30063605244263664,
+     "hi": 0.9544139373553638,
+     "avg": 4.25,
+     "dist": [
+      0,
+      1,
+      0,
+      0,
+      3
+     ],
+     "ones": 0.0,
+     "comment_rate": 0.5,
+     "k": 3
+    },
+    {
+     "store": "SB 039 - PEDRO DE OSMA",
+     "n": 3,
+     "csat": 0.0,
+     "lo": 0.0,
+     "hi": 0.5615060804490177,
+     "avg": 1.3333333333333333,
+     "dist": [
+      2,
+      1,
+      0,
+      0,
+      0
+     ],
+     "ones": 0.6666666666666666,
+     "comment_rate": 1.0,
+     "k": 0
+    },
+    {
+     "store": "SB 089 - RP AREQUIPA",
+     "n": 3,
+     "csat": 0.3333333333333333,
+     "lo": 0.061490315276160515,
+     "hi": 0.7923450448735121,
+     "avg": 2.3333333333333335,
+     "dist": [
+      2,
+      0,
+      0,
+      0,
+      1
+     ],
+     "ones": 0.6666666666666666,
+     "comment_rate": 0.6666666666666666,
+     "k": 1
+    },
+    {
+     "store": "SB 025 - BELLAVISTA",
+     "n": 2,
+     "csat": 0.5,
+     "lo": 0.09452865480086611,
+     "hi": 0.905471345199134,
+     "avg": 3.0,
+     "dist": [
+      1,
+      0,
+      0,
+      0,
+      1
+     ],
+     "ones": 0.5,
+     "comment_rate": 1.0,
+     "k": 1
+    },
+    {
+     "store": "SB 054 - AVENTURA AREQUIPA",
+     "n": 2,
+     "csat": 0.5,
+     "lo": 0.09452865480086611,
+     "hi": 0.905471345199134,
+     "avg": 4.0,
+     "dist": [
+      0,
+      0,
+      1,
+      0,
+      1
+     ],
+     "ones": 0.0,
+     "comment_rate": 1.0,
+     "k": 1
+    },
+    {
+     "store": "SB 112 - PURUCHUCO 1",
+     "n": 1,
+     "csat": 0.0,
+     "lo": 0.0,
+     "hi": 0.7934567085261071,
+     "avg": 1.0,
+     "dist": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ones": 1.0,
+     "comment_rate": 1.0,
+     "k": 0
+    },
+    {
+     "store": "SB 034 - REAL PLAZA PRIMAVERA",
+     "n": 1,
+     "csat": 0.0,
+     "lo": 0.0,
+     "hi": 0.7934567085261071,
+     "avg": 1.0,
+     "dist": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ones": 1.0,
+     "comment_rate": 1.0,
+     "k": 0
+    },
+    {
+     "store": "SB 024 - CHICLAYO",
+     "n": 1,
+     "csat": 1.0,
+     "lo": 0.20654329147389294,
+     "hi": 1.0,
+     "avg": 5.0,
+     "dist": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "ones": 0.0,
+     "comment_rate": 1.0,
+     "k": 1
+    },
+    {
+     "store": "SB 017 - LA MARINA",
+     "n": 1,
+     "csat": 1.0,
+     "lo": 0.20654329147389294,
+     "hi": 1.0,
+     "avg": 5.0,
+     "dist": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "ones": 0.0,
+     "comment_rate": 0.0,
+     "k": 1
+    },
+    {
+     "store": "SB 020 - AEROPUERTO",
+     "n": 1,
+     "csat": 1.0,
+     "lo": 0.20654329147389294,
+     "hi": 1.0,
+     "avg": 5.0,
+     "dist": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "ones": 0.0,
+     "comment_rate": 0.0,
+     "k": 1
+    },
+    {
+     "store": "SB 027 - LAS FLORES",
+     "n": 1,
+     "csat": 1.0,
+     "lo": 0.20654329147389294,
+     "hi": 1.0,
+     "avg": 5.0,
+     "dist": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "ones": 0.0,
+     "comment_rate": 0.0,
+     "k": 1
+    },
+    {
+     "store": "SB 082 - GRAL GARZON",
+     "n": 1,
+     "csat": 1.0,
+     "lo": 0.20654329147389294,
+     "hi": 1.0,
+     "avg": 5.0,
+     "dist": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "ones": 0.0,
+     "comment_rate": 0.0,
+     "k": 1
+    },
+    {
+     "store": "SB 087 - LA BOLICHERA",
+     "n": 1,
+     "csat": 1.0,
+     "lo": 0.20654329147389294,
+     "hi": 1.0,
+     "avg": 5.0,
+     "dist": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "ones": 0.0,
+     "comment_rate": 0.0,
+     "k": 1
+    },
+    {
+     "store": "SB 092 - MALL SUR 2",
+     "n": 1,
+     "csat": 1.0,
+     "lo": 0.20654329147389294,
+     "hi": 1.0,
+     "avg": 5.0,
+     "dist": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "ones": 0.0,
+     "comment_rate": 0.0,
+     "k": 1
+    },
+    {
+     "store": "SB 094 - MATELLINI",
+     "n": 1,
+     "csat": 1.0,
+     "lo": 0.20654329147389294,
+     "hi": 1.0,
+     "avg": 5.0,
+     "dist": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "ones": 0.0,
+     "comment_rate": 0.0,
+     "k": 1
+    }
+   ],
+   "series": [
+    {
+     "n": 21,
+     "csat": 0.5238095238095238
+    },
+    {
+     "n": 43,
+     "csat": 0.5116279069767442
+    },
+    {
+     "n": 37,
+     "csat": 0.35135135135135137
+    },
+    {
+     "n": 15,
+     "csat": 0.5333333333333333
+    },
+    {
+     "n": 18,
+     "csat": 0.3333333333333333
+    },
+    {
+     "n": 26,
+     "csat": 0.46153846153846156
+    },
+    {
+     "n": 27,
+     "csat": 0.4444444444444444
+    },
+    {
+     "n": 35,
+     "csat": 0.4857142857142857
+    },
+    {
+     "n": 37,
+     "csat": 0.5135135135135135
+    },
+    {
+     "n": 6,
+     "csat": 0.5
+    }
+   ],
+   "channels": {
+    "APP": {
+     "n": 110,
+     "csat": 0.44545454545454544,
+     "lo": 0.3559755711590631,
+     "hi": 0.53861480705066,
+     "avg": 2.909090909090909,
+     "dist": [
+      49,
+      3,
+      9,
+      7,
+      42
+     ],
+     "ones": 0.44545454545454544,
+     "comment_rate": 0.7363636363636363,
+     "k": 49
+    },
+    "ONLINE": {
+     "n": 22,
+     "csat": 0.6818181818181818,
+     "lo": 0.4731822278283934,
+     "hi": 0.8363961264530752,
+     "avg": 3.909090909090909,
+     "dist": [
+      3,
+      3,
+      1,
+      1,
+      14
+     ],
+     "ones": 0.13636363636363635,
+     "comment_rate": 0.5909090909090909,
+     "k": 15
+    }
+   },
+   "quotes": [
+    {
+     "score": 1,
+     "text": "ya van 2 veces que realizo mi peiddo y despues de confirmarlo pasan 20 minutos y lo cancelan porque siempre se les malogra el sistema, encima tengo que hacer el seguimiento para la devolucion del saldo a mi tarjeta",
+     "store": "SB 010 - CONQUISTADORES",
+     "date": "2026-11-21",
+     "themes": [
+      "tiempo",
+      "plataforma",
+      "tracking",
+      "atencion"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "tuve que pedir de nuevo porque me cancelaron y se lo llevaron",
+     "store": "SB 124 - CAMACHO II",
+     "date": "2026-11-23",
+     "themes": [
+      "atencion"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "terrible demora, voy una hora de espera, me llaman a informar que ya vienen hace 20 minutos y en el seguimiento todavia se ve al rider en el local, a estas alturas todo debe estar frio!!!",
+     "store": "SB 011 - PARQUE SUR",
+     "date": "2026-11-05",
+     "themes": [
+      "tiempo",
+      "calidad",
+      "tracking",
+      "rider"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "tengo 40minutos esperando cuando el starbucks esta a 5 minutos",
+     "store": "SB 039 - PEDRO DE OSMA",
+     "date": "2026-11-29",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "tarda mucho en venir",
+     "store": "SB 066 - AREQUIPA 1300",
+     "date": "2026-11-20",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "siendo las 9:06 am el pedido no ha llegado y en el app indica como entregado hace 20 minutos",
+     "store": "SB 064 - DOS DE MAYO",
+     "date": "2026-11-02",
+     "themes": [
+      "tiempo",
+      "plataforma",
+      "tracking"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "se esta demorando demasiado",
+     "store": "SB 011 - PARQUE SUR",
+     "date": "2026-11-13",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "quiero cambiarlo",
+     "store": "SB 011 - PARQUE SUR",
+     "date": "2026-11-02",
+     "themes": [
+      "soporte"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "quiero cambiar de direccion",
+     "store": "SB 066 - AREQUIPA 1300",
+     "date": "2026-11-13",
+     "themes": [
+      "soporte"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "Quería comprar el muffin con el café la promo y me querían cobrar 6+ en envío cuando Juan valdez está cerca de Starbucks en megaplaza",
+     "store": "SB 084 - MEGAPLAZA II",
+     "date": "2026-11-04",
+     "themes": [
+      "promo",
+      "catalogo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "Puedo recoger mi pedido?",
+     "store": "SB 084 - MEGAPLAZA II",
+     "date": "2026-11-02",
+     "themes": [
+      "soporte"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "pedi en venti y me llego grande, como por????",
+     "store": "SB 099 - PEDRO VENTURO",
+     "date": "2026-11-24",
+     "themes": [
+      "error"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "no se aplico el descuento de los lunes",
+     "store": "SB 064 - DOS DE MAYO",
+     "date": "2026-11-16",
+     "themes": [
+      "promo",
+      "loyalty"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "no permite acceder a beneficios reward para delivery",
+     "store": "SB 011 - PARQUE SUR",
+     "date": "2026-11-23",
+     "themes": [
+      "loyalty"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "No me enviaron sorbetes",
+     "store": "SB 106 - METRO CANADA",
+     "date": "2026-11-13",
+     "themes": [
+      "incompleto"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "no me dejaba ingresar el código de seguridad enviado por SMS a mi celular. Su pasarela de pagos no es eficiente.",
+     "store": "SB 112 - PURUCHUCO 1",
+     "date": "2026-11-26",
+     "themes": [
+      "promo",
+      "plataforma"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "no me da la actualizacion de mi pedido",
+     "store": "SB 066 - AREQUIPA 1300",
+     "date": "2026-11-24",
+     "themes": [
+      "tracking"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "no llego mi pedido",
+     "store": "SB 011 - PARQUE SUR",
+     "date": "2026-11-05",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "no llega el pedido",
+     "store": "SB 039 - PEDRO DE OSMA",
+     "date": "2026-11-19",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "no hay la opcion de añadir cool foam",
+     "store": "SB 066 - AREQUIPA 1300",
+     "date": "2026-11-18",
+     "themes": [
+      "catalogo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "no es lo que pedí... me llamaron y pedí un chocolucuma y esto no es",
+     "store": "SB 065 - LA MARINA II",
+     "date": "2026-11-08",
+     "themes": [
+      "error",
+      "tracking"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "no cumplen con el tiempo de entrega",
+     "store": "SB 099 - PEDRO VENTURO",
+     "date": "2026-11-02",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "muy lento el sistema",
+     "store": "SB 049 - AVENTURA TRUJILLO",
+     "date": "2026-11-23",
+     "themes": [
+      "tiempo",
+      "plataforma"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "mucho demoran",
+     "store": "SB 011 - PARQUE SUR",
+     "date": "2026-11-28",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "mucho demora la entrega",
+     "store": "SB 099 - PEDRO VENTURO",
+     "date": "2026-11-26",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "mucha es la demora y aun no me cargan las estrellas…",
+     "store": "SB 064 - DOS DE MAYO",
+     "date": "2026-11-20",
+     "themes": [
+      "tiempo",
+      "loyalty"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "mucha demora con la entrega, mss de una hora y aun nada",
+     "store": "SB 089 - RP AREQUIPA",
+     "date": "2026-11-26",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "Mi pedido aún no llega, quisiera cancelarlo o recogerlo en otra tienda ya que hay 3 tiendas en plaza norte",
+     "store": "SB 084 - MEGAPLAZA II",
+     "date": "2026-11-20",
+     "themes": [
+      "tiempo",
+      "soporte",
+      "atencion"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "Me sale que el repartidor esta afuera pero no lo veo por ningún lado y tampoco hay número para llamarlo, no se que hacer necesito ayuda para el reintegro",
+     "store": "SB 084 - MEGAPLAZA II",
+     "date": "2026-11-12",
+     "themes": [
+      "tracking",
+      "rider",
+      "soporte",
+      "atencion"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "me equive de direecion",
+     "store": "SB 011 - PARQUE SUR",
+     "date": "2026-11-19",
+     "themes": [
+      "soporte"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "me dieron tamaña grande y pague venti",
+     "store": "SB 065 - LA MARINA II",
+     "date": "2026-11-06",
+     "themes": [
+      "error"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "me cancelaron el pedido",
+     "store": "SB 089 - RP AREQUIPA",
+     "date": "2026-11-25",
+     "themes": [
+      "atencion"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "lo pedí valiente y llego frío",
+     "store": "SB 010 - CONQUISTADORES",
+     "date": "2026-11-13",
+     "themes": [
+      "calidad"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "llevo media hora esperando que me asignen un motorizado y ni tengo respuesta alguna",
+     "store": "SB 064 - DOS DE MAYO",
+     "date": "2026-11-23",
+     "themes": [
+      "tiempo",
+      "rider"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "Lentitud y tienda más lejana cuando hay uno cerca",
+     "store": "SB 010 - CONQUISTADORES",
+     "date": "2026-11-06",
+     "themes": [
+      "tiempo",
+      "rider"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "hubo 3 veces que me hab robado y no me pusieron los toppings de chocolate . espero no se equivoquen esta vez .",
+     "store": "SB 099 - PEDRO VENTURO",
+     "date": "2026-11-10",
+     "themes": [
+      "incompleto",
+      "error"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "hice el reclamo de la devolucion de mi saldo en la tarjeta rewards por el pedido que uds anularon y hasta la fecha nada de nada, que desgracia",
+     "store": "SB 010 - CONQUISTADORES",
+     "date": "2026-11-22",
+     "themes": [
+      "plataforma",
+      "loyalty",
+      "atencion"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "ha pasado mas de 30’minutos y no llega el pedido",
+     "store": "SB 012 - TAIPEI",
+     "date": "2026-11-13",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "en mi ultimo pedido recubi un pedido del tamaño que no corresponde.",
+     "store": "SB 012 - TAIPEI",
+     "date": "2026-11-30",
+     "themes": [
+      "error"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "en mi último pedido el viernes 6 de noviembre, me mandaron mi bebida en tamaño grande y yo pague por tamaño venti, no hay canales de comunicacion para reclamar y ya no pude cambiar mi pedido.",
+     "store": "SB 083 - MOLICENTRO",
+     "date": "2026-11-13",
+     "themes": [
+      "error",
+      "tracking",
+      "catalogo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "el repartidor va en otras direcciones menos a la mia. llevo rato esperando",
+     "store": "SB 010 - CONQUISTADORES",
+     "date": "2026-11-24",
+     "themes": [
+      "tiempo",
+      "rider"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "El pedido no llegó al local. Falló el sistema. Tuve que mostrar y decir el detalle para que lo atiendan.",
+     "store": "SB 034 - REAL PLAZA PRIMAVERA",
+     "date": "2026-11-07",
+     "themes": [
+      "incompleto",
+      "plataforma"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "el pedido anterior que hice, nunca llegó pese a que me dijeron que ya estaba afuera. Pésimo servicio.",
+     "store": "SB 065 - LA MARINA II",
+     "date": "2026-11-15",
+     "themes": [
+      "tiempo",
+      "tracking",
+      "atencion"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "el motorizado no llega",
+     "store": "SB 066 - AREQUIPA 1300",
+     "date": "2026-11-20",
+     "themes": [
+      "tiempo",
+      "rider"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "el motorizado no esta quiere venir hasta la direccion que yo puse en el aplicativo, quiere que yo salga a la av la cual ahi yo no puse la direccion.",
+     "store": "SB 084 - MEGAPLAZA II",
+     "date": "2026-11-17",
+     "themes": [
+      "plataforma",
+      "rider"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "el desplazamiento de las ventanas y el texto es horrible. no pude desplazarme hacia abajo para darle continuar al codigo de mi interbank. no me fice rapidamente que debo cambiar al hacer un pedido de algo inexistente",
+     "store": "SB 066 - AREQUIPA 1300",
+     "date": "2026-11-16",
+     "themes": [
+      "promo",
+      "plataforma"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "el delivery se fue a otra direccion, dijo que ya habia llegado, el app salia que habia llegado pero en realidad no fue asi. me hizo esperar mas de 10 min a fuera",
+     "store": "SB 010 - CONQUISTADORES",
+     "date": "2026-11-25",
+     "themes": [
+      "tiempo",
+      "plataforma",
+      "rider"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "el delivery muy caro, porque eata cerca",
+     "store": "SB 119 - MALL AVENTURA CHICLAYO",
+     "date": "2026-11-06",
+     "themes": [
+      "promo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "demoro mas de una hora el producto, lo bueno que el repartidor muy amable, pero mis bebidas han llegado aguadas",
+     "store": "SB 065 - LA MARINA II",
+     "date": "2026-11-15",
+     "themes": [
+      "tiempo",
+      "calidad",
+      "rider",
+      "atencion"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "demora demasiado en actualizar, el.estado no sé si traerán o no mi pedido",
+     "store": "SB 025 - BELLAVISTA",
+     "date": "2026-11-12",
+     "themes": [
+      "tiempo",
+      "tracking"
+     ]
+    },
+    {
+     "score": 2,
+     "text": "Se equivocaron 2 veces con mi bebida. La primera vez llego una bebida completamente diferente a la que pedi y con el nombre de otra persona; cuando trajeron la bebida “correcta”, la leche no era la que habia pedido (almendra en vez de descremada).",
+     "store": "SB 038 - JUAN DE ALIAGA",
+     "date": "2026-11-12",
+     "themes": [
+      "error",
+      "promo"
+     ]
+    },
+    {
+     "score": 2,
+     "text": "No reñí lo que pedi",
+     "store": "SB 039 - PEDRO DE OSMA",
+     "date": "2026-11-02",
+     "themes": [
+      "incompleto"
+     ]
+    },
+    {
+     "score": 2,
+     "text": "no puedo recargar mi tarjeta, y tampoco puedo usar mi tarjeta en línea",
+     "store": "SB 040 - CASA LEURO",
+     "date": "2026-11-11",
+     "themes": [
+      "plataforma"
+     ]
+    },
+    {
+     "score": 2,
+     "text": "no da visibilidad del tiempo de espera.",
+     "store": "SB 106 - METRO CANADA",
+     "date": "2026-11-24",
+     "themes": [
+      "tiempo",
+      "tracking"
+     ]
+    },
+    {
+     "score": 2,
+     "text": "mucho se demoran",
+     "store": "SB 083 - MOLICENTRO",
+     "date": "2026-11-17",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 2,
+     "text": "mucha demora",
+     "store": "SB 011 - PARQUE SUR",
+     "date": "2026-11-30",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 3,
+     "text": "Solicité que mi pedido llegara caliente, pero me lo entregaron completamente frío, como si lo hubieran sacado del congelador. Aunque llegó dentro del tiempo estimado, la comida estaba helada y en esas condiciones no se puede disfrutar.",
+     "store": "SB 099 - PEDRO VENTURO",
+     "date": "2026-11-21",
+     "themes": [
+      "calidad",
+      "tracking"
+     ]
+    },
+    {
+     "score": 3,
+     "text": "se deberia poder usar estrellas por la app",
+     "store": "SB 106 - METRO CANADA",
+     "date": "2026-11-30",
+     "themes": [
+      "plataforma",
+      "loyalty"
+     ]
+    },
+    {
+     "score": 3,
+     "text": "Primero se equivocaron de tamaño en mi pedido, anularon la compra pague diferencia y pedi lo mismo y cuando me repusieronn el producto,no era lo q abia pedido.",
+     "store": "SB 083 - MOLICENTRO",
+     "date": "2026-11-19",
+     "themes": [
+      "error",
+      "promo"
+     ]
+    },
+    {
+     "score": 3,
+     "text": "Pedí edulcorante y me enviaron stevia.",
+     "store": "SB 124 - CAMACHO II",
+     "date": "2026-11-20",
+     "themes": [
+      "error"
+     ]
+    },
+    {
+     "score": 3,
+     "text": "no podia pagar con mi trajeta",
+     "store": "SB 049 - AVENTURA TRUJILLO",
+     "date": "2026-11-14",
+     "themes": [
+      "plataforma"
+     ]
+    },
+    {
+     "score": 3,
+     "text": "No estuvo correctamente preparado, no colocaron descafeinado ni crema en la base, tampoco el caramelo en el vaso",
+     "store": "SB 011 - PARQUE SUR",
+     "date": "2026-11-13",
+     "themes": [
+      "incompleto",
+      "error",
+      "promo"
+     ]
+    },
+    {
+     "score": 3,
+     "text": "muy lento el delivery, demoro 1 hora 30 min en llegar",
+     "store": "SB 054 - AVENTURA AREQUIPA",
+     "date": "2026-11-02",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 3,
+     "text": "Malo que solo haya descuento hoy lunes de Starbucks rewards si voy presencialmente debería tener la opción de tener ese descuento de manera virtual o delivery. Ya que incluso gasto en el envío.",
+     "store": "SB 099 - PEDRO VENTURO",
+     "date": "2026-11-16",
+     "themes": [
+      "promo",
+      "loyalty",
+      "catalogo"
+     ]
+    },
+    {
+     "score": 3,
+     "text": "La bebida estuvo muy buena. Sin embargo demoraron mucho en entregármela. Sino me acercaba de pedirla, ni se daban cuenta que la había solicitado.",
+     "store": "SB 119 - MALL AVENTURA CHICLAYO",
+     "date": "2026-11-23",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 3,
+     "text": "el estado del pedido no se actualiza",
+     "store": "SB 038 - JUAN DE ALIAGA",
+     "date": "2026-11-24",
+     "themes": [
+      "tracking"
+     ]
+    },
+    {
+     "score": 4,
+     "text": "Un buen servicio",
+     "store": "SB 084 - MEGAPLAZA II",
+     "date": "2026-11-19",
+     "themes": [
+      "atencion"
+     ]
+    },
+    {
+     "score": 4,
+     "text": "todo ok, se puede añadir una opcion de cantidad azúcar o dulce hecharle a mi pedido.",
+     "store": "SB 106 - METRO CANADA",
+     "date": "2026-11-16",
+     "themes": [
+      "catalogo"
+     ]
+    },
+    {
+     "score": 4,
+     "text": "Tiempo de entrega,demasiado lento",
+     "store": "SB 066 - AREQUIPA 1300",
+     "date": "2026-11-13",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 4,
+     "text": "osea muy rico pero se demora mucho y cobran la llevada",
+     "store": "SB 083 - MOLICENTRO",
+     "date": "2026-11-23",
+     "themes": [
+      "tiempo",
+      "promo"
+     ]
+    },
+    {
+     "score": 4,
+     "text": "me gusta, pero quiero canjear mis beneficios desde la app",
+     "store": "SB 066 - AREQUIPA 1300",
+     "date": "2026-11-06",
+     "themes": [
+      "plataforma",
+      "loyalty"
+     ]
+    },
+    {
+     "score": 4,
+     "text": "habilitar el pagi con plin o yape",
+     "store": "SB 106 - METRO CANADA",
+     "date": "2026-11-17",
+     "themes": [
+      "plataforma"
+     ]
+    },
+    {
+     "score": 5,
+     "text": "Tuvo bastante variedad",
+     "store": "SB 012 - TAIPEI",
+     "date": "2026-11-10",
+     "themes": [
+      "catalogo"
+     ]
+    },
+    {
+     "score": 5,
+     "text": "todo es facil de pedir, y llega bien embalado y rapido.",
+     "store": "SB 124 - CAMACHO II",
+     "date": "2026-11-08",
+     "themes": []
+    },
+    {
+     "score": 5,
+     "text": "Todo bien",
+     "store": "SB 010 - CONQUISTADORES",
+     "date": "2026-11-04",
+     "themes": []
+    },
+    {
+     "score": 5,
+     "text": "súper didáctico y claro",
+     "store": "SB 011 - PARQUE SUR",
+     "date": "2026-11-23",
+     "themes": []
+    },
+    {
+     "score": 5,
+     "text": "Se compra de manera sencilla. el reparto es eficiente",
+     "store": "SB 038 - JUAN DE ALIAGA",
+     "date": "2026-11-26",
+     "themes": []
+    },
+    {
+     "score": 5,
+     "text": "muy buena",
+     "store": "SB 040 - CASA LEURO",
+     "date": "2026-11-24",
+     "themes": []
+    },
+    {
+     "score": 5,
+     "text": "lo hacen rapido y el chico del delivery muy bueno",
+     "store": "SB 012 - TAIPEI",
+     "date": "2026-11-20",
+     "themes": [
+      "calidad",
+      "rider"
+     ]
+    },
+    {
+     "score": 5,
+     "text": "llegó en la hora aproximada del app",
+     "store": "SB 084 - MEGAPLAZA II",
+     "date": "2026-11-09",
+     "themes": [
+      "plataforma"
+     ]
+    },
+    {
+     "score": 5,
+     "text": "la rápida atención de delivery",
+     "store": "SB 099 - PEDRO VENTURO",
+     "date": "2026-11-11",
+     "themes": [
+      "atencion"
+     ]
+    },
+    {
+     "score": 5,
+     "text": "Justo lo que pedi. La entrega del producto fue rapida y con los item en buenas condiciones (sin derrames ni aplastamiento)",
+     "store": "SB 038 - JUAN DE ALIAGA",
+     "date": "2026-11-19",
+     "themes": [
+      "empaque"
+     ]
+    },
+    {
+     "score": 5,
+     "text": "Justo lo que pedi. el delivery realizó la entrega en buen tiempo",
+     "store": "SB 038 - JUAN DE ALIAGA",
+     "date": "2026-11-23",
+     "themes": []
+    },
+    {
+     "score": 5,
+     "text": "excelente servicio",
+     "store": "SB 124 - CAMACHO II",
+     "date": "2026-11-30",
+     "themes": [
+      "atencion"
+     ]
+    },
+    {
+     "score": 5,
+     "text": "excelente",
+     "store": "SB 119 - MALL AVENTURA CHICLAYO",
+     "date": "2026-11-09",
+     "themes": []
+    },
+    {
+     "score": 5,
+     "text": "Es una página muy clara y rápida para hacer el pedido pero creo que podrían poder más opciones como el muffin de manzana.",
+     "store": "SB 010 - CONQUISTADORES",
+     "date": "2026-11-18",
+     "themes": [
+      "catalogo"
+     ]
+    },
+    {
+     "score": 5,
+     "text": "encontre todo!!",
+     "store": "SB 106 - METRO CANADA",
+     "date": "2026-11-25",
+     "themes": [
+      "catalogo"
+     ]
+    },
+    {
+     "score": 5,
+     "text": "el repartidor nuy amable",
+     "store": "SB 054 - AVENTURA AREQUIPA",
+     "date": "2026-11-17",
+     "themes": [
+      "rider",
+      "atencion"
+     ]
+    },
+    {
+     "score": 5,
+     "text": "El barista se esmero para que mi pedido esté listo a tiempo. Excelente experiencia.",
+     "store": "SB 119 - MALL AVENTURA CHICLAYO",
+     "date": "2026-11-28",
+     "themes": [
+      "atencion"
+     ]
+    },
+    {
+     "score": 5,
+     "text": "debería aver una opción de haga corrección de pedidoo",
+     "store": "SB 024 - CHICLAYO",
+     "date": "2026-11-20",
+     "themes": [
+      "catalogo"
+     ]
+    },
+    {
+     "score": 5,
+     "text": "CHIMBA",
+     "store": "SB 064 - DOS DE MAYO",
+     "date": "2026-11-05",
+     "themes": []
+    },
+    {
+     "score": 5,
+     "text": "BIEN",
+     "store": "SB 066 - AREQUIPA 1300",
+     "date": "2026-11-23",
+     "themes": []
+    },
+    {
+     "score": 5,
+     "text": "App es amigable es facil realizar compra. Mantener actualizados y publicar merch.",
+     "store": "SB 010 - CONQUISTADORES",
+     "date": "2026-11-09",
+     "themes": [
+      "tracking",
+      "catalogo"
+     ]
+    },
+    {
+     "score": 5,
+     "text": "AMO",
+     "store": "SB 025 - BELLAVISTA",
+     "date": "2026-11-05",
+     "themes": []
+    }
+   ],
+   "praise_speed": 8,
+   "praise_ease": 5,
+   "promoters_commented": 28
+  },
+  "CH": {
+   "name": "Chili's",
+   "nov": {
+    "n": 54,
+    "csat": 0.4074074074074074,
+    "lo": 0.2867801518924045,
+    "hi": 0.5403338975114848,
+    "avg": 2.7777777777777777,
+    "dist": [
+     25,
+     3,
+     4,
+     3,
+     19
+    ],
+    "ones": 0.46296296296296297,
+    "comment_rate": 0.6481481481481481,
+    "k": 22
+   },
+   "oct": {
+    "n": 59,
+    "csat": 0.3898305084745763,
+    "lo": 0.27579176065584404,
+    "hi": 0.5173389043813289,
+    "avg": 2.711864406779661,
+    "dist": [
+     26,
+     6,
+     4,
+     5,
+     18
+    ],
+    "ones": 0.4406779661016949,
+    "comment_rate": 0.6949152542372882,
+    "k": 23
+   },
+   "p": 0.8487974615377061,
+   "themes": {
+    "base": 28,
+    "items": [
+     {
+      "key": "incompleto",
+      "label": "Pedido incompleto / faltantes",
+      "n": 10,
+      "share": 0.35714285714285715
+     },
+     {
+      "key": "tiempo",
+      "label": "Demora / tiempo de entrega",
+      "n": 9,
+      "share": 0.32142857142857145
+     },
+     {
+      "key": "promo",
+      "label": "Promos, cupones y costo de delivery",
+      "n": 8,
+      "share": 0.2857142857142857
+     },
+     {
+      "key": "calidad",
+      "label": "Calidad / temperatura del producto",
+      "n": 4,
+      "share": 0.14285714285714285
+     },
+     {
+      "key": "plataforma",
+      "label": "App / web / pagos",
+      "n": 2,
+      "share": 0.07142857142857142
+     },
+     {
+      "key": "error",
+      "label": "Pedido errado / mal preparado",
+      "n": 2,
+      "share": 0.07142857142857142
+     },
+     {
+      "key": "tracking",
+      "label": "Tracking y comunicación del pedido",
+      "n": 1,
+      "share": 0.03571428571428571
+     },
+     {
+      "key": "empaque",
+      "label": "Empaque / derrames",
+      "n": 1,
+      "share": 0.03571428571428571
+     }
+    ]
+   },
+   "themes_oct": {
+    "base": 34,
+    "items": [
+     {
+      "key": "incompleto",
+      "label": "Pedido incompleto / faltantes",
+      "n": 12,
+      "share": 0.35294117647058826
+     },
+     {
+      "key": "promo",
+      "label": "Promos, cupones y costo de delivery",
+      "n": 10,
+      "share": 0.29411764705882354
+     },
+     {
+      "key": "tiempo",
+      "label": "Demora / tiempo de entrega",
+      "n": 5,
+      "share": 0.14705882352941177
+     },
+     {
+      "key": "atencion",
+      "label": "Atención / servicio general",
+      "n": 4,
+      "share": 0.11764705882352941
+     },
+     {
+      "key": "calidad",
+      "label": "Calidad / temperatura del producto",
+      "n": 4,
+      "share": 0.11764705882352941
+     },
+     {
+      "key": "plataforma",
+      "label": "App / web / pagos",
+      "n": 3,
+      "share": 0.08823529411764706
+     },
+     {
+      "key": "rider",
+      "label": "Repartidor / ruteo",
+      "n": 3,
+      "share": 0.08823529411764706
+     },
+     {
+      "key": "empaque",
+      "label": "Empaque / derrames",
+      "n": 2,
+      "share": 0.058823529411764705
+     },
+     {
+      "key": "error",
+      "label": "Pedido errado / mal preparado",
+      "n": 2,
+      "share": 0.058823529411764705
+     },
+     {
+      "key": "loyalty",
+      "label": "Rewards / fidelización",
+      "n": 1,
+      "share": 0.029411764705882353
+     },
+     {
+      "key": "tracking",
+      "label": "Tracking y comunicación del pedido",
+      "n": 1,
+      "share": 0.029411764705882353
+     },
+     {
+      "key": "catalogo",
+      "label": "Catálogo y personalización",
+      "n": 1,
+      "share": 0.029411764705882353
+     },
+     {
+      "key": "soporte",
+      "label": "Encuesta usada como canal de soporte",
+      "n": 1,
+      "share": 0.029411764705882353
+     }
+    ]
+   },
+   "stores": [
+    {
+     "store": "CH 017 - DOS DE MAYO",
+     "n": 9,
+     "csat": 0.4444444444444444,
+     "lo": 0.188775429471914,
+     "hi": 0.7333526542559703,
+     "avg": 3.3333333333333335,
+     "dist": [
+      2,
+      1,
+      2,
+      0,
+      4
+     ],
+     "ones": 0.2222222222222222,
+     "comment_rate": 0.5555555555555556,
+     "k": 4
+    },
+    {
+     "store": "CH 025 - LA RAMBLA BR",
+     "n": 8,
+     "csat": 0.625,
+     "lo": 0.3057378545838018,
+     "hi": 0.863158240538479,
+     "avg": 3.625,
+     "dist": [
+      1,
+      1,
+      1,
+      2,
+      3
+     ],
+     "ones": 0.125,
+     "comment_rate": 0.5,
+     "k": 5
+    },
+    {
+     "store": "CH 003 - SAN MIGUEL",
+     "n": 6,
+     "csat": 0.16666666666666666,
+     "lo": 0.030052585871730285,
+     "hi": 0.563509436563646,
+     "avg": 1.6666666666666667,
+     "dist": [
+      5,
+      0,
+      0,
+      0,
+      1
+     ],
+     "ones": 0.8333333333333334,
+     "comment_rate": 1.0,
+     "k": 1
+    },
+    {
+     "store": "CH 005 - MONITOR",
+     "n": 6,
+     "csat": 0.3333333333333333,
+     "lo": 0.09676933255921684,
+     "hi": 0.7000116786584712,
+     "avg": 2.5,
+     "dist": [
+      3,
+      1,
+      0,
+      0,
+      2
+     ],
+     "ones": 0.5,
+     "comment_rate": 0.8333333333333334,
+     "k": 2
+    },
+    {
+     "store": "CH 002 - OVALO GUTIERREZ",
+     "n": 4,
+     "csat": 0.25,
+     "lo": 0.045586062644636216,
+     "hi": 0.6993639475573634,
+     "avg": 2.5,
+     "dist": [
+      2,
+      0,
+      1,
+      0,
+      1
+     ],
+     "ones": 0.5,
+     "comment_rate": 0.75,
+     "k": 1
+    },
+    {
+     "store": "CH 013 - SAN BORJA",
+     "n": 4,
+     "csat": 0.5,
+     "lo": 0.15003570882017145,
+     "hi": 0.8499642911798285,
+     "avg": 3.0,
+     "dist": [
+      2,
+      0,
+      0,
+      0,
+      2
+     ],
+     "ones": 0.5,
+     "comment_rate": 0.5,
+     "k": 2
+    },
+    {
+     "store": "CH 018 - REAL PLAZA CHICLAYO",
+     "n": 3,
+     "csat": 0.3333333333333333,
+     "lo": 0.061490315276160515,
+     "hi": 0.7923450448735121,
+     "avg": 2.3333333333333335,
+     "dist": [
+      2,
+      0,
+      0,
+      0,
+      1
+     ],
+     "ones": 0.6666666666666666,
+     "comment_rate": 0.6666666666666666,
+     "k": 1
+    },
+    {
+     "store": "CH 023 - PLAZA LIMA SUR",
+     "n": 3,
+     "csat": 1.0,
+     "lo": 0.4384939195509822,
+     "hi": 1.0,
+     "avg": 5.0,
+     "dist": [
+      0,
+      0,
+      0,
+      0,
+      3
+     ],
+     "ones": 0.0,
+     "comment_rate": 0.0,
+     "k": 3
+    },
+    {
+     "store": "CH 011 - PIURA",
+     "n": 2,
+     "csat": 0.0,
+     "lo": 0.0,
+     "hi": 0.6576280471103807,
+     "avg": 1.0,
+     "dist": [
+      2,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ones": 1.0,
+     "comment_rate": 0.5,
+     "k": 0
+    },
+    {
+     "store": "CH 029 - EL POLO",
+     "n": 2,
+     "csat": 0.0,
+     "lo": 0.0,
+     "hi": 0.6576280471103807,
+     "avg": 1.0,
+     "dist": [
+      2,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ones": 1.0,
+     "comment_rate": 1.0,
+     "k": 0
+    },
+    {
+     "store": "CH 010 - PARDO",
+     "n": 2,
+     "csat": 0.0,
+     "lo": 0.0,
+     "hi": 0.6576280471103807,
+     "avg": 1.0,
+     "dist": [
+      2,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ones": 1.0,
+     "comment_rate": 0.5,
+     "k": 0
+    },
+    {
+     "store": "CH 004 - TAIPEI",
+     "n": 2,
+     "csat": 0.5,
+     "lo": 0.09452865480086611,
+     "hi": 0.905471345199134,
+     "avg": 3.0,
+     "dist": [
+      1,
+      0,
+      0,
+      0,
+      1
+     ],
+     "ones": 0.5,
+     "comment_rate": 1.0,
+     "k": 1
+    },
+    {
+     "store": "CH 028 - NAVARRETE",
+     "n": 1,
+     "csat": 0.0,
+     "lo": 0.0,
+     "hi": 0.7934567085261071,
+     "avg": 1.0,
+     "dist": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ones": 1.0,
+     "comment_rate": 1.0,
+     "k": 0
+    },
+    {
+     "store": "CH 009 - CHACARILLA",
+     "n": 1,
+     "csat": 1.0,
+     "lo": 0.20654329147389294,
+     "hi": 1.0,
+     "avg": 4.0,
+     "dist": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "ones": 0.0,
+     "comment_rate": 1.0,
+     "k": 1
+    },
+    {
+     "store": "CH 014 - TRUJILLO",
+     "n": 1,
+     "csat": 1.0,
+     "lo": 0.20654329147389294,
+     "hi": 1.0,
+     "avg": 5.0,
+     "dist": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "ones": 0.0,
+     "comment_rate": 0.0,
+     "k": 1
+    }
+   ],
+   "series": [
+    {
+     "n": 4,
+     "csat": 0.0
+    },
+    {
+     "n": 15,
+     "csat": 0.2
+    },
+    {
+     "n": 22,
+     "csat": 0.5454545454545454
+    },
+    {
+     "n": 8,
+     "csat": 0.375
+    },
+    {
+     "n": 12,
+     "csat": 0.5
+    },
+    {
+     "n": 8,
+     "csat": 0.625
+    },
+    {
+     "n": 13,
+     "csat": 0.46153846153846156
+    },
+    {
+     "n": 17,
+     "csat": 0.35294117647058826
+    },
+    {
+     "n": 12,
+     "csat": 0.25
+    },
+    {
+     "n": 2,
+     "csat": 0.5
+    }
+   ],
+   "channels": {
+    "ONLINE": {
+     "n": 54,
+     "csat": 0.4074074074074074,
+     "lo": 0.2867801518924045,
+     "hi": 0.5403338975114848,
+     "avg": 2.7777777777777777,
+     "dist": [
+      25,
+      3,
+      4,
+      3,
+      19
+     ],
+     "ones": 0.46296296296296297,
+     "comment_rate": 0.6481481481481481,
+     "k": 22
+    }
+   },
+   "quotes": [
+    {
+     "score": 1,
+     "text": "Wings y bonneles con un sabor muy raro, no se que han mandando",
+     "store": "CH 018 - REAL PLAZA CHICLAYO",
+     "date": "2026-11-12",
+     "themes": [
+      "calidad"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "Tardan",
+     "store": "CH 013 - SAN BORJA",
+     "date": "2026-11-27",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "Se han olvidado mis chips",
+     "store": "CH 018 - REAL PLAZA CHICLAYO",
+     "date": "2026-11-03",
+     "themes": [
+      "incompleto"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "Por más que la página se ha actualizado no se puede pagar con Targeta",
+     "store": "CH 003 - SAN MIGUEL",
+     "date": "2026-11-21",
+     "themes": [
+      "plataforma",
+      "tracking"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "Pedí cubiertos y no me lo trajeron",
+     "store": "CH 005 - MONITOR",
+     "date": "2026-11-04",
+     "themes": [
+      "incompleto"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "Ok el delivery, pero no dieron las dos gaseosas coca cola de la promo.",
+     "store": "CH 017 - DOS DE MAYO",
+     "date": "2026-11-28",
+     "themes": [
+      "incompleto",
+      "promo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "No trajeron las bebidas",
+     "store": "CH 003 - SAN MIGUEL",
+     "date": "2026-11-12",
+     "themes": [
+      "incompleto"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "No se aplicó el descuento de Delivery",
+     "store": "CH 025 - LA RAMBLA BR",
+     "date": "2026-11-20",
+     "themes": [
+      "promo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "No mandaron las gaseosas",
+     "store": "CH 002 - OVALO GUTIERREZ",
+     "date": "2026-11-06",
+     "themes": [
+      "incompleto"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "NO ENTREGARON",
+     "store": "CH 003 - SAN MIGUEL",
+     "date": "2026-11-16",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "No entregan el pedido completo y hacen que su cliente pierda tiempo y dinero.",
+     "store": "CH 011 - PIURA",
+     "date": "2026-11-19",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "no aceptaron el cupón delivery gratis si consumi 114 soles cuando la publicidad dice mayor a S/60",
+     "store": "CH 029 - EL POLO",
+     "date": "2026-11-26",
+     "themes": [
+      "promo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "MUY LARGO",
+     "store": "CH 005 - MONITOR",
+     "date": "2026-11-09",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "Me cobraron delivery y me indicaba que solo faltaba 4 soles completé con un arroz y compraron delive",
+     "store": "CH 017 - DOS DE MAYO",
+     "date": "2026-11-15",
+     "themes": [
+      "promo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "Me cobraron delivery a pesar de que pase el monto que indicaban en la web.",
+     "store": "CH 004 - TAIPEI",
+     "date": "2026-11-16",
+     "themes": [
+      "promo",
+      "plataforma"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "Incompleto",
+     "store": "CH 029 - EL POLO",
+     "date": "2026-11-01",
+     "themes": [
+      "incompleto"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "Equivocación en el pedido",
+     "store": "CH 013 - SAN BORJA",
+     "date": "2026-11-25",
+     "themes": [
+      "error"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "Entregar mas rápido, ya paso 1hora y no llega mi pedido ,muero de hambre gente",
+     "store": "CH 003 - SAN MIGUEL",
+     "date": "2026-11-21",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "El pedido llego frio y tarde. Principalmente no llegó lo que pedí y arruinaron mi cena familiar.",
+     "store": "CH 003 - SAN MIGUEL",
+     "date": "2026-11-23",
+     "themes": [
+      "tiempo",
+      "incompleto",
+      "calidad"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "Demora en la entrega 1 hora de es espera",
+     "store": "CH 028 - NAVARRETE",
+     "date": "2026-11-29",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "Decia delivery gratis por mas de 60 soles compre 68 igual me cobraron el delivery publicidad falsa",
+     "store": "CH 010 - PARDO",
+     "date": "2026-11-18",
+     "themes": [
+      "promo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "1 hora tarde, las salsas ni siquiera llegaron a la mitad, nunca llegaron mis bebidas. TERRIBLE",
+     "store": "CH 005 - MONITOR",
+     "date": "2026-11-27",
+     "themes": [
+      "tiempo",
+      "calidad"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "no me dieron papas",
+     "store": "CH 002 - OVALO GUTIERREZ",
+     "date": "2026-11-30",
+     "themes": [
+      "incompleto"
+     ]
+    },
+    {
+     "score": 2,
+     "text": "se olvidaron de ponerle carne a una hamburguesa que pedimos y los nachos vinieron abiertos",
+     "store": "CH 025 - LA RAMBLA BR",
+     "date": "2026-11-28",
+     "themes": [
+      "incompleto",
+      "empaque"
+     ]
+    },
+    {
+     "score": 2,
+     "text": "Faltó 1 Papa, Producto Incompleto!! Exceso de demora para entregar el producto",
+     "store": "CH 017 - DOS DE MAYO",
+     "date": "2026-11-22",
+     "themes": [
+      "tiempo",
+      "incompleto"
+     ]
+    },
+    {
+     "score": 3,
+     "text": "tuve que poner 3 veces el cupon descuento no me aceptaba pese a que mi pedido era mas de 60 soles",
+     "store": "CH 017 - DOS DE MAYO",
+     "date": "2026-11-15",
+     "themes": [
+      "promo"
+     ]
+    },
+    {
+     "score": 3,
+     "text": "no es lo que espere, el tocino demasiado cocido, el pollo ni que decir, es muy duro para morderlo.",
+     "store": "CH 002 - OVALO GUTIERREZ",
+     "date": "2026-11-12",
+     "themes": [
+      "error",
+      "calidad"
+     ]
+    },
+    {
+     "score": 3,
+     "text": "Dice que mas de 60 soles no cobran delivery y de igual manera me lo han cobrado",
+     "store": "CH 025 - LA RAMBLA BR",
+     "date": "2026-11-22",
+     "themes": [
+      "promo"
+     ]
+    },
+    {
+     "score": 4,
+     "text": "Quiero mas descuentos",
+     "store": "CH 009 - CHACARILLA",
+     "date": "2026-11-21",
+     "themes": [
+      "promo"
+     ]
+    },
+    {
+     "score": 4,
+     "text": "Aplique el cupón CHFREE para aplicar el descuento en envío, mi monto era superior a 70 soles",
+     "store": "CH 025 - LA RAMBLA BR",
+     "date": "2026-11-09",
+     "themes": [
+      "promo"
+     ]
+    },
+    {
+     "score": 5,
+     "text": "Rápido y práctico. Muy feliz siempre por pedir por aquí.",
+     "store": "CH 017 - DOS DE MAYO",
+     "date": "2026-11-16",
+     "themes": []
+    },
+    {
+     "score": 5,
+     "text": "Para bonus Dni00000000",
+     "store": "CH 003 - SAN MIGUEL",
+     "date": "2026-11-05",
+     "themes": [
+      "loyalty"
+     ]
+    },
+    {
+     "score": 5,
+     "text": "Me encantan las promociones y que hayan dado opciones de escoger salsas, ya no pediré x rappi",
+     "store": "CH 004 - TAIPEI",
+     "date": "2026-11-08",
+     "themes": [
+      "promo",
+      "catalogo"
+     ]
+    },
+    {
+     "score": 5,
+     "text": "Excelente!",
+     "store": "CH 005 - MONITOR",
+     "date": "2026-11-26",
+     "themes": []
+    },
+    {
+     "score": 5,
+     "text": "Driver , muy rápido,amable , subanle el sueldo .",
+     "store": "CH 005 - MONITOR",
+     "date": "2026-11-18",
+     "themes": [
+      "rider",
+      "atencion"
+     ]
+    }
+   ],
+   "praise_speed": 2,
+   "praise_ease": 1,
+   "promoters_commented": 7
+  },
+  "MT": {
+   "name": "Madam Tusan",
+   "nov": {
+    "n": 40,
+    "csat": 0.45,
+    "lo": 0.30705075280944705,
+    "hi": 0.6017117011155924,
+    "avg": 3.0,
+    "dist": [
+     17,
+     1,
+     4,
+     1,
+     17
+    ],
+    "ones": 0.425,
+    "comment_rate": 0.675,
+    "k": 18
+   },
+   "oct": {
+    "n": 51,
+    "csat": 0.5882352941176471,
+    "lo": 0.4516509274741746,
+    "hi": 0.7124580700751311,
+    "avg": 3.5294117647058822,
+    "dist": [
+     13,
+     3,
+     5,
+     4,
+     26
+    ],
+    "ones": 0.2549019607843137,
+    "comment_rate": 0.6078431372549019,
+    "k": 30
+   },
+   "p": 0.18986063698713695,
+   "themes": {
+    "base": 21,
+    "items": [
+     {
+      "key": "incompleto",
+      "label": "Pedido incompleto / faltantes",
+      "n": 7,
+      "share": 0.3333333333333333
+     },
+     {
+      "key": "tiempo",
+      "label": "Demora / tiempo de entrega",
+      "n": 5,
+      "share": 0.23809523809523808
+     },
+     {
+      "key": "tracking",
+      "label": "Tracking y comunicación del pedido",
+      "n": 4,
+      "share": 0.19047619047619047
+     },
+     {
+      "key": "calidad",
+      "label": "Calidad / temperatura del producto",
+      "n": 4,
+      "share": 0.19047619047619047
+     },
+     {
+      "key": "plataforma",
+      "label": "App / web / pagos",
+      "n": 2,
+      "share": 0.09523809523809523
+     },
+     {
+      "key": "rider",
+      "label": "Repartidor / ruteo",
+      "n": 2,
+      "share": 0.09523809523809523
+     },
+     {
+      "key": "promo",
+      "label": "Promos, cupones y costo de delivery",
+      "n": 2,
+      "share": 0.09523809523809523
+     },
+     {
+      "key": "empaque",
+      "label": "Empaque / derrames",
+      "n": 1,
+      "share": 0.047619047619047616
+     },
+     {
+      "key": "atencion",
+      "label": "Atención / servicio general",
+      "n": 1,
+      "share": 0.047619047619047616
+     },
+     {
+      "key": "error",
+      "label": "Pedido errado / mal preparado",
+      "n": 1,
+      "share": 0.047619047619047616
+     },
+     {
+      "key": "soporte",
+      "label": "Encuesta usada como canal de soporte",
+      "n": 1,
+      "share": 0.047619047619047616
+     }
+    ]
+   },
+   "themes_oct": {
+    "base": 18,
+    "items": [
+     {
+      "key": "incompleto",
+      "label": "Pedido incompleto / faltantes",
+      "n": 8,
+      "share": 0.4444444444444444
+     },
+     {
+      "key": "error",
+      "label": "Pedido errado / mal preparado",
+      "n": 5,
+      "share": 0.2777777777777778
+     },
+     {
+      "key": "promo",
+      "label": "Promos, cupones y costo de delivery",
+      "n": 3,
+      "share": 0.16666666666666666
+     },
+     {
+      "key": "plataforma",
+      "label": "App / web / pagos",
+      "n": 2,
+      "share": 0.1111111111111111
+     },
+     {
+      "key": "tiempo",
+      "label": "Demora / tiempo de entrega",
+      "n": 2,
+      "share": 0.1111111111111111
+     },
+     {
+      "key": "empaque",
+      "label": "Empaque / derrames",
+      "n": 1,
+      "share": 0.05555555555555555
+     },
+     {
+      "key": "calidad",
+      "label": "Calidad / temperatura del producto",
+      "n": 1,
+      "share": 0.05555555555555555
+     },
+     {
+      "key": "rider",
+      "label": "Repartidor / ruteo",
+      "n": 1,
+      "share": 0.05555555555555555
+     }
+    ]
+   },
+   "stores": [
+    {
+     "store": "MT 012 - DOS DE MAYO",
+     "n": 11,
+     "csat": 0.36363636363636365,
+     "lo": 0.15166223614131386,
+     "hi": 0.6462032231083628,
+     "avg": 2.8181818181818183,
+     "dist": [
+      4,
+      1,
+      2,
+      1,
+      3
+     ],
+     "ones": 0.36363636363636365,
+     "comment_rate": 0.6363636363636364,
+     "k": 4
+    },
+    {
+     "store": "MT 011 - GARDENIAS",
+     "n": 7,
+     "csat": 0.5714285714285714,
+     "lo": 0.2504542304090258,
+     "hi": 0.8417830777373732,
+     "avg": 3.5714285714285716,
+     "dist": [
+      2,
+      0,
+      1,
+      0,
+      4
+     ],
+     "ones": 0.2857142857142857,
+     "comment_rate": 0.5714285714285714,
+     "k": 4
+    },
+    {
+     "store": "MT 005 - CHACARILLA",
+     "n": 6,
+     "csat": 0.3333333333333333,
+     "lo": 0.09676933255921684,
+     "hi": 0.7000116786584712,
+     "avg": 2.6666666666666665,
+     "dist": [
+      3,
+      0,
+      1,
+      0,
+      2
+     ],
+     "ones": 0.5,
+     "comment_rate": 0.8333333333333334,
+     "k": 2
+    },
+    {
+     "store": "MT 004 - LA RAMBLA",
+     "n": 5,
+     "csat": 0.4,
+     "lo": 0.11761823115925325,
+     "hi": 0.769280067791163,
+     "avg": 2.6,
+     "dist": [
+      3,
+      0,
+      0,
+      0,
+      2
+     ],
+     "ones": 0.6,
+     "comment_rate": 0.6,
+     "k": 2
+    },
+    {
+     "store": "MT 001 - SANTA CRUZ",
+     "n": 3,
+     "csat": 0.3333333333333333,
+     "lo": 0.061490315276160515,
+     "hi": 0.7923450448735121,
+     "avg": 2.3333333333333335,
+     "dist": [
+      2,
+      0,
+      0,
+      0,
+      1
+     ],
+     "ones": 0.6666666666666666,
+     "comment_rate": 0.6666666666666666,
+     "k": 1
+    },
+    {
+     "store": "MT 002 - 28 DE JULIO",
+     "n": 3,
+     "csat": 0.6666666666666666,
+     "lo": 0.20765495512648788,
+     "hi": 0.9385096847238393,
+     "avg": 3.6666666666666665,
+     "dist": [
+      1,
+      0,
+      0,
+      0,
+      2
+     ],
+     "ones": 0.3333333333333333,
+     "comment_rate": 1.0,
+     "k": 2
+    },
+    {
+     "store": "MT 013 - LA MARINA",
+     "n": 2,
+     "csat": 0.5,
+     "lo": 0.09452865480086611,
+     "hi": 0.905471345199134,
+     "avg": 3.0,
+     "dist": [
+      1,
+      0,
+      0,
+      0,
+      1
+     ],
+     "ones": 0.5,
+     "comment_rate": 0.5,
+     "k": 1
+    },
+    {
+     "store": "MT 007 - MEGAPLAZA",
+     "n": 1,
+     "csat": 0.0,
+     "lo": 0.0,
+     "hi": 0.7934567085261071,
+     "avg": 1.0,
+     "dist": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ones": 1.0,
+     "comment_rate": 1.0,
+     "k": 0
+    },
+    {
+     "store": "MT 009 - PURUCHUCO",
+     "n": 1,
+     "csat": 1.0,
+     "lo": 0.20654329147389294,
+     "hi": 1.0,
+     "avg": 5.0,
+     "dist": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "ones": 0.0,
+     "comment_rate": 1.0,
+     "k": 1
+    },
+    {
+     "store": "MT 006 - SAN MIGUEL",
+     "n": 1,
+     "csat": 1.0,
+     "lo": 0.20654329147389294,
+     "hi": 1.0,
+     "avg": 5.0,
+     "dist": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "ones": 0.0,
+     "comment_rate": 0.0,
+     "k": 1
+    }
+   ],
+   "series": [
+    {
+     "n": 10,
+     "csat": 0.6
+    },
+    {
+     "n": 9,
+     "csat": 0.4444444444444444
+    },
+    {
+     "n": 11,
+     "csat": 0.6363636363636364
+    },
+    {
+     "n": 12,
+     "csat": 0.6666666666666666
+    },
+    {
+     "n": 13,
+     "csat": 0.46153846153846156
+    },
+    {
+     "n": 8,
+     "csat": 0.625
+    },
+    {
+     "n": 9,
+     "csat": 0.4444444444444444
+    },
+    {
+     "n": 13,
+     "csat": 0.46153846153846156
+    },
+    {
+     "n": 5,
+     "csat": 0.2
+    },
+    {
+     "n": 1,
+     "csat": 1.0
+    }
+   ],
+   "channels": {
+    "ONLINE": {
+     "n": 40,
+     "csat": 0.45,
+     "lo": 0.30705075280944705,
+     "hi": 0.6017117011155924,
+     "avg": 3.0,
+     "dist": [
+      17,
+      1,
+      4,
+      1,
+      17
+     ],
+     "ones": 0.425,
+     "comment_rate": 0.675,
+     "k": 18
+    }
+   },
+   "quotes": [
+    {
+     "score": 1,
+     "text": "Su personal de delivery me hizo pagar primero y luego recien me mostro que la bolsa estaba rota.",
+     "store": "MT 004 - LA RAMBLA",
+     "date": "2026-11-29",
+     "themes": [
+      "empaque",
+      "plataforma",
+      "rider"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "Pésimo.servicio le dan mal la dirección a su moto para eso uno paga su delivery ? Pésimo",
+     "store": "MT 011 - GARDENIAS",
+     "date": "2026-11-13",
+     "themes": [
+      "rider",
+      "atencion"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "Pésimo. Hasta ahora no llega. Nadie llama. Me llegó un mensaje diciendo que llegaba máximo en 15 min",
+     "store": "MT 001 - SANTA CRUZ",
+     "date": "2026-11-01",
+     "themes": [
+      "tiempo",
+      "tracking"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "Pedi fideos semi crocante y vino el tallarin normal",
+     "store": "MT 005 - CHACARILLA",
+     "date": "2026-11-22",
+     "themes": [
+      "error"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "No me llego un chaufa de pollo que pedí",
+     "store": "MT 012 - DOS DE MAYO",
+     "date": "2026-11-19",
+     "themes": [
+      "incompleto"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "No me llegó el jugo del Chijaukay",
+     "store": "MT 002 - 28 DE JULIO",
+     "date": "2026-11-29",
+     "themes": [
+      "incompleto"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "no llego y sale que llego que hago",
+     "store": "MT 001 - SANTA CRUZ",
+     "date": "2026-11-01",
+     "themes": [
+      "incompleto",
+      "tracking",
+      "soporte"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "No llego el wantan frito",
+     "store": "MT 007 - MEGAPLAZA",
+     "date": "2026-11-15",
+     "themes": [
+      "incompleto"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "No llegó el pedido completo falta un plato",
+     "store": "MT 012 - DOS DE MAYO",
+     "date": "2026-11-29",
+     "themes": [
+      "incompleto"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "No llegaron los wantanes",
+     "store": "MT 005 - CHACARILLA",
+     "date": "2026-11-21",
+     "themes": [
+      "tiempo",
+      "incompleto"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "la sopa honkong , el siucao tiene un relleno vinagre, acido que deja un mal sabor en la boca",
+     "store": "MT 004 - LA RAMBLA",
+     "date": "2026-11-19",
+     "themes": [
+      "calidad"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "Está tardando mucho. Ya va 1 hora y sigue en cocina y no se actualiza el seguimiento del pedido",
+     "store": "MT 005 - CHACARILLA",
+     "date": "2026-11-16",
+     "themes": [
+      "tiempo",
+      "tracking"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "ES MI PRIMERA COMPRA Y COLOQUE EL CUPON 20NUEVOS Y ME COBRARON SIN HACER EL DESCUENTO INDICADO",
+     "store": "MT 011 - GARDENIAS",
+     "date": "2026-11-10",
+     "themes": [
+      "promo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "Demora mucho",
+     "store": "MT 013 - LA MARINA",
+     "date": "2026-11-05",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "Demasiado demora",
+     "store": "MT 004 - LA RAMBLA",
+     "date": "2026-11-15",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "Deben indicar hora estimada de Llegada. Esto permite elegir si es que le conviene un rappi.",
+     "store": "MT 012 - DOS DE MAYO",
+     "date": "2026-11-07",
+     "themes": [
+      "tracking"
+     ]
+    },
+    {
+     "score": 2,
+     "text": "Esta vez el Siu mai estaba como ácido, nunca había tenido ese problema y llegó frío ambos productos",
+     "store": "MT 012 - DOS DE MAYO",
+     "date": "2026-11-16",
+     "themes": [
+      "calidad"
+     ]
+    },
+    {
+     "score": 3,
+     "text": "Un poco complicado",
+     "store": "MT 005 - CHACARILLA",
+     "date": "2026-11-29",
+     "themes": []
+    },
+    {
+     "score": 3,
+     "text": "No estuvo buena . Mucha verduras, faltó una salsa para los wantan y tenía sabor a aceite viejo.",
+     "store": "MT 011 - GARDENIAS",
+     "date": "2026-11-11",
+     "themes": [
+      "incompleto",
+      "calidad"
+     ]
+    },
+    {
+     "score": 3,
+     "text": "ES MI PRIMERA VEZ QUE ME REGISTRO Y NO RECIBI EL CUPON DE 20% QUE OFRECEN???",
+     "store": "MT 012 - DOS DE MAYO",
+     "date": "2026-11-08",
+     "themes": [
+      "promo",
+      "plataforma"
+     ]
+    },
+    {
+     "score": 3,
+     "text": "Comida fría, no se parece al contenido que sirven en salón (ni el wantan ni el taypa)",
+     "store": "MT 012 - DOS DE MAYO",
+     "date": "2026-11-01",
+     "themes": [
+      "calidad"
+     ]
+    },
+    {
+     "score": 4,
+     "text": "El descuento por 1 compra deberia aplicar independientemente del monto y sino, deberian decirlo ante",
+     "store": "MT 012 - DOS DE MAYO",
+     "date": "2026-11-13",
+     "themes": [
+      "promo"
+     ]
+    },
+    {
+     "score": 5,
+     "text": "Muy fácil de comprar",
+     "store": "MT 005 - CHACARILLA",
+     "date": "2026-11-04",
+     "themes": []
+    },
+    {
+     "score": 5,
+     "text": "Delicioso",
+     "store": "MT 002 - 28 DE JULIO",
+     "date": "2026-11-26",
+     "themes": []
+    },
+    {
+     "score": 5,
+     "text": "Amabilidad y rapidez en la entrega.",
+     "store": "MT 002 - 28 DE JULIO",
+     "date": "2026-11-03",
+     "themes": [
+      "atencion"
+     ]
+    },
+    {
+     "score": 5,
+     "text": "Agil, pense que era mas tedioso",
+     "store": "MT 009 - PURUCHUCO",
+     "date": "2026-11-30",
+     "themes": []
+    },
+    {
+     "score": 5,
+     "text": "A LA ESPERA",
+     "store": "MT 011 - GARDENIAS",
+     "date": "2026-11-14",
+     "themes": [
+      "tiempo",
+      "soporte"
+     ]
+    }
+   ],
+   "praise_speed": 1,
+   "praise_ease": 2,
+   "promoters_commented": 6
+  },
+  "PB": {
+   "name": "Pinkberry",
+   "nov": {
+    "n": 20,
+    "csat": 0.55,
+    "lo": 0.34208200830759966,
+    "hi": 0.741804979142907,
+    "avg": 3.25,
+    "dist": [
+     8,
+     0,
+     1,
+     1,
+     10
+    ],
+    "ones": 0.4,
+    "comment_rate": 0.6,
+    "k": 11
+   },
+   "oct": {
+    "n": 20,
+    "csat": 0.4,
+    "lo": 0.21880396741419272,
+    "hi": 0.613422057684794,
+    "avg": 2.8,
+    "dist": [
+     9,
+     2,
+     1,
+     0,
+     8
+    ],
+    "ones": 0.45,
+    "comment_rate": 0.55,
+    "k": 8
+   },
+   "p": 0.3421776106130454,
+   "themes": {
+    "base": 8,
+    "items": [
+     {
+      "key": "tiempo",
+      "label": "Demora / tiempo de entrega",
+      "n": 3,
+      "share": 0.375
+     },
+     {
+      "key": "incompleto",
+      "label": "Pedido incompleto / faltantes",
+      "n": 2,
+      "share": 0.25
+     },
+     {
+      "key": "calidad",
+      "label": "Calidad / temperatura del producto",
+      "n": 2,
+      "share": 0.25
+     },
+     {
+      "key": "error",
+      "label": "Pedido errado / mal preparado",
+      "n": 2,
+      "share": 0.25
+     },
+     {
+      "key": "empaque",
+      "label": "Empaque / derrames",
+      "n": 1,
+      "share": 0.125
+     }
+    ]
+   },
+   "themes_oct": {
+    "base": 9,
+    "items": [
+     {
+      "key": "incompleto",
+      "label": "Pedido incompleto / faltantes",
+      "n": 5,
+      "share": 0.5555555555555556
+     },
+     {
+      "key": "tiempo",
+      "label": "Demora / tiempo de entrega",
+      "n": 3,
+      "share": 0.3333333333333333
+     },
+     {
+      "key": "error",
+      "label": "Pedido errado / mal preparado",
+      "n": 2,
+      "share": 0.2222222222222222
+     },
+     {
+      "key": "promo",
+      "label": "Promos, cupones y costo de delivery",
+      "n": 1,
+      "share": 0.1111111111111111
+     },
+     {
+      "key": "empaque",
+      "label": "Empaque / derrames",
+      "n": 1,
+      "share": 0.1111111111111111
+     },
+     {
+      "key": "plataforma",
+      "label": "App / web / pagos",
+      "n": 1,
+      "share": 0.1111111111111111
+     },
+     {
+      "key": "tracking",
+      "label": "Tracking y comunicación del pedido",
+      "n": 1,
+      "share": 0.1111111111111111
+     }
+    ]
+   },
+   "stores": [
+    {
+     "store": "PB 023 - SAN MIGUEL",
+     "n": 4,
+     "csat": 0.75,
+     "lo": 0.30063605244263664,
+     "hi": 0.9544139373553638,
+     "avg": 4.0,
+     "dist": [
+      1,
+      0,
+      0,
+      0,
+      3
+     ],
+     "ones": 0.25,
+     "comment_rate": 0.25,
+     "k": 3
+    },
+    {
+     "store": "PB 001 - OVALO",
+     "n": 3,
+     "csat": 0.0,
+     "lo": 0.0,
+     "hi": 0.5615060804490177,
+     "avg": 1.0,
+     "dist": [
+      3,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ones": 1.0,
+     "comment_rate": 1.0,
+     "k": 0
+    },
+    {
+     "store": "PB 005 - MARSANO",
+     "n": 3,
+     "csat": 0.3333333333333333,
+     "lo": 0.061490315276160515,
+     "hi": 0.7923450448735121,
+     "avg": 2.3333333333333335,
+     "dist": [
+      2,
+      0,
+      0,
+      0,
+      1
+     ],
+     "ones": 0.6666666666666666,
+     "comment_rate": 0.6666666666666666,
+     "k": 1
+    },
+    {
+     "store": "PB 019 - RP SALAVERRY",
+     "n": 3,
+     "csat": 0.6666666666666666,
+     "lo": 0.20765495512648788,
+     "hi": 0.9385096847238393,
+     "avg": 3.3333333333333335,
+     "dist": [
+      1,
+      0,
+      0,
+      1,
+      1
+     ],
+     "ones": 0.3333333333333333,
+     "comment_rate": 0.6666666666666666,
+     "k": 2
+    },
+    {
+     "store": "PB 013 - MORELLI",
+     "n": 3,
+     "csat": 0.6666666666666666,
+     "lo": 0.20765495512648788,
+     "hi": 0.9385096847238393,
+     "avg": 4.333333333333333,
+     "dist": [
+      0,
+      0,
+      1,
+      0,
+      2
+     ],
+     "ones": 0.0,
+     "comment_rate": 0.3333333333333333,
+     "k": 2
+    },
+    {
+     "store": "PB 018 - BREA PARIÑAS",
+     "n": 2,
+     "csat": 1.0,
+     "lo": 0.3423719528896193,
+     "hi": 1.0,
+     "avg": 5.0,
+     "dist": [
+      0,
+      0,
+      0,
+      0,
+      2
+     ],
+     "ones": 0.0,
+     "comment_rate": 0.5,
+     "k": 2
+    },
+    {
+     "store": "PB 011 - SANTA ANITA",
+     "n": 1,
+     "csat": 0.0,
+     "lo": 0.0,
+     "hi": 0.7934567085261071,
+     "avg": 1.0,
+     "dist": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ones": 1.0,
+     "comment_rate": 1.0,
+     "k": 0
+    },
+    {
+     "store": "PB 017 - LARCOMAR",
+     "n": 1,
+     "csat": 1.0,
+     "lo": 0.20654329147389294,
+     "hi": 1.0,
+     "avg": 5.0,
+     "dist": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "ones": 0.0,
+     "comment_rate": 1.0,
+     "k": 1
+    }
+   ],
+   "series": [
+    {
+     "n": 1,
+     "csat": 1.0
+    },
+    {
+     "n": 8,
+     "csat": 0.5
+    },
+    {
+     "n": 6,
+     "csat": 0.3333333333333333
+    },
+    {
+     "n": 3,
+     "csat": 0.3333333333333333
+    },
+    {
+     "n": 2,
+     "csat": 0.0
+    },
+    {
+     "n": 2,
+     "csat": 0.5
+    },
+    {
+     "n": 7,
+     "csat": 0.5714285714285714
+    },
+    {
+     "n": 4,
+     "csat": 0.75
+    },
+    {
+     "n": 6,
+     "csat": 0.5
+    },
+    {
+     "n": 1,
+     "csat": 0.0
+    }
+   ],
+   "channels": {
+    "ONLINE": {
+     "n": 20,
+     "csat": 0.55,
+     "lo": 0.34208200830759966,
+     "hi": 0.741804979142907,
+     "avg": 3.25,
+     "dist": [
+      8,
+      0,
+      1,
+      1,
+      10
+     ],
+     "ones": 0.4,
+     "comment_rate": 0.6,
+     "k": 11
+    }
+   },
+   "quotes": [
+    {
+     "score": 1,
+     "text": "vino aguado e incompleto",
+     "store": "PB 019 - RP SALAVERRY",
+     "date": "2026-11-20",
+     "themes": [
+      "incompleto",
+      "calidad"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "Pésimo, mi helado vino con lgo rojo que era del red velvet de mi compañera y yo soy alérgica a eso",
+     "store": "PB 001 - OVALO",
+     "date": "2026-11-25",
+     "themes": [
+      "error"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "No ha llegado el pedido",
+     "store": "PB 005 - MARSANO",
+     "date": "2026-11-28",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "MUCHO TIEMPO DEMORA EN PREPARAR EL PEDIDO",
+     "store": "PB 001 - OVALO",
+     "date": "2026-11-30",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "Los pedidos no fueron los correctos, me enviaron cualquier cosa, diferente a lo que pedi. Pésimo",
+     "store": "PB 001 - OVALO",
+     "date": "2026-11-12",
+     "themes": [
+      "error"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "falta dos helados, de los cuatro que pedi",
+     "store": "PB 011 - SANTA ANITA",
+     "date": "2026-11-25",
+     "themes": [
+      "incompleto"
+     ]
+    },
+    {
+     "score": 1,
+     "text": "El producto me llego en una hora y 30 minutos",
+     "store": "PB 005 - MARSANO",
+     "date": "2026-11-02",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 3,
+     "text": "Dentro de un helado me llegó papel y los envases llegaron aplastados",
+     "store": "PB 013 - MORELLI",
+     "date": "2026-11-13",
+     "themes": [
+      "calidad",
+      "empaque"
+     ]
+    },
+    {
+     "score": 4,
+     "text": "Que sea más rápido",
+     "store": "PB 019 - RP SALAVERRY",
+     "date": "2026-11-24",
+     "themes": [
+      "tiempo"
+     ]
+    },
+    {
+     "score": 5,
+     "text": "Delicioso",
+     "store": "PB 018 - BREA PARIÑAS",
+     "date": "2026-11-26",
+     "themes": []
+    },
+    {
+     "score": 5,
+     "text": "Cuando llegue al local mi pedido ya estaba listo, 100% recomendado",
+     "store": "PB 017 - LARCOMAR",
+     "date": "2026-11-06",
+     "themes": []
+    },
+    {
+     "score": 5,
+     "text": "buenazooo",
+     "store": "PB 023 - SAN MIGUEL",
+     "date": "2026-11-20",
+     "themes": []
+    }
+   ],
+   "praise_speed": 0,
+   "praise_ease": 0,
+   "promoters_commented": 4
+  },
+  "WT": {
+   "name": "Wanta",
+   "nov": {
+    "n": 4,
+    "csat": 0.75,
+    "lo": 0.30063605244263664,
+    "hi": 0.9544139373553638,
+    "avg": 4.0,
+    "dist": [
+     1,
+     0,
+     0,
+     0,
+     3
+    ],
+    "ones": 0.25,
+    "comment_rate": 0.75,
+    "k": 3
+   },
+   "oct": {
+    "n": 9,
+    "csat": 0.4444444444444444,
+    "lo": 0.188775429471914,
+    "hi": 0.7333526542559703,
+    "avg": 3.2222222222222223,
+    "dist": [
+     2,
+     2,
+     1,
+     0,
+     4
+    ],
+    "ones": 0.2222222222222222,
+    "comment_rate": 0.4444444444444444,
+    "k": 4
+   },
+   "p": 0.30774149979418786,
+   "themes": {
+    "base": 1,
+    "items": [
+     {
+      "key": "incompleto",
+      "label": "Pedido incompleto / faltantes",
+      "n": 1,
+      "share": 1.0
+     }
+    ]
+   },
+   "themes_oct": {
+    "base": 4,
+    "items": [
+     {
+      "key": "calidad",
+      "label": "Calidad / temperatura del producto",
+      "n": 2,
+      "share": 0.5
+     },
+     {
+      "key": "error",
+      "label": "Pedido errado / mal preparado",
+      "n": 1,
+      "share": 0.25
+     },
+     {
+      "key": "catalogo",
+      "label": "Catálogo y personalización",
+      "n": 1,
+      "share": 0.25
+     },
+     {
+      "key": "incompleto",
+      "label": "Pedido incompleto / faltantes",
+      "n": 1,
+      "share": 0.25
+     },
+     {
+      "key": "promo",
+      "label": "Promos, cupones y costo de delivery",
+      "n": 1,
+      "share": 0.25
+     }
+    ]
+   },
+   "stores": [
+    {
+     "store": "MT 011 - GARDENIAS",
+     "n": 1,
+     "csat": 0.0,
+     "lo": 0.0,
+     "hi": 0.7934567085261071,
+     "avg": 1.0,
+     "dist": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "ones": 1.0,
+     "comment_rate": 1.0,
+     "k": 0
+    },
+    {
+     "store": "MT 013 - LA MARINA",
+     "n": 1,
+     "csat": 1.0,
+     "lo": 0.20654329147389294,
+     "hi": 1.0,
+     "avg": 5.0,
+     "dist": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "ones": 0.0,
+     "comment_rate": 1.0,
+     "k": 1
+    },
+    {
+     "store": "MT 001 - SANTA CRUZ",
+     "n": 1,
+     "csat": 1.0,
+     "lo": 0.20654329147389294,
+     "hi": 1.0,
+     "avg": 5.0,
+     "dist": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "ones": 0.0,
+     "comment_rate": 1.0,
+     "k": 1
+    },
+    {
+     "store": "MT 002 - 28 DE JULIO",
+     "n": 1,
+     "csat": 1.0,
+     "lo": 0.20654329147389294,
+     "hi": 1.0,
+     "avg": 5.0,
+     "dist": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "ones": 0.0,
+     "comment_rate": 0.0,
+     "k": 1
+    }
+   ],
+   "series": [
+    {
+     "n": 0,
+     "csat": null
+    },
+    {
+     "n": 4,
+     "csat": 0.25
+    },
+    {
+     "n": 2,
+     "csat": 0.5
+    },
+    {
+     "n": 1,
+     "csat": 1.0
+    },
+    {
+     "n": 3,
+     "csat": 0.6666666666666666
+    },
+    {
+     "n": 1,
+     "csat": 0.0
+    },
+    {
+     "n": 0,
+     "csat": null
+    },
+    {
+     "n": 2,
+     "csat": 1.0
+    },
+    {
+     "n": 0,
+     "csat": null
+    },
+    {
+     "n": 0,
+     "csat": null
+    }
+   ],
+   "channels": {
+    "ONLINE": {
+     "n": 4,
+     "csat": 0.75,
+     "lo": 0.30063605244263664,
+     "hi": 0.9544139373553638,
+     "avg": 4.0,
+     "dist": [
+      1,
+      0,
+      0,
+      0,
+      3
+     ],
+     "ones": 0.25,
+     "comment_rate": 0.75,
+     "k": 3
+    }
+   },
+   "quotes": [
+    {
+     "score": 1,
+     "text": "Pedido incompleto - erróneo",
+     "store": "MT 011 - GARDENIAS",
+     "date": "2026-11-07",
+     "themes": [
+      "incompleto"
+     ]
+    },
+    {
+     "score": 5,
+     "text": "Rapidez y platos deliciosos",
+     "store": "MT 013 - LA MARINA",
+     "date": "2026-11-22",
+     "themes": []
+    },
+    {
+     "score": 5,
+     "text": "Muy Rico. Bravissimo",
+     "store": "MT 001 - SANTA CRUZ",
+     "date": "2026-11-01",
+     "themes": []
+    }
+   ],
+   "praise_speed": 1,
+   "praise_ease": 0,
+   "promoters_commented": 2
+  }
+ },
+ "portfolio": {
+  "nov": {
+   "n": 250,
+   "csat": 0.472,
+   "lo": 0.4110089576615158,
+   "hi": 0.533838537784463,
+   "avg": 3.028,
+   "dist": [
+    103,
+    10,
+    19,
+    13,
+    105
+   ],
+   "ones": 0.412,
+   "comment_rate": 0.684,
+   "k": 118
+  },
+  "oct": {
+   "n": 272,
+   "csat": 0.45588235294117646,
+   "lo": 0.39771770156969677,
+   "hi": 0.515275842551277,
+   "avg": 3.0220588235294117,
+   "dist": [
+    100,
+    24,
+    24,
+    18,
+    106
+   ],
+   "ones": 0.36764705882352944,
+   "comment_rate": 0.6580882352941176,
+   "k": 124
+  },
+  "p": 0.7122047988857116,
+  "themes": {
+   "base": 124,
+   "items": [
+    {
+     "key": "tiempo",
+     "label": "Demora / tiempo de entrega",
+     "n": 46,
+     "share": 0.3709677419354839
+    },
+    {
+     "key": "incompleto",
+     "label": "Pedido incompleto / faltantes",
+     "n": 25,
+     "share": 0.20161290322580644
+    },
+    {
+     "key": "promo",
+     "label": "Promos, cupones y costo de delivery",
+     "n": 19,
+     "share": 0.1532258064516129
+    },
+    {
+     "key": "tracking",
+     "label": "Tracking y comunicación del pedido",
+     "n": 17,
+     "share": 0.13709677419354838
+    },
+    {
+     "key": "plataforma",
+     "label": "App / web / pagos",
+     "n": 16,
+     "share": 0.12903225806451613
+    },
+    {
+     "key": "error",
+     "label": "Pedido errado / mal preparado",
+     "n": 15,
+     "share": 0.12096774193548387
+    },
+    {
+     "key": "calidad",
+     "label": "Calidad / temperatura del producto",
+     "n": 14,
+     "share": 0.11290322580645161
+    },
+    {
+     "key": "rider",
+     "label": "Repartidor / ruteo",
+     "n": 11,
+     "share": 0.08870967741935484
+    },
+    {
+     "key": "atencion",
+     "label": "Atención / servicio general",
+     "n": 9,
+     "share": 0.07258064516129033
+    },
+    {
+     "key": "soporte",
+     "label": "Encuesta usada como canal de soporte",
+     "n": 7,
+     "share": 0.056451612903225805
+    },
+    {
+     "key": "loyalty",
+     "label": "Rewards / fidelización",
+     "n": 6,
+     "share": 0.04838709677419355
+    },
+    {
+     "key": "catalogo",
+     "label": "Catálogo y personalización",
+     "n": 4,
+     "share": 0.03225806451612903
+    },
+    {
+     "key": "empaque",
+     "label": "Empaque / derrames",
+     "n": 3,
+     "share": 0.024193548387096774
+    }
+   ]
+  },
+  "themes_oct": {
+   "base": 134,
+   "items": [
+    {
+     "key": "incompleto",
+     "label": "Pedido incompleto / faltantes",
+     "n": 34,
+     "share": 0.2537313432835821
+    },
+    {
+     "key": "tiempo",
+     "label": "Demora / tiempo de entrega",
+     "n": 34,
+     "share": 0.2537313432835821
+    },
+    {
+     "key": "promo",
+     "label": "Promos, cupones y costo de delivery",
+     "n": 22,
+     "share": 0.16417910447761194
+    },
+    {
+     "key": "error",
+     "label": "Pedido errado / mal preparado",
+     "n": 20,
+     "share": 0.14925373134328357
+    },
+    {
+     "key": "plataforma",
+     "label": "App / web / pagos",
+     "n": 18,
+     "share": 0.13432835820895522
+    },
+    {
+     "key": "calidad",
+     "label": "Calidad / temperatura del producto",
+     "n": 13,
+     "share": 0.09701492537313433
+    },
+    {
+     "key": "rider",
+     "label": "Repartidor / ruteo",
+     "n": 12,
+     "share": 0.08955223880597014
+    },
+    {
+     "key": "catalogo",
+     "label": "Catálogo y personalización",
+     "n": 12,
+     "share": 0.08955223880597014
+    },
+    {
+     "key": "empaque",
+     "label": "Empaque / derrames",
+     "n": 10,
+     "share": 0.07462686567164178
+    },
+    {
+     "key": "tracking",
+     "label": "Tracking y comunicación del pedido",
+     "n": 9,
+     "share": 0.06716417910447761
+    },
+    {
+     "key": "atencion",
+     "label": "Atención / servicio general",
+     "n": 8,
+     "share": 0.05970149253731343
+    },
+    {
+     "key": "soporte",
+     "label": "Encuesta usada como canal de soporte",
+     "n": 5,
+     "share": 0.03731343283582089
+    },
+    {
+     "key": "loyalty",
+     "label": "Rewards / fidelización",
+     "n": 4,
+     "share": 0.029850746268656716
+    }
+   ]
+  },
+  "comment_by_score": [
+   0.9261083743842364,
+   0.8823529411764706,
+   0.9302325581395349,
+   0.6129032258064516,
+   0.3459715639810427
+  ]
+ },
+ "weeks": [
+  {
+   "w": 40,
+   "start": "2026-09-28"
+  },
+  {
+   "w": 41,
+   "start": "2026-10-05"
+  },
+  {
+   "w": 42,
+   "start": "2026-10-12"
+  },
+  {
+   "w": 43,
+   "start": "2026-10-19"
+  },
+  {
+   "w": 44,
+   "start": "2026-10-26"
+  },
+  {
+   "w": 45,
+   "start": "2026-11-02"
+  },
+  {
+   "w": 46,
+   "start": "2026-11-09"
+  },
+  {
+   "w": 47,
+   "start": "2026-11-16"
+  },
+  {
+   "w": 48,
+   "start": "2026-11-23"
+  },
+  {
+   "w": 49,
+   "start": "2026-11-30"
+  }
+ ]
+}
