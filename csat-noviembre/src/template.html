@@ -34,7 +34,7 @@ p{margin:0 0 12px;max-width:68ch}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
 .kpi{background:var(--bg);padding:14px 16px}
 .kpi b{display:block;font:600 clamp(28px,3.4vw,40px)/1 "Space Grotesk",sans-serif;letter-spacing:-.02em}
-.kpi span{display:block;font-size:14px;color:var(--mute);margin-top:6px}
+.kpi>span{display:block;font-size:14px;color:var(--mute);margin-top:6px}
 .kpi i{font-style:normal;font-size:13px;font-weight:600}
 .up{color:var(--good)}.down{color:var(--hot2)}.flat{color:var(--mute)}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
@@ -142,7 +142,7 @@ footer{font-size:14px;color:var(--mute)}
    <h1 id="headline"></h1>
    <p class="lede" id="lede"></p>
    <div class="tabs" role="tablist" aria-label="Marca" id="tabs"></div>
-   <div class="kpis" id="kpis" role="tabpanel" aria-live="polite"></div>
+   <div class="kpis" id="kpis" role="tabpanel" aria-labelledby="tab-ALL" aria-live="polite"></div>
   </div>
   <div class="card hero">
    <h3>Cada punto es una respuesta de noviembre</h3>
@@ -266,6 +266,7 @@ const pp = x => { const v = Math.round(x*1000)/10; return (v>0?"+":v<0?"−":"±
 const pv = p => p < 0.001 ? "p < 0,001" : "p = " + dec(p, 2);
 const sig = p => p == null ? "" : p < 0.05 ? "significativo" : "no significativo";
 const dcls = (d, p) => p != null && p < 0.05 ? (d > 0 ? "up" : "down") : "flat";
+const zp = (k1,n1,k2,n2) => { const q = (k1+k2)/(n1+n2), se = Math.sqrt(q*(1-q)*(1/n1+1/n2)), z = Math.abs(k2/n2-k1/n1)/se, t = 1/(1+0.2316419*z), d = 0.3989423*Math.exp(-z*z/2); return 2*d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274)))); };
 const stat = b => b === "ALL" ? D.portfolio : D.brands[b];
 const T = (b, k) => { const S = stat(b), it = S.themes.items.find(t => t.key === k), io = S.themes_oct.items.find(t => t.key === k); return {n: it ? it.n : 0, base: S.themes.base, share: it ? it.share : 0, on: io ? io.n : 0, obase: S.themes_oct.base, os: io ? io.share : 0}; };
 const E = k => D.ev[k].n;
@@ -294,7 +295,7 @@ const NARR = {
    ["La demora subió de "+chT.on+" a "+chT.n+" menciones.","“Ya pasó 1 hora y no llega mi pedido”. Con este volumen todavía no es significativo."],
    ["Señal frente a agregadores. "+A,"“Me encantan las promociones… ya no pediré x Rappi”. Cuando la promo funciona, el canal propio puede ganar."]]},
  MT:{h:`Madam Tusan bajó de ${pct(D.brands.MT.oct.csat)} a ${pct(D.brands.MT.nov.csat)} (aún no significativo): crecen la demora y el tracking`,
-  l:`${D.brands.MT.nov.n} respuestas. La caída tiene ${pv(D.brands.MT.p)}: con este volumen puede ser ruido, pero los motivos que crecen son consistentes con el resto del portafolio.`,
+  l:`${D.brands.MT.nov.n} respuestas. La caída del CSAT tiene ${pv(D.brands.MT.p)}: puede ser ruido. Lo que más empeoró son los 1★, de ${pct(D.brands.MT.oct.ones)} a ${pct(D.brands.MT.nov.ones)} (${pv(zp(D.brands.MT.oct.dist[0],D.brands.MT.oct.n,D.brands.MT.nov.dist[0],D.brands.MT.nov.n))}, a confirmar), el mayor deterioro del reporte.`,
   ins:[["Demora y tracking crecen.",`Demora pasó de ${mtT.on} a ${mtT.n} menciones y tracking de ${mtTr.on} a ${mtTr.n}: “ya va 1 hora, sigue en cocina y no se actualiza el seguimiento”, “no llegó y sale que llegó”.`],
    ["Los faltantes siguen siendo el tema #1.",`${mtI.n} de ${mtI.base} quejas (${mtI.on} de ${mtI.obase} en octubre): wantán frito, salsa del chijaukay, jugo, inka kola, un chaufa. Son ítems sueltos que se olvidan al cerrar la bolsa.`],
    ["El cupón de bienvenida falla en la primera compra.",`${E("mt_welcome")} menciones en dos meses (S/20, 20%, 50%). Rompe la adquisición en el momento más caro: el primer pedido.`],
@@ -306,7 +307,7 @@ const NARR = {
    ["El recojo en tienda podría ser una salida. "+A,"“Cuando llegué al local mi pedido ya estaba listo, 100% recomendado”. Vale explorarlo para un producto que sufre con el calor y la demora."]]},
  WT:{h:`Wanta: ${D.brands.WT.nov.n} respuestas en noviembre no alcanzan para concluir nada`,
   l:`Con ${D.brands.WT.nov.n} respuestas, el rango probable de CSAT va de ${pct(D.brands.WT.nov.lo)} a ${pct(D.brands.WT.nov.hi)}. Sus tiendas aparecen con código MT, lo que sugiere que opera desde las cocinas de Madam Tusan (por confirmar con operaciones).`,
-  ins:[["Mismo patrón que Madam Tusan.","Pedido incompleto o errado en noviembre y una salsa olvidada en octubre."],
+  ins:[["Mismo patrón que Madam Tusan. "+A.replace("1 comentario","2 comentarios"),"Pedido incompleto o errado en noviembre y una salsa olvidada en octubre."],
    ["Lo que gusta es el sabor.","“Rapidez y platos deliciosos”, “Muy rico. Bravissimo”."],
    ["Acción:","si se confirma que comparte cocina, analizarla junto a Madam Tusan para lo operativo y subir la tasa de respuesta antes de leer su CSAT por separado."]]}
 };
@@ -329,7 +330,7 @@ const ITEMS = [
   x:{t:"Encuesta post-entrega con motivos y botón de ayuda", h:"Encuestar después de la entrega confirmada sube la tasa de respuesta y da una nota más limpia.", m:"Tasa de respuesta y % de comentarios que piden soporte", g:"Contactos al call center", d:"A/B del disparador (al pagar vs al entregar)", n:()=>`≈ ${int(twoP(.15,.20))} encuestas enviadas por grupo para subir la respuesta de 15% a 20% (base supuesta)`}, I:5, Ef:9},
  {t:"Llevar Rewards al delivery", b:"SB", evn:E("sb_loyalty"), evl:"menciones de estrellas, beneficios o descuento de los lunes",
   ev:"El cliente más fiel paga envío y además pierde su beneficio: estrellas que no cargan, descuento de los lunes solo en tienda, canjes que la app no permite.", tags:["Retención","Ticket"],
-  x:{t:"Rewards en delivery: descuento de los lunes y canje en la app", h:"Los socios que pueden usar su beneficio en delivery piden con más frecuencia.", m:"Pedidos delivery por socio a 30 días", g:"Margen, canibalización de tienda", d:"Holdout del 10% de socios", n:()=>`≈ ${int(meanN(1,.05))} socios en el holdout para +5% de frecuencia (CV supuesto 1,0); requiere ~${int(meanN(1,.05)*10)} socios activos`}, I:7, Ef:5},
+  x:{t:"Rewards en delivery: descuento de los lunes y canje en la app", h:"Los socios que pueden usar su beneficio en delivery piden con más frecuencia.", m:"Pedidos delivery por socio a 30 días", g:"Margen, canibalización de tienda", d:"Holdout del 10% de socios", n:()=>`≈ ${int(Math.ceil(meanN(1,.05)*(1+1/9)/2))} socios en el holdout (10%) para +5% de frecuencia, con CV supuesto 1,0; requiere ~${int(Math.ceil(meanN(1,.05)*(1+1/9)/2)*10)} socios activos`}, I:7, Ef:5},
  {t:"Asignar la tienda más cercana y limitar pedidos por rider", b:"SB", evn:E("sb_route"), evl:"menciones de tienda lejana o rider con varias marcas",
   ev:"“Hay dos Starbucks cerca y lo envían desde El Olivar”, “tiene 3 marcas que atender”. Las bebidas heladas no resisten un ruteo largo.", tags:["Tiempo de entrega","Costo logístico"],
   x:{t:"Asignación a tienda más cercana y tope de pedidos por rider", h:"Ruteos más cortos bajan el percentil 90 del tiempo de entrega y los derrames.", m:"P90 de minutos de entrega", g:"Costo por entrega, utilización de riders", d:"Switchback por zona y hora", n:()=>"Sin fórmula cerrada para un percentil: potencia por simulación con el histórico de tiempos (bootstrap), 3–4 semanas como referencia"}, I:7, Ef:4}
@@ -347,6 +348,7 @@ function renderTabs(){
  const box = document.getElementById("tabs");
  if (!box.children.length) box.innerHTML = ORDER.map(b => `<button class="tab" role="tab" id="tab-${b}" aria-controls="kpis" data-b="${b}">${NAME[b]}${b==="ALL"?"":` <span class="num" style="opacity:.6">${D.brands[b].nov.n}</span>`}</button>`).join("");
  box.querySelectorAll(".tab").forEach(t => { const on = t.dataset.b === brand; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; });
+ document.getElementById("kpis").setAttribute("aria-labelledby", "tab-" + brand);
 }
 
 function renderKpis(){
@@ -356,7 +358,7 @@ function renderKpis(){
   `<div class="kpi"><b class="num">${pct(n.csat)}</b><span>CSAT <span class="nw">(4–5★)</span> · <i class="${dcls(d,S.p)}">${pp(d)} vs oct</i><br>${sig(S.p)} · rango ${pct(n.lo)}–${pct(n.hi)}</span></div>`,
   `<div class="kpi"><b class="num">${n.n}</b><span>respuestas en noviembre<br>${o.n} en octubre</span></div>`,
   `<div class="kpi"><b class="num hot">${pct(n.ones)}</b><span>pusieron 1★<br>${pct(o.ones)} en octubre</span></div>`,
-  th ? `<div class="kpi"><b class="num">${small ? th.n + " de " + S.themes.base : pct(th.share)}</b><span>${small ? "quejas con comentario mencionan" : "de las quejas menciona"} <strong>${esc(SHORT[th.key].toLowerCase())}</strong>, el tema #1</span></div>` : `<div class="kpi"><b>—</b><span>sin quejas con comentario</span></div>`
+  th ? `<div class="kpi"><b class="num">${small ? th.n + " de " + S.themes.base : pct(th.share)}</b><span>${small ? (S.themes.base === 1 ? "queja con comentario menciona" : "quejas con comentario mencionan") : "de las quejas menciona"} <strong>${esc(SHORT[th.key].toLowerCase())}</strong>, el tema #1</span></div>` : `<div class="kpi"><b>—</b><span>sin quejas con comentario</span></div>`
  ].join("");
 }
 
