@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benchmark cafeterías digitales</title>
+<meta name="claude:search" content="Benchmark de modelos de negocio de cadenas de café con producto digital: Luckin, Cotti, Starbucks US, Dutch Bros, 7 Brew y Blank Street. Compara cuánto del negocio pasa por lo digital, con aprendizajes de producto, negocio y diseño, métricas con fuente y qué aplicar en Perú. Análisis competitivo o informe de mercado.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1513);--ink:light-dark(#14201c,#e9efec);--mut:light-dark(#55635e,#a3b2ac);--g:#1e3932;--g2:light-dark(#00704a,#3fb68a);--gold:#cba258;--panel:light-dark(#f2f0eb,#18211e);--line:light-dark(#dcd8cf,#2b3733)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(24px,3.2vw,36px);font-weight:800}
+h3{font-size:22px;font-weight:800}
+p{max-width:68ch;margin:0 0 1em}
+.hero{background:var(--g);color:#f3efe6}
+.hero p{color:#cfd9d4;font-size:18px}
+.chart{margin-top:24px;display:grid;gap:12px}
+.r{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;align-items:center}
+.r .l{font-size:15px;line-height:1.25}.r .l b{display:block;color:#fff}.r .l span{color:#b9c8c1;font-size:13px}
+.r .t{background:rgba(255,255,255,.08);border-radius:4px;height:30px;position:relative}
+.r .f{height:100%;border-radius:4px;background:var(--gold);display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-weight:800;color:#1e1a10;font-size:15px}
+.r .f.lo{justify-content:flex-start;background:#8fb8a7}
+.r .f.lo span{position:absolute;left:calc(var(--w) + 8px);color:#fff}
+.cap{font-size:14px;color:#b9c8c1;margin-top:14px}
+.nav{display:flex;gap:18px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);overflow-x:auto}
+.nav a{color:var(--g2);text-decoration:none;font-weight:600;flex:none}
+.case{border-top:3px solid var(--ink);padding-top:16px;margin-top:34px}
+.case header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline}
+.case header p{color:var(--mut);margin:0}
+.kp{display:flex;flex-wrap:wrap;gap:24px;margin:14px 0}
+.kp div{min-width:120px}.kp b{display:block;font-size:clamp(26px,3.4vw,36px);line-height:1;color:var(--g2)}.kp span{font-size:13px;color:var(--mut)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.three div{background:var(--panel);border-radius:12px;padding:16px}
+.three h4{margin:0 0 6px;font-size:14px;color:var(--mut);font-weight:700}
+.three p{margin:0;font-size:15px}
+.alt{background:var(--panel)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td:first-child{font-weight:700}
+.src{font-size:14px;color:var(--mut)}.src a{color:var(--g2)}
+.warn{font-size:14px;color:var(--mut);border-left:3px solid var(--gold);padding-left:10px;margin-top:8px}
+@media(max-width:780px){.three{grid-template-columns:minmax(0,1fr)}.r{grid-template-columns:minmax(0,120px) minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band hero"><div class="in">
+<p style="margin-bottom:8px;color:var(--gold);font-weight:700">Entregable 3 · Benchmark externo</p>
+<h1>Las cadenas que más crecen tratan la app como el negocio y la tienda como el punto de entrega.</h1>
+<p>Luckin llegó a 31.048 tiendas con un modelo donde casi todo se pide y se paga en la app. Dutch Bros mueve el 72% de sus transacciones con su programa de lealtad. Starbucks US frenó parte de su pedido digital para no romper la experiencia en tienda. Cotti muestra el límite de competir solo por precio.</p>
+<div class="chart" id="chart"></div>
+<p class="cap">Las métricas no son iguales entre marcas (transacciones, gasto o pedidos) y se muestran como cada empresa las reporta. Sirven para ver la escala, no para comparar uno a uno.</p>
+</div></header>
+<nav class="nav"><a href="#casos">Casos</a><a href="#patrones">Patrones transversales</a><a href="#peru">Qué aplicar en Perú</a><a href="#fuentes">Fuentes</a></nav>
+
+<section class="band" id="casos"><div class="in">
+<h2>Seis modelos, seis apuestas</h2>
+<div id="cases"></div>
+</div></section>
+
+<section class="band alt" id="patrones"><div class="in">
+<h2>Cinco patrones que se repiten</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Patrón</th><th>Quién lo hace</th><th>Por qué funciona</th><th>Riesgo</th></tr></thead><tbody id="pat"></tbody></table></div>
+</div></section>
+
+<section class="band" id="peru"><div class="in">
+<h2>Qué aplicar en STB Perú</h2>
+<p>Cada aprendizaje se conecta con una iniciativa del entregable 2 y con la métrica que habría que medir primero.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Aprendizaje</th><th>Producto</th><th>Negocio</th><th>Diseño</th><th>Métrica a medir</th></tr></thead><tbody id="ap"></tbody></table></div>
+<p class="warn">No todo se traslada: el modelo sin cajero de Luckin y el precio de 9,9 yuanes de Cotti dependen de la escala, del ecosistema de pagos y de las superapps de China. Para Perú sirven la lógica de datos y de cupones, no la estructura de costos.</p>
+</div></section>
+
+<footer class="band alt" id="fuentes"><div class="in src">
+<h3 style="color:var(--ink);font-size:18px">Fuentes</h3>
+<p>Luckin: <a href="https://investor.lkcoffee.com/news-releases/news-release-details/luckin-coffee-announces-fourth-quarter-and-fiscal-year-2025">Resultados Q4 y FY2025</a> · <a href="https://www.sec.gov/Archives/edgar/data/1767582/000110465926035712/lk-20251231x20f.htm">20-F FY2025</a> · <a href="https://english.ckgsb.edu.cn/knowledge/article/brewing-up-a-storm-chinas-coffee-wars/">CKGSB, guerra del café en China</a></p>
+<p>Cotti: <a href="https://kr-asia.com/after-racing-to-15000-stores-cotti-coffee-gets-serious-about-quality-control">KrASIA</a> · <a href="https://www.caixinglobal.com/2026-02-02/in-chinas-coffee-price-war-cotti-lowers-the-heat-102410546.html">Caixin, feb 2026</a> · <a href="https://daoinsights.com/works/cotti-coffee-closing-stores/">Dao Insights</a></p>
+<p>Starbucks US: <a href="https://s203.q4cdn.com/326826266/files/doc_financials/2026/q3/Q3-FY26-Digital-IR-Dashboard.pdf">Digital IR Dashboard Q3 FY26</a> · <a href="https://www.entrepreneur.com/business-news/starbucks-plans-sales-turnaround-with-green-apron-service/495179">Entrepreneur, Green Apron Service</a> · <a href="https://finance.yahoo.com/sectors/healthcare/articles/starbucks-baristas-dont-just-coffee-172907202.html">Yahoo Finance, algoritmo de secuencia</a></p>
+<p>Dutch Bros: <a href="https://www.fool.com/earnings/call-transcripts/2026/02/12/dutch-bros-bros-q4-2025-earnings-transcript/">Llamada de resultados Q4 2025</a> · <a href="https://www.fool.com/earnings/call-transcripts/2025/11/06/dutch-bros-bros-q3-2025-earnings-call-transcript">Q3 2025</a></p>
+<p>7 Brew: <a href="https://restaurantdive.com/news/7brew-on-pace-reach-1k-units-2026/822608/">Restaurant Dive</a> · <a href="https://www.entrepreneur.com/buying-a-franchise/how-cereal-milk-matcha-and-pink-mermaid-7-fizz-are-fueling-7-brews-biggest-growth-yet">Entrepreneur</a></p>
+<p>Blank Street: <a href="https://www.bostonglobe.com/2022/08/22/business/this-high-tech-coffee-shop-wants-rival-dunkin-starbucks-boston/">Boston Globe</a> · <a href="https://news.bgov.com/new-york-brief/blank-street-abandons-tiny-coffee-shops-to-take-on-starbucks">Bloomberg Government</a> · <a href="https://insideretail.asia/2025/03/31/behind-blank-streets-rapid-growth-seamless-digital-experiences-and-gen-z-stars/">Inside Retail Asia</a></p>
+</div></footer>
+
+<script>{
+const C=[
+["Luckin","app",100,"100%","Pedidos por app o QR (sin cajero)"],
+["Dutch Bros","loy",72,"72%","Transacciones con Rewards, 2025"],
+["Starbucks US","loy",59,"59%","Gasto de miembros Rewards, Q3 FY26"],
+["Starbucks US","mop",33,"33%","Transacciones Mobile Order, Q3 FY26"],
+["Blank Street","app",20,"~20%","Transacciones por app (dato antiguo)"],
+["Dutch Bros","mop",14,"14%","Transacciones Order Ahead, Q4 2025"]];
+document.getElementById('chart').innerHTML=C.map(c=>`<div class="r"><div class="l"><b>${c[0]}</b><span>${c[4]}</span></div><div class="t"><div class="f ${c[2]<25?'lo':''}" style="width:${c[2]}%;--w:${c[2]}%">${c[2]<25?`<span>${c[3]}</span>`:c[3]}</div></div></div>`).join('');
+const K=[
+{n:"Luckin Coffee",w:"China · tienda pequeña para recojo, todo en la app",k:[["31.048","tiendas a fines de 2025 (+39%)"],["94,2M","clientes con compra al mes, promedio 2025"],["4.400M","ítems vendidos en 2025"],["+7,5%","ventas mismas tiendas propias"]],
+p:"La app es el canal: no hay caja. Cupones y precios personalizados por usuario. Lanza productos nuevos de forma constante.",
+b:"Tiendas chicas para recojo, propias y en alianza. Bajo costo por tienda. Volumen alto con ticket bajo: unos RMB 8,6 por ítem (estimación propia: ventas de producto entre ítems).",
+d:"Flujo corto: menú, opciones, pagar. El cupón ya viene aplicado. Notificaciones y referidos para traer clientes."},
+{n:"Cotti Coffee",w:"China · franquicia rápida y precio único de 9,9 yuanes",k:[["15–18k","tiendas a mediados de 2025 (las fuentes no coinciden)"],["50k","meta de 2025, lejos de cumplirse"],["9,9 ¥","precio ancla; muy reducido desde 2026"]],
+p:"Copia el modelo de app de Luckin, pero sin la misma profundidad de datos ni de producto.",
+b:"Crece rápido por franquicia, pero cierra casi tantas tiendas como abre. Cuando bajó la promoción de 9,9 yuanes, quedó claro el límite de competir solo por precio.",
+d:"La propuesta es solo el precio: no construye hábito más allá del descuento."},
+{n:"Starbucks US",w:"EE.UU. · Back to Starbucks: ordenar el canal digital",k:[["31–33%","transacciones Mobile Order"],["58–59%","gasto de miembros Rewards"],["35,8M","miembros activos 90 días"],["4 min","meta de entrega en tienda"]],
+p:"Algoritmo que ordena la preparación entre pedidos en tienda y digitales, y puede frenar los digitales en picos. Pasó de 15 a 12 bebidas máximo por pedido móvil.",
+b:"Lo digital creció tanto que dañó la experiencia en tienda: colas y barras saturadas. Ahora la prioridad es cumplir la promesa de tiempo antes que crecer más el canal.",
+d:"Reorden (Usuals, Previous), canje en el carrito, barra de progreso de estrellas y ETA dentro del pedido."},
+{n:"Dutch Bros",w:"EE.UU. · drive-thru, primero lealtad y luego pedido anticipado",k:[["72%","transacciones con Rewards en 2025"],["15M+","miembros a fines de 2025"],["11→14%","Order Ahead entre Q1 y Q4 2025"]],
+p:"Lanzó Order Ahead recién en 2024, sobre una base de lealtad ya enorme. Personal con tablets toma pedidos en la fila del drive-thru.",
+b:"La lealtad sirve primero para conocer al cliente y después para mover el canal digital. El pedido anticipado suma sin canibalizar el servicio.",
+d:"Programa simple de entender. Ofertas en la app que empujan la visita, no solo el pedido."},
+{n:"7 Brew",w:"EE.UU. · drive-thru doble de unos 50 m² y franquicia",k:[["600+","locales a fines de 2025 (321 a fines de 2024)"],["~US$2,65M","venta anual promedio por local franquiciado en 2025"],["1.000","locales proyectados para fines de 2026"]],
+p:"Sin app fuerte: la experiencia la sostiene la persona que toma el pedido. Menú muy personalizable.",
+b:"Formato chico y modular, dos carriles y ventas altas por local. En 2025 sumó locales sin auto (walk-thru).",
+d:"Velocidad y trato humano como producto. Demuestra que lo digital no es la única forma de ganar frecuencia."},
+{n:"Blank Street",w:"EE.UU. y Reino Unido · micro tienda automatizada que está creciendo de tamaño",k:[["~40 m²","formato original, sin mesas"],["~120 m²","nuevos locales, unas 3 veces más grandes"],["~20%","transacciones por app (dato antiguo, sin confirmar)"]],
+p:"Máquinas automáticas de espresso (Eversys), app con rewards y una marca pensada para la Gen Z.",
+b:"La micro tienda bajó el costo de abrir locales, pero ahora suma espacio y asientos: la experiencia física sigue importando.",
+d:"Estética fuerte, pocos productos de autor y pedido rápido en la app."}];
+document.getElementById('cases').innerHTML=K.map(c=>`<article class="case"><header><h3>${c.n}</h3><p>${c.w}</p></header><div class="kp">${c.k.map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div><div class="three"><div><h4>Producto</h4><p>${c.p}</p></div><div><h4>Negocio</h4><p>${c.b}</p></div><div><h4>Diseño</h4><p>${c.d}</p></div></div></article>`).join('');
+const P=[
+["La app es la tienda","Luckin, Cotti, Blank Street","Cada pedido trae datos: precio, cupón y menú se ajustan por usuario","Si la app falla, el negocio se detiene"],
+["Lealtad antes que canal","Dutch Bros, Starbucks","Identificar al cliente vale más que digitalizar el pago","Programas complejos que confunden al usuario"],
+["Promesa de tiempo como producto","Starbucks (4 min), 7 Brew","La velocidad percibida se recuerda más que el precio","Prometer sin capacidad real en la tienda"],
+["Formato de tienda pensado para el canal","Luckin, 7 Brew, Blank Street","Menos metros por pedido y más locales","Perder el “tercer lugar” y su valor de marca"],
+["Precio personalizado, no precio bajo","Luckin, frente a Cotti","El cupón por segmento protege el margen","Acostumbrar al cliente a comprar solo con descuento"]];
+document.getElementById('pat').innerHTML=P.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');
+const A=[
+["Reorden y hábito","“Tus habituales” en el Home (iniciativa #1)","Más frecuencia con el mismo costo de adquisición","Atajos arriba del pliegue, defaults","Pedidos por usuario al mes"],
+["Canje dentro del pedido","Usar estrellas en el carrito (#10)","Igual que Dutch Bros: la lealtad mueve lo digital","Chips de canje y barra de progreso","% pedidos MOP con canje"],
+["Cupones por segmento","Ofertas por perfil y momento del día (#2, #16)","Proteger margen frente a promociones masivas","Oferta ya aplicada, sin código","Redención y margen por cupón"],
+["Promesa de hora con capacidad","Hora de recojo según la cola real (#13)","Evitar el problema de Starbucks US: digital contra tienda","Hora concreta + aviso push de “listo”","% listos a la hora prometida"],
+["Velocidad de menú","Lanzamientos con sección y push propios","Luckin usa el producto nuevo como motor de visitas","Sección de novedades medible en el menú","Conversión de novedades"],
+["Medir como negocio digital","Tablero propio de mix digital","Fijar metas comparables con US","Línea base antes de diseñar","% transacciones MOP · % gasto de miembros"]];
+document.getElementById('ap').innerHTML=A.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');
+}</script>
+</body>
+</html>

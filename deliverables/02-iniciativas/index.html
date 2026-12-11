@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iniciativas de diseño STB Perú</title>
+<meta name="claude:search" content="Mapa de iniciativas de diseño para una app de pedidos de cafetería, ordenadas a lo largo del journey de compra. Cada iniciativa tiene objetivo, KPI impactado, evidencia y horizonte. Se puede filtrar por horizonte y por KPI. Es un roadmap de oportunidades o backlog de producto.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1513);--ink:light-dark(#14201c,#e9efec);--mut:light-dark(#55635e,#a3b2ac);--g:#1e3932;--g2:light-dark(#00704a,#3fb68a);--gold:#cba258;--panel:light-dark(#f2f0eb,#18211e);--line:light-dark(#dcd8cf,#2b3733)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(24px,3vw,34px);font-weight:800}
+h3{font-size:18px;font-weight:700}
+p{max-width:68ch;margin:0 0 1em}
+.hero{background:var(--g);color:#f3efe6}
+.hero p{color:#cfd9d4;font-size:18px}
+.map{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:24px}
+.st{background:rgba(255,255,255,.07);border-radius:10px;padding:10px 8px;text-align:center}
+.st b{display:block;font-size:30px;line-height:1;color:var(--gold)}
+.st span{font-size:13px;color:#e6ece9}
+.st i{display:block;height:4px;border-radius:2px;background:var(--gold);margin:8px auto 0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.ctl span{font-size:14px;color:var(--mut);margin-right:4px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--g2);border-color:var(--g2);color:#fff}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.stage{margin-top:26px}
+.stage>h2{display:flex;gap:12px;align-items:baseline;border-bottom:3px solid var(--ink);padding-bottom:6px;font-size:22px}
+.stage>h2 small{font-size:14px;color:var(--mut);font-weight:500}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.card .n{font-size:13px;color:var(--mut);display:flex;justify-content:space-between}
+.card dl{margin:0;display:grid;gap:6px}
+.card dt{font-size:13px;color:var(--mut);font-weight:600}
+.card dd{margin:0}
+.kpi{display:flex;flex-wrap:wrap;gap:6px}
+.kpi em{font-style:normal;font-size:13px;padding:3px 9px;border-radius:99px;background:light-dark(#e3efe9,#21352d);color:var(--g2);font-weight:600}
+.h{font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px}
+.h.Ahora{background:var(--gold);color:#1e1a10}
+.h.Siguiente{background:light-dark(#dfe7e3,#2b3733);color:var(--ink)}
+.h.Después{border:1px solid var(--line);color:var(--mut)}
+.ev{font-size:14px;color:var(--mut)}
+.alt{background:var(--panel)}
+.tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.tree div{background:var(--bg);border-radius:12px;padding:16px;border:1px solid var(--line)}
+.tree b{font-size:28px;color:var(--g2);display:block;line-height:1.1}
+.src{font-size:14px;color:var(--mut)}
+.src a{color:var(--g2)}
+@media(max-width:720px){.map{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (prefers-reduced-motion:no-preference){.card{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="in">
+<p style="margin-bottom:8px;color:var(--gold);font-weight:700">Entregable 2 · Iniciativas de diseño</p>
+<h1>16 iniciativas para pasar de “pedir bien” a “pedir seguido”.</h1>
+<p>Salen del diagnóstico Perú vs US. Están ordenadas por momento del journey y cada una sigue el formato Iniciativa · Objetivo · KPI impactado. Las de horizonte “Ahora” son de bajo esfuerzo y ya tienen evidencia en el flujo actual.</p>
+<div class="map" id="map"></div>
+</div></header>
+
+<section class="band"><div class="in">
+<div class="ctl" role="group" aria-label="Filtrar por horizonte"><span>Horizonte</span><button id="f-all" aria-pressed="true" data-h="all">Todas</button><button id="f-ahora" aria-pressed="false" data-h="Ahora">Ahora</button><button id="f-sig" aria-pressed="false" data-h="Siguiente">Siguiente</button><button id="f-des" aria-pressed="false" data-h="Después">Después</button></div>
+<div class="ctl" role="group" aria-label="Filtrar por North Star"><span>Palanca</span><button id="p-all" aria-pressed="true" data-p="all">Todas</button><button id="p-conv" aria-pressed="false" data-p="Conversión">Conversión</button><button id="p-freq" aria-pressed="false" data-p="Frecuencia">Frecuencia</button><button id="p-tick" aria-pressed="false" data-p="Ticket">Ticket</button><button id="p-ops" aria-pressed="false" data-p="Operación">Operación</button></div>
+<div id="out"></div>
+</div></section>
+
+<section class="band alt"><div class="in">
+<h2>Cómo se miden: árbol de KPIs</h2>
+<p>Todas las iniciativas apuntan a <b>ventas digitales = usuarios activos × frecuencia × ticket</b>. Para cada iniciativa, el KPI de la tarjeta es el indicador líder y el de esta tabla es el que importa al negocio.</p>
+<div class="tree">
+<div><b>Conversión</b>Sesión con intención → pedido pagado. Indicadores líderes: PDP→carrito, carrito→pago, pasos por pedido.</div>
+<div><b>Frecuencia</b>Pedidos por usuario activo al mes. Indicadores líderes: % de reorden, canjes, retención a 30/60/90 días.</div>
+<div><b>Ticket</b>Ticket promedio digital. Indicadores líderes: ítems por pedido, % con alimento, % personalizado.</div>
+<div><b>Operación</b>% de pedidos listos a la hora prometida, tiempo de espera en barra, CSAT de MOP.</div>
+</div>
+<p class="src" style="margin-top:18px">Referencia de escala: en US, Mobile Order es el 31–33% de las transacciones y los miembros Rewards hacen el 58–59% del gasto (<a href="https://s203.q4cdn.com/326826266/files/doc_financials/2026/q3/Q3-FY26-Digital-IR-Dashboard.pdf">Starbucks Digital IR Dashboard</a>). En Dutch Bros, Rewards representa ~72% de las transacciones (<a href="https://www.fool.com/earnings/call-transcripts/2026/02/12/dutch-bros-bros-q4-2025-earnings-transcript/">Q4 2025</a>). Falta definir la línea base de Perú antes de fijar metas.</p>
+</div></section>
+
+<script>{
+const S=["Descubrir","Canal y tienda","Menú","Producto","Carrito","Pago","Recojo","Lealtad"];
+const I=[
+["Descubrir","“Tus habituales” y “Repetir último pedido” en el Home","Llevar el reorden a 1–2 toques desde la apertura de la app",["% pedidos por reorden","Pedidos/usuario/mes"],"Frecuencia","Ahora","US: Your Usuals con + y Start checkout. En el flujograma de Perú existe “Repite tu último pedido”, pero no es protagonista."],
+["Descubrir","Home personalizado por momento del día","Mostrar el producto correcto (desayuno, tarde) en lugar de banners genéricos",["CTR del Home","Sesiones con pedido"],"Conversión","Después","US: “Good morning” + ofertas contextuales. Perú: “Novedades para ti” igual para todos."],
+["Canal y tienda","Tienda persistente y editable en barra inferior","Que el canal y la tienda se vean siempre, con distancia y hora de cierre",["Cambios de tienda post-carrito","Cancelaciones por tienda equivocada"],"Operación","Ahora","US: barra “Pickup store · 0.1 km” en todas las pantallas de pedido."],
+["Canal y tienda","Default inteligente de canal (último usado o tienda más cercana)","Evitar el bottom sheet de método de entrega en cada sesión",["Tiempo hasta el primer add to cart","Abandono en el selector de canal"],"Conversión","Ahora","Perú: el sheet aparece sobre el menú; el copy en “Recoger” pide dirección de entrega."],
+["Menú","Pestañas Anteriores y Favoritos en el menú","Acortar la búsqueda para quien ya sabe qué quiere",["Tiempo menú→carrito","Uso de favoritos"],"Frecuencia","Siguiente","US: Menu · Featured · Previous · Favorites. Perú ya tiene corazón en la card."],
+["Menú","Búsqueda con recientes y sugerencias","Encontrar productos sin navegar categorías",["Búsquedas con add to cart","Búsquedas sin resultado"],"Conversión","Siguiente","US: búsquedas recientes al tocar el buscador."],
+["Producto","Tamaño preseleccionado y CTA siempre activo","Quitar el campo obligatorio que bloquea el “Agregar”",["PDP→add to cart","Toques por pedido"],"Conversión","Ahora","Perú: “Tamaño · Requerido” y CTA gris. US: Grande preseleccionado."],
+["Producto","Personalización guiada con precio en vivo","Hacer visible lo que hoy solo se ve en la etiqueta del vaso",["% bebidas personalizadas","Ticket promedio","Reclamos por preparación"],"Ticket","Siguiente","US: “What’s included” + Customize con steppers (shots, pumps). Las etiquetas de Perú muestran extras como 1/2 decaf o poca espuma."],
+["Carrito","Hora de recojo inline en el carrito","Eliminar una pantalla completa sin perder la promesa de hora",["Carrito→pago","Pasos por pedido"],"Conversión","Ahora","Perú: pantalla “Haz tu pedido y evita la cola”. US: ETA dentro de Review order."],
+["Carrito","Canjear estrellas dentro del carrito","Llevar la recompensa al momento de la compra",["Tasa de canje","% pedidos MOP con canje"],"Frecuencia","Siguiente","US: chips “Use 100★ / Use 200★” en Review order. Perú: canje con QR en tienda."],
+["Carrito","Complemento sugerido (“¿Con un keke?”)","Subir ítems por pedido con una sugerencia relevante, no invasiva",["Ítems por pedido","% pedidos con alimento","Ticket promedio"],"Ticket","Siguiente","Patrón común en apps de comida rápida; no se encontró en las pantallas revisadas de Perú ni de US."],
+["Pago","Pago express con medio guardado y recarga automática de Starbucks Card","Cerrar el pago con un toque y reducir fallas",["Carrito→pago","Fallas de pago","Saldo recargado"],"Conversión","Después","Perú ya muestra Starbucks Card ****2343 en la confirmación."],
+["Recojo","Hora prometida basada en la cola real de la tienda","Cumplir la promesa “Te esperamos a las 09:45”",["% listos a tiempo","Espera en barra","CSAT MOP"],"Operación","Después","US: algoritmo de secuencia con meta de 4 min y freno de pedidos digitales en picos."],
+["Recojo","Notificación de “listo” + Live Activity","Evitar que el cliente espere en barra o llegue tarde",["Espera en barra","CSAT MOP","Pedidos no recogidos"],"Operación","Siguiente","Perú: card de estado en el Home y tracking de 3 pasos; falta el aviso push o en pantalla de bloqueo."],
+["Lealtad","De catálogo bloqueado a “tu siguiente recompensa”","Mostrar la meta alcanzable y cuántas visitas faltan",["Estrellas ganadas/mes","Pedidos/usuario/mes"],"Frecuencia","Ahora","Perú: 4 de 5 categorías “No disponible”. US: barra 25→400★ con marcador."],
+["Lealtad","Retos de estrellas bonus personalizados","Reactivar inactivos y crear hábito con metas cortas",["Reactivación 30/60/90 días","Frecuencia"],"Frecuencia","Después","US: “Collect 75 Bonus Stars · Try these 5 things”. Luckin: cupones por segmento."]];
+const map=document.getElementById('map');
+map.innerHTML=S.map(s=>{const n=I.filter(r=>r[0]==s).length;return `<div class="st"><b>${n}</b><span>${s}</span><i style="width:${n*30}%"></i></div>`}).join('');
+let fh='all',fp='all';
+const out=document.getElementById('out');
+function draw(){
+const f=I.map((r,i)=>[...r,i+1]).filter(r=>(fh=='all'||r[5]==fh)&&(fp=='all'||r[4]==fp));
+out.innerHTML=S.map(s=>{const L=f.filter(r=>r[0]==s);if(!L.length)return '';
+return `<section class="stage"><h2>${s} <small>${L.length} iniciativa${L.length>1?'s':''}</small></h2><div class="list">${L.map(r=>`<article class="card"><div class="n"><span>#${r[7]} · ${r[4]}</span><span class="h ${r[5]}">${r[5]}</span></div><dl><dt>Iniciativa</dt><dd><h3 style="margin:0">${r[1]}</h3></dd><dt>Objetivo</dt><dd>${r[2]}</dd><dt>KPI impactado</dt><dd class="kpi">${r[3].map(k=>`<em>${k}</em>`).join('')}</dd></dl><div class="ev">${r[6]}</div></article>`).join('')}</div></section>`}).join('')||'<p>No hay iniciativas con ese filtro.</p>';}
+function bind(attr,set){const bs=[...document.querySelectorAll(`button[${attr}]`)];bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));set(b.getAttribute(attr));draw();}));}
+bind('data-h',v=>fh=v);bind('data-p',v=>fp=v);
+draw();
+}</script>
+</body>
+</html>

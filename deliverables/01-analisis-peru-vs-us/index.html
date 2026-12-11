@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STB Perú vs US: experiencia</title>
+<meta name="claude:search" content="Análisis de UX del flujo de compra Mobile Order & Pay de una app de cafetería en Perú comparado con la app de Estados Unidos. Muestra pantallas lado a lado, heurísticas, buenos patrones, oportunidades de mejora y aprendizajes clave. Formato de auditoría heurística y benchmark competitivo en verde y dorado.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1513);--ink:light-dark(#14201c,#e9efec);--mut:light-dark(#55635e,#a3b2ac);--g:#1e3932;--g2:light-dark(#00704a,#3fb68a);--gold:#cba258;--panel:light-dark(#f2f0eb,#18211e);--line:light-dark(#dcd8cf,#2b3733);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{max-width:68ch;margin:0 0 1em}
+.hero{background:var(--g);color:#f3efe6}
+.hero p{color:#cfd9d4;font-size:18px}
+.hero .k{display:flex;flex-wrap:wrap;gap:28px;margin-top:22px}
+.hero .k b{display:block;font-size:clamp(34px,4.5vw,48px);line-height:1;color:var(--gold)}
+.hero .k span{font-size:14px;color:#cfd9d4}
+.nav{display:flex;gap:18px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px;overflow-x:auto;background:var(--bg)}
+.nav a{color:var(--g2);text-decoration:none;font-weight:600;flex:none}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:26px}
+.lane h3{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid var(--ink);padding-bottom:6px}
+.lane h3 small{font-weight:500;color:var(--mut);font-size:14px}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 0 6px}
+figure{margin:0;flex:0 0 150px;scroll-snap-align:start}
+figure img{width:100%;display:block;border-radius:14px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:13px;color:var(--mut);margin-top:6px;line-height:1.35}
+figcaption b{color:var(--ink);display:block;font-size:14px}
+.steps{display:grid;gap:8px;margin-top:14px}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr) 34px;align-items:center;gap:10px;font-size:14px}
+.bar{height:22px;border-radius:4px;background:var(--g2)}
+.bar.pe{background:var(--gold)}
+.alt{background:var(--panel)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:20px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card .h{font-size:13px;color:var(--mut);margin-bottom:4px}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;background:light-dark(#e3efe9,#21352d);color:var(--g2);font-weight:600;margin:0 4px 6px 0}
+.tag.r{background:light-dark(#fbe7e5,#3a1f1d);color:var(--bad)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td:first-child{font-weight:700;width:18%}
+.win{color:var(--g2);font-weight:700}
+.wide img{width:100%;border-radius:10px;border:1px solid var(--line)}
+.src{font-size:14px;color:var(--mut)}
+.src a{color:var(--g2)}
+.note{font-size:14px;color:var(--mut);border-left:3px solid var(--gold);padding-left:12px}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:96px minmax(0,1fr) 28px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band hero"><div class="in">
+<p style="margin-bottom:8px;color:var(--gold);font-weight:700">Entregable 1 · Diagnóstico de la experiencia actual</p>
+<h1>Perú ya resuelve bien el pedido. Lo que le falta es que la gente vuelva a pedir.</h1>
+<p>El flujo MOP de Perú es sólido en estado del pedido, promesa de hora y casos borde. US gana en lo que mueve la frecuencia: reordenar en un toque, defaults inteligentes y canjear estrellas dentro del carrito.</p>
+<div class="k">
+<div><b>31–33%</b><span>de transacciones US vía Mobile Order (FY25–FY26)</span></div>
+<div><b>58–59%</b><span>del gasto US lo hacen miembros Rewards</span></div>
+<div><b>35.8M</b><span>miembros activos 90 días en US (Q3 FY26)</span></div>
+</div>
+</div></header>
+<nav class="nav"><a href="#journey">Journey lado a lado</a><a href="#patrones">Buenos patrones Perú</a><a href="#heuristicas">Heurísticas y oportunidades</a><a href="#aprendizajes">Perú vs US</a><a href="#rewards">Rewards</a><a href="#alcance">Arquitectura y alcance</a><a href="#fuentes">Fuentes</a></nav>
+
+<section class="band" id="journey"><div class="in">
+<h2>El mismo pedido, dos filosofías</h2>
+<p>Perú arranca en descubrimiento (banners) y pide decidir canal, tienda, tamaño y hora. US arranca en lo que ya tomas y aplaza decisiones con defaults.</p>
+<div class="duo">
+<div class="lane"><h3>Perú · app iOS (Figma) <small>MOP pickup</small></h3>
+<div class="strip">
+<figure><img src="img/pe-home.webp" alt="Home Perú con estrellas y estado de pedido" loading="lazy"><figcaption><b>Home</b>Estrellas + card de pedido en curso</figcaption></figure>
+<figure><img src="img/pe-entrega.webp" alt="Bottom sheet método de entrega" loading="lazy"><figcaption><b>Método de entrega</b>Delivery / Recoger + dirección</figcaption></figure>
+<figure><img src="img/pe-menu.webp" alt="Menú Perú en grilla" loading="lazy"><figcaption><b>Menú</b>Grilla 2 col, quick add +</figcaption></figure>
+<figure><img src="img/pe-pdp.webp" alt="Detalle de producto Perú" loading="lazy"><figcaption><b>PDP</b>Tamaño requerido, CTA deshabilitado</figcaption></figure>
+<figure><img src="img/pe-tiempo.webp" alt="Selector de tiempo de recojo" loading="lazy"><figcaption><b>Hora de recojo</b>Pantalla propia: 10–25 min</figcaption></figure>
+<figure><img src="img/pe-confirmacion.webp" alt="Pedido confirmado Perú" loading="lazy"><figcaption><b>Confirmación</b>Hora, tienda, estrellas ganadas</figcaption></figure>
+<figure><img src="img/pe-tracking.webp" alt="Seguimiento de pedido Perú" loading="lazy"><figcaption><b>Seguimiento</b>Paso 1 de 3 con barra</figcaption></figure>
+</div></div>
+<div class="lane"><h3>Starbucks US · app iOS (Mobbin) <small>Order & pickup</small></h3>
+<div class="strip">
+<figure><img src="img/us-home.webp" alt="Home US con Your Usuals" loading="lazy"><figcaption><b>Home</b>“Your Usuals” con + y Start checkout</figcaption></figure>
+<figure><img src="img/us-menu.webp" alt="Menú US en lista" loading="lazy"><figcaption><b>Order</b>Menu · Featured · Previous · Favorites</figcaption></figure>
+<figure><img src="img/us-search.webp" alt="Búsqueda con recientes" loading="lazy"><figcaption><b>Búsqueda</b>Búsquedas recientes</figcaption></figure>
+<figure><img src="img/us-pdp.webp" alt="PDP US con Grande preseleccionado" loading="lazy"><figcaption><b>PDP</b>Grande preseleccionado, CTA activo</figcaption></figure>
+<figure><img src="img/us-custom.webp" alt="Personalización US" loading="lazy"><figcaption><b>Customize</b>Leche, toppings, shots con steppers</figcaption></figure>
+<figure><img src="img/us-review.webp" alt="Review order US" loading="lazy"><figcaption><b>Review order</b>ETA 5–8 min + “Use 100★”</figcaption></figure>
+<figure><img src="img/us-confirm.webp" alt="Confirmación US" loading="lazy"><figcaption><b>Confirmación</b>Mapa, instrucciones, reorden por Siri</figcaption></figure>
+</div></div>
+</div>
+<h3 style="margin-top:30px">Decisiones que el usuario toma antes de pagar (bebida nueva, recojo)</h3>
+<div class="steps">
+<div class="row"><span>Perú</span><div class="bar pe" style="width:100%"></div><b>7</b></div>
+<div class="row"><span>US</span><div class="bar" style="width:57%"></div><b>4</b></div>
+<div class="row"><span>US reorden</span><div class="bar" style="width:29%"></div><b>2</b></div>
+</div>
+<p class="note" style="margin-top:14px">Conteo propio sobre las pantallas revisadas. Perú: canal → tienda/dirección → categoría → producto → tamaño (obligatorio) → hora de recojo → pago. US: producto → (tamaño ya elegido) → revisar → checkout; la tienda queda fija en la barra inferior. Reorden US: + en “Your Usuals” → checkout. El carrito y el pago de Perú no se revisaron pantalla a pantalla.</p>
+</div></section>
+
+<section class="band alt" id="patrones"><div class="in">
+<h2>Lo que Perú hace bien y hay que proteger</h2>
+<div class="grid">
+<div class="card"><div class="h">H1 · Visibilidad del estado</div><h3>El pedido en curso vive en el Home</h3><p>Card “Pedido confirmado · recoge a las 9:34 p.m.” con barra de progreso y “Ver detalle”. US lo resuelve en una pantalla aparte.</p></div>
+<div class="card"><div class="h">Promesa explícita</div><h3>“Te esperamos a las 09:45 A.M.”</h3><p>Convertir los minutos en una hora concreta baja la ansiedad y ordena el flujo en barra. Mejor que el “5–8 min” de US.</p></div>
+<div class="card"><div class="h">Control del usuario</div><h3>Elige cuándo recoge</h3><p>Las opciones van de 10 a 25 min y cambian según el escenario. Sirve para repartir la demanda en el tiempo, algo que US recién está probando con su algoritmo de secuencia de pedidos.</p></div>
+<div class="card"><div class="h">H5 · Prevención de errores</div><h3>Casos borde muy bien documentados</h3><p>Límite de 12 productos, tope de S/ 250, fuera de horario, más de 10 km, producto agotado al cambiar de canal, cupón al pasar a MOP, pedidos simultáneos, permisos de ubicación.</p></div>
+<div class="card"><div class="h">Cierre del loop</div><h3>Confirmación completa</h3><p>Número de pedido, estrellas ganadas, medio de pago, “Ver ubicación” y “Evalúa tu compra”: feedback y medición en el mismo momento.</p></div>
+<div class="card"><div class="h">Omnicanal</div><h3>Delivery y Recoger en un solo toggle</h3><p>Un solo menú para ambos canales, con disponibilidad por tienda. Es simple de entender y escala bien.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="heuristicas"><div class="in">
+<h2>Heurísticas: dónde se pierde fricción y frecuencia</h2>
+<p>Severidad estimada 1–4 (Nielsen). Ordenado por impacto esperado en conversión y recurrencia.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Hallazgo</th><th>Heurística</th><th>Evidencia</th><th>Oportunidad</th><th>Sev.</th></tr></thead>
+<tbody id="heu"></tbody>
+</table></div>
+</div></section>
+
+<section class="band alt" id="aprendizajes"><div class="in">
+<h2>Perú vs US: 8 diferencias que importan</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Tema</th><th>Perú hoy</th><th>Starbucks US</th><th>Aprendizaje</th></tr></thead>
+<tbody id="vs"></tbody>
+</table></div>
+</div></section>
+
+<section class="band" id="rewards"><div class="in">
+<h2>Rewards: en Perú se canjea en la tienda; en US, en el carrito</h2>
+<p>En Perú el canje pasa por un QR que se muestra al barista (flujo responsive). De 5 categorías, 4 aparecen como “No disponible” con 50 estrellas. En US el canje se ofrece dentro de “Review order” y el home muestra la próxima meta en una barra (25 → 400★).</p>
+<div class="wide"><img src="img/pe-rewards-flujo.webp" alt="Flujo Perú: cómo canjear una recompensa con QR" loading="lazy"></div>
+<div class="duo" style="margin-top:20px">
+<div class="strip" style="padding:0"><figure style="flex-basis:170px"><img src="img/pe-rewards.webp" alt="Rewards Perú con tarjetas no disponibles" loading="lazy"><figcaption><b>Perú</b>1 de 5 disponible; el resto bloqueado en gris</figcaption></figure>
+<figure style="flex-basis:170px"><img src="img/us-rewards.webp" alt="Rewards US con barra de progreso" loading="lazy"><figcaption><b>US</b>Barra de progreso hacia la próxima meta + Redeem</figcaption></figure></div>
+<div><h3>Qué cambiar</h3><p>Pasar de “catálogo bloqueado” a “tu siguiente recompensa”: mostrar cuánto falta, cuántas visitas son y un atajo para canjear dentro del pedido MOP. El QR se mantiene para quien pide en barra.</p><p><span class="tag">Tasa de canje</span><span class="tag">Frecuencia</span><span class="tag">% pedidos MOP con canje</span></p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="alcance"><div class="in">
+<h2>Arquitectura y alcance que se revisó</h2>
+<div class="grid">
+<div class="card"><h3>Mobile Order & Pay (Pick-up)</h3><p>Páginas: Flujograma iOS y Android, Versión anterior, Prototipado, Handoff, Template & Components. Se revisó la sección “MOP: Casos iOS” (unos 22 escenarios Happy y Unhappy).</p></div>
+<div class="card"><h3>Rewards</h3><p>Desktop logueado y deslogueado, y responsive del 03 al 10: usuario nuevo, cómo funciona, recompensa no disponible, cómo canjear, recompensa activa y beneficios. Tiene página de Benchmark APP y versiones v1 y v2.</p></div>
+<div class="card"><h3>Navegación (tab bar)</h3><p>Perú: Home · Pagar · Menú · Rewards · Mi Perfil.<br>US: Home · Scan · Order · Gift · Rewards/Offers. US tiene Gift (eGift) como pilar; en lo revisado de Perú no aparece.</p></div>
+<div class="card"><h3>Límites de este análisis</h3><p>No se revisaron pantalla a pantalla el carrito, el pago, el login ni la web de pedidos de Perú. La web de Starbucks US no está en Mobbin, así que la comparación es app contra app. Los conteos de pasos son propios.</p></div>
+</div>
+</div></section>
+
+<footer class="band" id="fuentes"><div class="in src">
+<h3 style="color:var(--ink)">Fuentes</h3>
+<p>Figma STB Perú: “Mobile Order & Pay (Pick-up)” (sección MOP: Casos iOS) y “Rewards” (07. Cómo canjear una recompensa).</p>
+<p>Mobbin, Starbucks iOS: <a href="https://mobbin.com/flows/9898f948-9d0a-41db-b174-7d85039b7b5b">Placing an order</a> · <a href="https://mobbin.com/flows/973efa52-dc7c-4e6d-abbc-ea09d48a2a41">Customize a drink</a> · <a href="https://mobbin.com/flows/1267c7bf-8a70-4066-b885-03d9dbadfaed">Searching a menu</a> · <a href="https://mobbin.com/flows/46bfca19-37d1-4437-995b-6f09175fd19e">Home</a> · <a href="https://mobbin.com/flows/43e0b2ca-723c-4941-bf22-f3763f0fae62">Rewards</a></p>
+<p>Métricas US: <a href="https://s203.q4cdn.com/326826266/files/doc_financials/2026/q3/Q3-FY26-Digital-IR-Dashboard.pdf">Starbucks Digital IR Dashboard Q3 FY26</a> · <a href="https://s203.q4cdn.com/326826266/files/doc_financials/2025/q4/Q4-FY25-Digital-IR-Dashboard.pdf">Q4 FY25</a> (tiendas propias US). Algoritmo de secuencia y límite de 12 bebidas: <a href="https://www.entrepreneur.com/business-news/starbucks-plans-sales-turnaround-with-green-apron-service/495179">Entrepreneur</a>.</p>
+</div></footer>
+
+<script>{
+const heu=[
+["Tamaño obligatorio sin preselección","H7 Flexibilidad · H5","PDP con “Requerido” y CTA gris “Agregar S/16.00”","Preseleccionar el tamaño más vendido; CTA siempre activo",3],
+["Decidir canal y tienda antes de explorar","H6 Reconocer > recordar","Sheet de método de entrega sobre el menú al entrar","Default a la última tienda o la más cercana; barra de tienda persistente y editable",3],
+["Copy inconsistente en modo Recoger","H4 Consistencia","Con “Recoger” activo, el input dice “Busca una dirección de entrega”","Copy por modo: “Busca una tienda”; lista con distancia y hora de cierre",2],
+["La hora de recojo es una pantalla aparte","H8 Minimalismo","“Haz tu pedido y evita la cola”, pantalla completa antes de pagar","Llevarla inline al carrito como chip (15 min ▾) con la hora real",2],
+["Home orientado a contenido, no a recompra","H7 Atajos","“Novedades para ti” con banners; el reorden no es protagonista","“Tus habituales” y “Repetir último pedido” arriba del pliegue",3],
+["Recompensas fuera del flujo de compra","H7 · Motivación","Canje vía QR en tienda; 4 de 5 categorías “No disponible”","Canje en el carrito + progreso hacia la próxima recompensa",3],
+["Nombres truncados en la grilla","H8 · Legibilidad","“Algarrobina Frappuc…”, “Black and White Fra…”","Dos líneas de título o lista de una columna en subcategoría",1],
+["Personalización poco visible en la PDP","H6 · Descubribilidad","Las etiquetas de vaso muestran extras (1/2 decaf, poca espuma), pero en la PDP solo se ve el tamaño","Bloque “Qué incluye” + “Personalizar” con steppers y precio en vivo",2]];
+document.getElementById('heu').innerHTML=heu.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><span class="tag ${r[4]>=3?'r':''}">${r[4]}</span></td></tr>`).join('');
+const vs=[
+["Punto de partida","Descubrimiento: banners de temporada","Recurrencia: Your Usuals, Previous, Favorites, Siri","Diseñar para el segundo pedido, no solo para el primero"],
+["Contexto de tienda","Dirección o tienda en el header","Barra inferior persistente con tienda y distancia","El canal debe verse siempre, no solo al inicio"],
+["Defaults","Tamaño requerido; el usuario elige todo","Grande preseleccionado; personalizar es opcional","Cada campo obligatorio cuesta conversión"],
+["Tiempo","El usuario elige 10–25 min y se le promete una hora","ETA estimada 5–8 min, sin paso extra","<span class='win'>Perú gana en promesa</span>; US gana en pasos. Combinar ambos"],
+["Rewards","QR en tienda, catálogo bloqueado","Canje en el carrito, barra de progreso, bonus stars","El canje dentro del pedido sostiene la frecuencia"],
+["Estado del pedido","Card en el Home + tracking de 3 pasos","Pantalla de confirmación con mapa","<span class='win'>Perú gana</span>; mantenerlo"],
+["Canales","Delivery y Recoger en un mismo menú","Pickup en tienda; delivery vía partners","<span class='win'>Perú más integrado</span>"],
+["Casos borde","Documentados: 12 ítems, S/ 250, 10 km, horario","Límite de 12 bebidas por pedido (antes 15)","Mismo criterio operativo; Perú ya está alineado"]];
+document.getElementById('vs').innerHTML=vs.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+}</script>
+</body>
+</html>
