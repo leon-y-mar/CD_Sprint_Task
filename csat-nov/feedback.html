@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSAT noviembre: iniciativas del journey</title>
+<meta name="claude:search" content="Análisis de comentarios CSAT de noviembre de una app de pedidos de café y mapa de iniciativas de diseño por etapa del shopping journey: método de entrega, menú, ficha de producto, carrito y post compra. Cada iniciativa tiene objetivo, métrica de seguimiento y una cita de usuario como evidencia. Parecido a un research readout o un opportunity map.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a17);--ink:light-dark(#14211d,#e9f0ed);--mute:light-dark(#55645f,#9fb0aa);--line:light-dark(#dfe6e3,#24332e);--card:light-dark(#f4f7f6,#16231f);--deep:#1e3932;--green:#00704a;--acc:#e4572e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--deep);color:#fff;padding:40px 0 36px}
+h1{font-weight:800;font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 14px;max-width:880px}
+header p{max-width:680px;color:#cfe3da;margin:0 0 28px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:#ffffff12;border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font-size:34px;line-height:1.1;font-weight:800}
+.kpi span{font-size:14px;color:#cfe3da}
+.kpi.hot b{color:#ff9a7a}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+nav .w{display:flex;gap:6px;padding-block:10px}
+nav a{padding:8px 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--card);outline:2px solid var(--green)}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+h2{font-size:30px;line-height:1.1;margin:0 0 6px;font-weight:800}
+.sub{color:var(--mute);margin:0 0 24px;max-width:720px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) 36px;gap:12px;align-items:center}
+.bar .t{font-size:15px}.bar .t small{display:block;color:var(--mute);font-size:13px}
+.bar .f{height:22px;background:var(--card);border-radius:6px;overflow:hidden}
+.bar .f i{display:block;height:100%;background:var(--green);border-radius:6px}
+.bar.top .f i{background:var(--acc)}
+.bar b{text-align:right}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 30px}.bar .f{grid-column:1/-1;grid-row:2}}
+.split{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.quotes{display:grid;gap:12px}
+blockquote{margin:0;padding:14px 16px;background:var(--card);border-radius:10px;font-size:15px}
+blockquote cite{display:block;color:var(--mute);font-style:normal;font-size:13px;margin-top:6px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 8px}
+.flow a{background:var(--card);border-radius:10px;padding:12px;text-decoration:none;color:var(--ink);border-top:6px solid var(--green)}
+.flow a.hot{border-top-color:var(--acc)}
+.flow b{display:block;font-size:15px}.flow span{font-size:13px;color:var(--mute)}
+@media(max-width:700px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.ini{background:var(--card);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.ini h3{margin:0;font-size:19px;line-height:1.2}
+.ini .id{font-size:13px;color:var(--mute);font-weight:600}
+.ini dl{margin:0;display:grid;gap:8px}
+.ini dt{font-size:13px;color:var(--mute);font-weight:600}
+.ini dd{margin:0;font-size:15px}
+.ini q{font-size:14px;color:var(--mute);border-left:3px solid var(--acc);padding-left:10px;display:block}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--acc);color:#fff}
+.tag.m{background:var(--green)}.tag.l{background:var(--line);color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute)}
+footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header><div class="w">
+<h1>La mitad de los pedidos de noviembre terminó mal, y 7 de cada 10 quejas se viven después de pagar</h1>
+<p>Lectura de 132 respuestas CSAT de la app y web de Starbucks Perú (1–30 nov 2026). El problema no está en encontrar o pedir el producto: está en lo que pasa entre el pago y la entrega, y en que el usuario no tiene cómo actuar cuando algo sale mal.</p>
+<div class="kpis">
+<div class="kpi"><b>132</b><span>respuestas en noviembre</span></div>
+<div class="kpi hot"><b>48%</b><span>CSAT (4–5★): 64 de 132</span></div>
+<div class="kpi hot"><b>39%</b><span>puntúan 1★: 52 de 132</span></div>
+<div class="kpi"><b>66</b><span>comentarios de detractores (1–3★)</span></div>
+</div>
+</div></header>
+
+<nav><div class="w scroll">
+<a href="#temas">Temas</a><a href="#entrega">Método de entrega</a><a href="#menu">Menú</a><a href="#pdp">PDP</a><a href="#cart">Cart</a><a href="#post">Post compra</a><a href="#lista">Lista A</a>
+</div></nav>
+
+<section id="temas"><div class="w split">
+<div>
+<h2>Demora y tracking poco confiable dominan</h2>
+<p class="sub">Menciones por tema en comentarios de 1–4★ de noviembre. Un comentario puede tocar varios temas. En rojo, los dos temas que pesan más.</p>
+<div class="bars" id="bars"></div>
+</div>
+<div>
+<h2>Cómo lo dicen</h2>
+<p class="sub">Citas textuales, noviembre.</p>
+<div class="quotes" id="quotes"></div>
+</div>
+</div></section>
+
+<section><div class="w">
+<h2>Dónde duele en el journey</h2>
+<p class="sub">Menciones agrupadas por la etapa donde se origina el problema (75 en total). Post compra concentra 41; sumando los errores de preparación, 7 de cada 10 ocurren después del pago; aun así las otras etapas originan errores que explotan después (tienda lejana, tamaño equivocado, notas ignoradas).</p>
+<div class="flow" id="flow"></div>
+</div></section>
+
+<div id="stages"></div>
+
+<section id="lista"><div class="w">
+<h2>Lista A: iniciativas desde el feedback cualitativo</h2>
+<p class="sub">Las 20 iniciativas en una vista. Prioridad = volumen de menciones × gravedad (1★) × esfuerzo estimado de diseño.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Etapa</th><th>Iniciativa</th><th>Objetivo</th><th>Métrica de seguimiento</th><th>Prioridad</th></tr></thead><tbody id="tbl"></tbody></table></div>
+</div></section>
+
+<footer><div class="w">
+Fuente: exports “SB CSAT 1–5.xlsx” (Drive), filtrados a fechas 1–30 nov 2026, canales APP y ONLINE. Los exports traen de oct a inicios de dic; aquí solo se cuenta noviembre. 54% de respuestas no tienen texto, así que los conteos por tema son indicativos, no representativos. El benchmark y la Lista B están en el segundo artefacto.
+</div></footer>
+
+<script>
+{
+const themes=[
+["Demora / ETA incumplido","“más de una hora y aún nada”",20,1],
+["Exactitud del pedido","tamaño, leche, toppings, faltantes",12,1],
+["Tracking poco confiable","“entregado” sin llegar, estado congelado",10],
+["Beneficios Rewards no aplican","descuento lunes, estrellas, canje",6],
+["Cambiar pedido en curso","dirección, pasar a recojo, modificar",6],
+["Cancelación y devolución","cancelan sin aviso, saldo sin devolver",5],
+["Pagos","tarjeta, SMS 3DS, recarga, Yape/Plin",5],
+["Tarifa y tienda asignada","delivery caro, tienda lejana",5],
+["Catálogo y personalización","cool foam, azúcar, producto inexistente",3],
+["Temperatura / estado","llegó frío o aguado",3]];
+const max=20;
+bars.innerHTML=themes.map(t=>`<div class="bar${t[3]?' top':''}"><div class="t">${t[0]}<small>${t[1]}</small></div><div class="f"><i style="width:${t[2]/max*100}%"></i></div><b>${t[2]}</b></div>`).join('');
+
+const quotes=[
+["siendo las 9:06 am el pedido no ha llegado y en el app indica como entregado hace 20 minutos","1★ · Dos de Mayo · 2 nov"],
+["ya van 2 veces que realizo mi pedido y después de confirmarlo pasan 20 minutos y lo cancelan… encima tengo que hacer el seguimiento para la devolución","1★ · Conquistadores · 21 nov"],
+["me mandaron mi bebida en tamaño grande y yo pagué por tamaño venti, no hay canales de comunicación para reclamar","1★ · Molicentro · 13 nov"],
+["Mi pedido aún no llega, quisiera cancelarlo o recogerlo en otra tienda ya que hay 3 tiendas en Plaza Norte","1★ · Megaplaza II · 20 nov"],
+["Malo que solo haya descuento hoy lunes de Rewards si voy presencialmente… ya que incluso gasto en el envío","3★ · Pedro Venturo · 16 nov"]];
+document.getElementById('quotes').innerHTML=quotes.map(q=>`<blockquote>“${q[0]}”<cite>${q[1]}</cite></blockquote>`).join('');
+
+const stages=[
+{id:"entrega",name:"Método de entrega",n:8,lead:"El usuario no elige ni ve la tienda que lo atiende, y descubre la tarifa tarde. Resultado: pedidos que viajan desde tiendas lejanas y quejas de cobro.",items:[
+["Tienda asignada visible y editable","Mostrar qué tienda prepara el pedido, distancia y ETA antes de pagar, con opción a cambiarla.","% de pedidos atendidos por una tienda que no es la más cercana · ETA promedio","se demora demasiado… envían mi pedido hasta la tienda del Olivar, cuando en Begonias hay dos Starbucks",3,"alta"],
+["Delivery vs recojo, lado a lado","Comparar costo y tiempo de cada modalidad para que pedidos cercanos migren a recojo.","Mix de pedidos pickup vs delivery · menciones de tarifa en CSAT","el delivery muy caro, porque está cerca",3,"media"],
+["Tarifa de envío desde el primer paso","Anunciar el costo de envío al elegir modalidad, no al final del checkout.","Abandono en checkout · menciones de “cobro sorpresa”","al finalizar no me di cuenta de que cobraron 6.50 más",2,"media"],
+["Dirección con pin y referencia","Confirmar dirección en mapa con pin, referencia e indicaciones para el rider.","% de pedidos con cambio de dirección post pago · incidencias de rider en dirección equivocada","me equivoqué de dirección",3,"media"]]},
+{id:"menu",name:"Menú y listado",n:9,lead:"El menú promete productos y beneficios que la tienda no puede cumplir: faltantes que se descubren tras pagar y Rewards que solo valen en tienda.",items:[
+["Disponibilidad real por tienda","Marcar agotados e ingredientes faltantes en el listado según la tienda asignada, antes de entrar al producto.","% de pedidos con reemplazo o llamada por faltante","pedido de algo inexistente",2,"alta"],
+["Paridad de catálogo con la barra","Llevar a la app los productos y extras que existen en tienda (cold foam, galletas, muffins).","% de SKUs de tienda disponibles en app · búsquedas sin resultado","no hay la opción de añadir cool foam",2,"baja"],
+["Rewards visibles y aplicables en el menú","Etiquetar en el listado los beneficios del día (lunes Rewards, bebida gratis) y aplicarlos al pedido digital.","% de pedidos en app con beneficio aplicado · menciones de Rewards","no permite acceder a beneficios reward para delivery",6,"alta"]]},
+{id:"pdp",name:"PDP de cada producto",n:12,lead:"La personalización de la app es más pobre que la de la barra, así que el usuario escribe notas libres que nadie lee. Los errores de tamaño y receta son la segunda queja más común.",items:[
+["Personalización a nivel barra","Exponer como opciones: dulzor, crema batida, cold foam, temperatura, tipo de leche y endulzante (azúcar vs stevia).","% de pedidos con nota libre · errores de preparación por 100 pedidos","se puede añadir una opción de cantidad de azúcar",4,"alta"],
+["Resumen de la bebida antes de agregar","Mostrar la receta final en una línea (Venti · Leche almendra · Con crema) en el botón y en la etiqueta que imprime la barra.","Reclamos de tamaño o receta equivocada","pedí en venti y me llegó grande",8,"alta"],
+["Notas estructuradas, no texto libre","Reemplazar el campo libre por chips predefinidos que llegan a la barra como modificadores.","Incidencias de “no siguieron mis instrucciones”","Pongo en la especificación y lo ignoran",2,"media"]]},
+{id:"cart",name:"Cart",n:5,lead:"El carrito es donde se ganan o pierden beneficios y complementos, y donde falla el pago con medios locales.",items:[
+["Desglose claro de costos","Subtotal, envío, descuentos y total visibles con explicación de cada cargo antes de pagar.","Conversión carrito → pago · menciones de cobros","cobran mucho por delivery",3,"media"],
+["Estrellas y beneficios en el carrito","Mostrar estrellas a ganar, canjear recompensas y aplicar el beneficio vigente dentro del carrito.","Tasa de canje en app · reclamos “no me llegan mis estrellas”","no me llegan mis estrellas",6,"alta"],
+["Checklist de complementos","Toggles de sorbete, servilletas, azúcar o stevia antes de confirmar.","Reclamos por complementos faltantes","No me enviaron sorbetes",2,"baja"],
+["Pagos locales sin fricción","Yape y Plin, flujo 3DS que entre en pantalla y recarga de tarjeta estable.","Tasa de éxito de pago · errores de pago por sesión","no pude desplazarme hacia abajo para darle continuar al código de mi Interbank",5,"alta"]]},
+{id:"post",name:"Post compra",n:41,lead:"La etapa crítica. El estado del pedido no refleja la realidad, no hay forma de hablar con el rider, cambiar o cancelar, y las devoluciones dependen de que el usuario persiga a la marca.",items:[
+["Tracking honesto con mapa","Estados atados a eventos reales (rider asignado, recogido, en camino) con mapa y ETA que se actualiza. Nunca “entregado” sin confirmación.","% de pedidos marcados entregados antes de llegar · contactos “¿dónde está mi pedido?”","en el seguimiento todavía se ve al rider en el local",10,"alta"],
+["Contacto directo con rider y tienda","Botones de llamar o escribir al rider y a la tienda desde el tracking.","Contactos al call center por pedido · tiempo de resolución","dice que el repartidor está afuera pero no lo veo y no hay número para llamarlo",3,"alta"],
+["Gestión del pedido en curso","Cambiar dirección, pasar a recojo o cancelar desde la app mientras el pedido no haya salido.","% de cambios resueltos por autoservicio","quiero cambiar de dirección",6,"alta"],
+["Aviso proactivo de demora","Si el ETA se pasa más de 10 min, avisar antes que el usuario pregunte y ofrecer compensación (estrellas, cupón o cancelar sin costo).","CSAT de pedidos demorados · recompra a 30 días","llevo media hora esperando que me asignen un motorizado y no tengo respuesta",20,"alta"],
+["Reportar un problema por ítem","Flujo guiado: tamaño equivocado, derramado, faltante, frío; con foto y resolución en la app.","% de incidencias resueltas sin agente · tiempo a resolución","no hay canales de comunicación para reclamar",12,"alta"],
+["Estado de devolución visible","Mostrar monto, medio y fecha estimada del reembolso cuando un pedido se cancela.","Reclamos repetidos por devolución · días a reembolso","hice el reclamo de la devolución de mi saldo… y hasta la fecha nada",5,"media"]]}];
+
+let k=0;const rows=[];
+document.getElementById('stages').innerHTML=stages.map(s=>{
+ const cards=s.items.map(it=>{k++;rows.push([k,s.name,...it]);
+  const p=it[5];return `<article class="ini"><span class="id">A${k} · ${it[4]} mención${it[4]>1?'es':''}</span><h3>${it[0]}</h3><dl><dt>Objetivo</dt><dd>${it[1]}</dd><dt>Métrica de seguimiento</dt><dd>${it[2]}</dd></dl><q>${it[3]}</q><span class="tag ${p=='alta'?'':p=='media'?'m':'l'}">Prioridad ${p}</span></article>`}).join('');
+ return `<section id="${s.id}"><div class="w"><h2>${s.name}</h2><p class="sub">${s.lead}</p><div class="grid">${cards}</div></div></section>`}).join('');
+
+document.getElementById('flow').innerHTML=stages.map(s=>`<a href="#${s.id}" class="${s.n>20?'hot':''}"><b>${s.name}</b><span>${s.n} menciones</span></a>`).join('');
+document.getElementById('tbl').innerHTML=rows.map(r=>`<tr><td>A${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td><td>${r[3]}</td><td>${r[4]}</td><td>${r[7]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

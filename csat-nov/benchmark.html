@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benchmark: feedback vs mercado</title>
+<meta name="claude:search" content="Benchmark de patrones de apps de delivery y cafeterías tomados de Mobbin, cruzado con el feedback CSAT de una app de pedidos de café. Por cada etapa del journey (entrega, menú, ficha de producto, carrito, post compra) muestra el dolor del usuario, capturas de apps de referencia y la iniciativa derivada con objetivo y métrica. Parecido a un competitive teardown o pattern library.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a17);--ink:light-dark(#14211d,#e9f0ed);--mute:light-dark(#55645f,#9fb0aa);--line:light-dark(#dfe6e3,#24332e);--card:light-dark(#f4f7f6,#16231f);--deep:#1e3932;--green:#00704a;--acc:#e4572e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
+a{color:var(--green)}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--deep);color:#fff;padding:40px 0}
+header .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:860px){header .w{grid-template-columns:minmax(0,1fr)}}
+h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 14px}
+header p{color:#cfe3da;margin:0 0 20px;max-width:620px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:14px;color:#cfe3da}
+.legend b{color:#fff;font-size:28px;display:block;line-height:1.1}
+.legend div{background:#ffffff12;border-radius:10px;padding:10px 14px}
+.hero{display:flex;gap:10px;justify-content:center}
+.hero img{width:31%;max-width:180px;border-radius:14px;box-shadow:0 12px 30px #0006}
+.hero img:nth-child(2){transform:translateY(-14px)}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+nav .w{display:flex;gap:6px;padding-block:10px}
+nav a{padding:8px 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--card);outline:2px solid var(--green)}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+h2{font-size:30px;line-height:1.1;margin:0 0 6px;font-weight:800}
+.sub{color:var(--mute);margin:0 0 20px;max-width:740px}
+.pain{background:var(--card);border-left:4px solid var(--acc);border-radius:8px;padding:12px 16px;margin:0 0 22px;max-width:820px}
+.pain b{display:block;font-size:13px;color:var(--acc)}
+.pats{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.pat{background:var(--card);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.shot{background:light-dark(#e7eeeb,#0b1311);padding:16px 16px 0;display:flex;justify-content:center;height:300px;overflow:hidden}
+.shot img{width:170px;height:auto;border-radius:12px 12px 0 0;align-self:flex-start}
+.pat .b{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pat h3{margin:0;font-size:18px;line-height:1.2}
+.pat .app{font-size:13px;color:var(--mute);font-weight:600}
+.pat p{margin:0;font-size:15px}
+.pat .ap{font-size:14px;border-top:1px solid var(--line);padding-top:8px}
+.pat .ap b{color:var(--green)}
+.pat .lnk{font-size:13px;margin-top:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute)}
+.ref{font-size:13px;color:var(--mute)}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.cmp div{background:var(--card);border-radius:12px;padding:18px}
+.cmp h3{margin:0 0 8px;font-size:18px}
+.cmp ul{margin:0;padding-left:18px}
+footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header><div class="w">
+<div>
+<h1>Lo que más duele en la app ya está resuelto en el mercado</h1>
+<p>Crucé las quejas CSAT de noviembre con 36 pantallas de 24 apps en Mobbin (delivery, QSR y cafeterías). Los cinco dolores principales tienen un patrón probado. El mayor gap está en post compra: tracking con evidencia, autoservicio y reporte de problemas.</p>
+<div class="legend"><div><b>24</b>apps revisadas</div><div><b>19</b>patrones documentados</div><div><b>17</b>iniciativas en Lista B</div></div>
+</div>
+<div class="hero"><img src="img/grubhub-tracking.webp" alt="Tracking de Grubhub con código de entrega"><img src="img/wonder-modificar.webp" alt="Wonder: modificar pedido en curso"><img src="img/talabat-reporte.webp" alt="talabat: reportar problema"></div>
+</div></header>
+
+<nav><div class="w scroll">
+<a href="#entrega">Método de entrega</a><a href="#menu">Menú</a><a href="#pdp">PDP</a><a href="#cart">Cart</a><a href="#post">Post compra</a><a href="#listas">Lista B</a><a href="#cruce">A vs B</a>
+</div></nav>
+
+<div id="stages"></div>
+
+<section id="listas"><div class="w">
+<h2>Lista B: iniciativas desde el benchmark</h2>
+<p class="sub">Patrones que hoy existen en otras apps y optimizan su journey de compra. La columna “Responde a” cruza cada una con la Lista A (feedback).</p>
+<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Etapa</th><th>Iniciativa</th><th>Objetivo</th><th>Métrica de seguimiento</th><th>Referencia</th><th>Responde a</th></tr></thead><tbody id="tbl"></tbody></table></div>
+</div></section>
+
+<section id="cruce"><div class="w">
+<h2>Qué dice cada lista</h2>
+<p class="sub">Las dos listas coinciden en el diagnóstico; el benchmark aporta forma concreta y tres ideas que el feedback no pidió.</p>
+<div class="cmp">
+<div><h3>Validadas por ambas fuentes</h3><ul>
+<li>Tracking con estados reales, mapa y rango de llegada (A15 · B12, B13)</li>
+<li>Modificar, pasar a recojo o cancelar en curso (A17 · B15, B16)</li>
+<li>Reporte de problemas guiado por motivo (A19 · B17)</li>
+<li>Personalización estructurada con dulzor y temperatura (A8, A10 · B7, B8)</li>
+<li>Delivery vs recojo con costo y tiempo (A2, A3 · B1)</li>
+</ul></div>
+<div><h3>Solo vienen del benchmark</h3><ul>
+<li>Programar pedido por franja, para picos de desayuno (B2)</li>
+<li>Umbral de envío gratis que convierte la queja de tarifa en ticket más alto (B6)</li>
+<li>Garantía de puntualidad como promesa de marca (B14)</li>
+<li>Pedir otra vez desde una pestaña de anteriores (B4)</li>
+</ul></div>
+</div>
+</div></section>
+
+<footer><div class="w">
+Capturas: Mobbin (iOS), consultadas el 14 dic 2026; cada patrón enlaza a su pantalla. Feedback: exports CSAT noviembre 2026, ver artefacto “CSAT noviembre: iniciativas del journey”. Las métricas propuestas asumen que hoy no existen esos eventos instrumentados; validarlo con analytics antes de fijar líneas base.
+</div></footer>
+
+<script>
+{
+const M='https://mobbin.com/screens/';
+const S=[
+{id:"entrega",name:"Método de entrega",pain:"“el delivery muy caro, porque está cerca” · “envían mi pedido hasta la tienda del Olivar cuando en Begonias hay dos”",pats:[
+["Modalidad con precio y tiempo","Bolt Food","bolt-modalidad","9895a608-cba7-4ccd-820e-6f82b521ead9","Delivery 15–25 min con tarifa tachada vs Pickup 10–15 min a 0 €, más Schedule. La decisión se toma con los dos datos a la vista.","Selector inicial con costo y ETA por modalidad; destacar recojo cuando la tienda esté a menos de 1 km."],
+["Ahora o programado","Grill'd","grilld-programar","22a0b805-01cf-4d32-9f5e-c5c711f0b098","Pickup / Delivery / Order at table, con “Order now” o “Schedule for later” y rango estimado de entrega.","Permitir programar el café del desayuno por franja para aplanar el pico de 7–9 am."],
+["Aviso honesto del costo","CAVA","cava-modalidad","081b5209-f375-4342-bdcd-8d412d299c3c","Al elegir Delivery advierte que el precio es mayor y aplican tarifas, antes de ver el menú.","Anunciar tarifa de envío en el selector, no al final del checkout."]]},
+{id:"menu",name:"Menú y listado",pain:"“pedido de algo inexistente” · “no permite acceder a beneficios reward para delivery”",pats:[
+["Tienda fija y pestañas de reorden","Starbucks (EE. UU.)","starbucksus-menu","1cccef7c-352e-4997-8a0e-8466279982d2","Pestañas Menu / Featured / Previous / Favorites y la tienda de recojo fija en una barra inferior con distancia.","Barra persistente con tienda asignada y pestaña “Pedir otra vez”."],
+["Badges de estado en la tarjeta","Blank Street","blankstreet-menu","72bb4cc2-5638-4758-af69-9e4f34054444","Etiquetas Popular, New, Seasonal en cada producto; selector de tienda arriba.","Reusar el sistema de badges para Agotado, Beneficio Rewards y Nuevo."],
+["Umbral de envío gratis","Panera Bread","panera-umbral","05dea7b8-1ca5-4873-b4c2-3104f163fd6c","Banner “Add $25.00 for FREE delivery”, exclusivo para miembros.","Convertir la queja de tarifa en incentivo: envío gratis para Rewards sobre un monto."]]},
+{id:"pdp",name:"PDP de cada producto",pain:"“pedí en venti y me llegó grande” · “Pongo en la especificación y lo ignoran”",pats:[
+["Grupos requeridos con delta de precio","Gojek","gojek-custom","aab33c82-8fca-4c81-86f7-6f953f93d172","Cada grupo dice Required · Select 1 y muestra +precio por opción; total en el botón.","Tamaño y temperatura como grupos obligatorios; el total se recalcula en el CTA."],
+["Dulzor y temperatura como atributos","Blue Bottle Coffee","bluebottle-custom","b154c17a-00ea-486d-af02-3591cb324872","Lista compacta: tamaño, espresso, leche, azúcar, temperatura; cada fila muestra el valor elegido.","Una fila por atributo con su valor actual: la receta se lee de un vistazo antes de agregar."],
+["Secciones plegables por ingrediente","Blank Street","blankstreet-custom","6faa732f-4e07-487b-9d03-2362b731ae56","Milks, Flavors, Sweetness, Garnish en acordeones; precio en el botón.","Agrupar extras (crema, cold foam, toppings) para no esconderlos en notas libres."],
+["Complementos y nota con expectativa","Bolt Food","bolt-complementos","abd98bd4-5058-4342-a2cd-ea2cf1d7fd56","Checkboxes de azúcar y cubiertos; la nota libre avisa “It may not be possible to meet all requests”.","Sorbete, azúcar o stevia como checkbox; nota libre solo para lo que no cubren las opciones."]]},
+{id:"cart",name:"Cart",pain:"“al finalizar no me di cuenta de que cobraron 6.50 más” · “no me llegan mis estrellas”",pats:[
+["Cross-sell y desglose","Grab","grab-cart","0080d141-3a09-401a-b1b8-a91acd2b55e7","“People also ordered” con agregar rápido; subtotal, delivery y service fee con ⓘ; editar cada ítem.","Sugerir el pastry que acompaña la bebida y explicar cada cargo con ⓘ."],
+["Ahorro visible","Postmates","postmates-cart","8f15acd1-4efc-494a-b38a-4f9dea6378c3","Promoción y descuento de envío restados en línea; barra “Saving $28.42 with membership”.","Mostrar el ahorro de Rewards en el carrito; hace tangible el programa en el canal digital."]]},
+{id:"post",name:"Post compra",pain:"“en el app indica como entregado hace 20 minutos” · “no hay número para llamarlo” · “quisiera cancelarlo o recogerlo en otra tienda”",pats:[
+["Código de entrega y contacto","Grubhub","grubhub-tracking","b2e11a61-4288-483d-bfff-95817819023a","Mapa, rango de llegada, código de entrega de 2 dígitos, chat y llamada al courier, y una garantía de puntualidad.","El pedido solo pasa a “entregado” con el código; contacto directo con rider."],
+["Timeline + mapa","Wonder","wonder-tracking","9b6abe84-81c2-468f-ba02-dfa25489f557","Received → Preparing → On the way → Delivered, con rango de llegada y courier en el mapa.","Cuatro estados atados a eventos reales de tienda y rider."],
+["Peor caso a la vista","Shake Shack","shakeshack-tracking","639822b0-313a-4f99-9da1-0aebadd28aea","Además del ETA muestra “Latest arrival by 7:20 PM”: el usuario sabe el peor escenario.","Mostrar ETA y hora límite; si se supera, se dispara la compensación."],
+["Modificar en curso","Wonder","wonder-modificar","6b77e08d-9768-4a3a-8ca9-7ff231f7f314","Desde el pedido: Switch to pickup, Change delivery information, Modify order items.","Hoja de acciones del pedido activo: pasar a recojo, cambiar dirección, cancelar."],
+["Cancelar con reembolso a elección","Zomato","zomato-reembolso","e37c3917-cafb-4f29-8dec-b3d2c3984fa7","Al cancelar se elige reembolso instantáneo a wallet o al medio original (72 h).","Devolver al saldo de la tarjeta Starbucks al instante, o a la tarjeta con fecha visible."],
+["Reporte por motivo","talabat","talabat-reporte","a6eb3558-9bfc-4dbc-81cf-0dfcdfae1b5b","Motivos concretos: faltante, incorrecto, derramado, instrucciones no seguidas, llegó frío.","Los mismos motivos que aparecen en el CSAT, con foto y resolución automática."],
+["“Marcado como entregado por error”","foodpanda","foodpanda-reporte","53fc496f-1663-4b6f-9a21-d9f73bf4007a","Opción explícita “Order wrongly marked as picked up” junto a pago y reembolso.","Un motivo dedicado para el caso más citado en noviembre: “dice entregado y no llegó”."]]}];
+
+const B=[
+["Método de entrega","Selector de modalidad con costo y ETA","Que el usuario elija recojo cuando conviene y no se sorprenda con la tarifa.","Mix pickup/delivery · menciones de tarifa","Bolt Food, CAVA","A2, A3"],
+["Método de entrega","Pedido programado por franja","Repartir la demanda del pico de desayuno y cumplir la hora prometida.","% pedidos programados · cumplimiento de franja","Grill'd, Shopee","A18"],
+["Menú","Barra de tienda persistente","Que la tienda asignada sea visible y editable en todo el flujo.","% pedidos a tienda no más cercana","Starbucks EE. UU.","A1"],
+["Menú","Pestaña Pedir otra vez","Reducir pasos para el cliente recurrente.","% pedidos vía reorden · tiempo a checkout","Starbucks EE. UU., Blue Bottle","—"],
+["Menú","Badges de estado (Agotado, Rewards, Nuevo)","Comunicar disponibilidad y beneficios desde el listado.","Pedidos con reemplazo · CTR de novedades","Blank Street","A5, A7"],
+["Menú","Umbral de envío gratis para Rewards","Bajar la fricción de tarifa y subir el ticket.","Ticket promedio · menciones de tarifa","Panera Bread","A3, A7"],
+["PDP","Grupos requeridos con delta de precio","Eliminar errores de tamaño y receta incompleta.","Reclamos de tamaño · errores por 100 pedidos","Gojek, talabat","A8, A9"],
+["PDP","Atributos de dulzor y temperatura","Sacar de las notas libres lo que el usuario siempre pide.","% pedidos con nota libre","Blue Bottle, Blank Street","A8, A10"],
+["PDP","Complementos como checkbox","Que sorbete, azúcar o stevia no dependan de la memoria del barista.","Reclamos por complementos","Bolt Food","A13"],
+["Cart","Cross-sell “otros también pidieron”","Subir ticket con el pairing bebida + comida.","Attach rate de comida","Grab, foodpanda","—"],
+["Cart","Desglose con ⓘ y ahorro visible","Transparencia de cobros y valor tangible de Rewards.","Conversión carrito → pago","Postmates, Careem","A11, A12"],
+["Post compra","Timeline de 4 estados con mapa","Que el estado refleje la realidad y baje la ansiedad de espera.","Contactos “¿dónde está mi pedido?”","Wonder, Subway, Glovo","A15"],
+["Post compra","Código de entrega + contacto con rider","Evitar falsos “entregado” y dar canal directo.","% falsos entregados · contactos al call center","Grubhub","A15, A16"],
+["Post compra","Hora límite y garantía de puntualidad","Convertir la demora en una promesa medible con compensación.","CSAT de pedidos demorados · recompra 30 días","Shake Shack, Grubhub","A18"],
+["Post compra","Acciones del pedido activo","Autoservicio para cambiar dirección, pasar a recojo o modificar.","% cambios por autoservicio","Wonder, Keeta","A17"],
+["Post compra","Cancelación con reembolso a elección","Devolución inmediata y visible, sin reclamo manual.","Días a reembolso · reclamos repetidos","Zomato","A20"],
+["Post compra","Reporte por motivo con resolución en app","Resolver faltantes, derrames y errores sin agente.","% resueltos sin agente · tiempo a resolución","talabat, Postmates, foodpanda","A19"]];
+
+document.getElementById('stages').innerHTML=S.map(s=>`<section id="${s.id}"><div class="w"><h2>${s.name}</h2><div class="pain"><b>Lo que dicen los usuarios</b>${s.pain}</div><div class="pats">${s.pats.map(p=>`<article class="pat"><div class="shot"><img loading="lazy" src="img/${p[2]}.webp" alt="${p[1]}: ${p[0]}"></div><div class="b"><span class="app">${p[1]}</span><h3>${p[0]}</h3><p>${p[4]}</p><p class="ap"><b>Para nosotros:</b> ${p[5]}</p><a class="lnk" href="${M}${p[3]}">Ver en Mobbin</a></div></article>`).join('')}</div></div></section>`).join('');
+
+document.getElementById('tbl').innerHTML=B.map((r,i)=>`<tr><td>B${i+1}</td><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td>${r[3]}</td><td class="ref">${r[4]}</td><td class="ref">${r[5]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
