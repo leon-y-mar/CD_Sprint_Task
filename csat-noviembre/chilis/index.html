@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSAT Chili's oct–nov</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a one-brand deep dive for the Chili's lead, ops and growth (Raúl)
+   IDEA the order ticket: what the customer paid for vs what arrived, and the S/60 line the promo promised
+   PICTURE a price line from S/0 to S/120 with the S/60 threshold, each customer who crossed it and still paid S/6.50 as a dot; beside it the 113 answers as dots
+   COLOUR same series system as the portfolio report: ice #dff1f7, ink #06222e, hot pink #ff2e7e; night #06222e
+   TYPE Space Grotesk 500/600 + Inter
+   LAYOUT laptop: finding + figures left, unit chart right, then the two failures side by side; phone: stacked in reading order */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--panel:light-dark(#ffffff,#0b2f3d);--ink:light-dark(#06222e,#e6f4f9);--mute:light-dark(#3f5f6c,#9fbfcc);--line:light-dark(#b9d9e4,#1f4a5a);--dot:light-dark(#06222e,#cfe9f2);--hot:#ff2e7e;--hot2:light-dark(#d4105c,#ff6ea4);--good:light-dark(#0b7a5a,#4fd1a5);--soft:light-dark(#c4e3ee,#123c4c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.2vw,48px)}
+h2{font-size:clamp(24px,2.8vw,34px);margin-bottom:8px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:17px;color:var(--mute);max-width:62ch;margin-top:14px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.nw{white-space:nowrap}
+.hot{color:var(--hot2)}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,48px);align-items:stretch}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:18px}
+.kpi{background:var(--bg);padding:14px 16px}
+.kpi b{display:block;font:600 clamp(28px,3.4vw,40px)/1 "Space Grotesk",sans-serif;letter-spacing:-.02em}
+.kpi>span{display:block;font-size:14px;color:var(--mute);margin-top:6px}
+.flat{color:var(--mute)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;margin-top:22px;padding:4px;border:1px solid var(--line);border-radius:26px;background:var(--panel)}
+.seg button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:none;color:var(--ink);cursor:pointer}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,.th:focus-visible,.chip:focus-visible,summary:focus-visible,.cell:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:clamp(14px,2vw,22px)}
+.fig{position:relative;min-height:360px}
+.hero{display:flex;flex-direction:column}.hero .fig{flex:1}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--mute)}
+#dots circle{cursor:pointer;transition:fill .35s,fill-opacity .35s}
+#dots.anim circle{animation:drop .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drop{from{transform:translateY(-40px);opacity:0}}
+#price .pd{animation:slide .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slide{from{transform:translateX(-30px);opacity:0}}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.tip{position:fixed;z-index:9;pointer-events:none;max-width:300px;background:var(--ink);color:var(--bg);padding:10px 12px;border-radius:6px;font-size:14px;line-height:1.4;opacity:0;transition:opacity .12s}
+.tip b{display:block;font-size:13px;opacity:.75;font-weight:500;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px)}
+.big{font:600 clamp(40px,5vw,60px)/1 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.th{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 3.6em;gap:10px;align-items:center;width:100%;min-height:44px;padding:4px 6px;border:0;border-radius:4px;background:none;color:var(--ink);font:15px Inter,sans-serif;text-align:left;cursor:pointer}
+.th:hover{background:var(--soft)}
+.th[aria-pressed=true]{background:color-mix(in srgb,var(--hot) 14%,transparent)}
+.track{position:relative;height:14px;background:var(--soft);border-radius:2px}
+.track .bar{position:absolute;left:0;top:0;bottom:0;background:var(--dot);border-radius:2px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.th[aria-pressed=true] .bar,.bar.hotbar{background:var(--hot)}
+.th .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 2.4em;gap:10px;align-items:center;min-height:36px;font-size:15px}
+.row .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mute)}
+.qwrap{position:relative}
+.quotes{display:grid;gap:10px;max-height:460px;overflow:auto;padding:0 4px 28px 0}
+.qwrap.more::after{content:"";position:absolute;left:0;right:8px;bottom:0;height:56px;background:linear-gradient(transparent,var(--panel));pointer-events:none}
+.q{border-left:3px solid var(--line);padding:6px 0 6px 12px;font-size:15px}
+.q.neg{border-color:var(--hot)}
+.q small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.chip{font:500 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.forest{display:grid;gap:2px}
+.fr{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.6em 2.6em;gap:10px;align-items:center;min-height:36px;font-size:15px}
+.fr .ax{position:relative;height:24px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.fr .ci{position:absolute;top:11px;height:3px;background:var(--dot);opacity:.35;border-radius:2px}
+.fr .pt{position:absolute;top:5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--hot)}
+.fr .ref{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--mute)}
+.r{text-align:right}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.plan .card h3{font-size:19px}
+.plan .k{font:600 30px/1 "Space Grotesk",sans-serif;color:var(--hot2);display:block;margin-bottom:10px}
+.plan dl{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:4px 10px;margin:12px 0 0;font-size:14px}
+.plan dt{color:var(--mute)}
+.plan dd{margin:0}
+.gantt{display:grid;grid-template-columns:minmax(0,12em) repeat(10,minmax(0,1fr));gap:3px;margin-top:16px;font-size:13px;align-items:center}
+.gantt .h{color:var(--mute);text-align:center}
+.gantt .lbl{font-size:14px;padding-right:8px}
+.gantt .g{height:26px;border-radius:3px;background:var(--soft)}
+.gantt .g.on{background:var(--hot)}
+.gantt .g.pre{background:var(--dot);opacity:.55}
+.raul{background:var(--ink);color:var(--bg)}
+.raul .card{background:color-mix(in srgb,var(--bg) 6%,var(--ink));border-color:color-mix(in srgb,var(--bg) 18%,var(--ink));color:var(--bg)}
+.raul .note,.raul th,.raul .lede{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.raul th,.raul td{border-color:color-mix(in srgb,var(--bg) 18%,var(--ink))}
+.raul code{font-size:13.5px;overflow-wrap:anywhere}
+.mr{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px;min-height:32px}
+.mr .t{position:relative;height:16px;background:color-mix(in srgb,var(--bg) 12%,var(--ink));border-radius:2px}
+.mr .t i{position:absolute;left:0;top:0;bottom:0;background:var(--hot);border-radius:2px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.mr .t s{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed color-mix(in srgb,var(--bg) 80%,var(--ink))}
+.sw{display:grid;grid-template-columns:minmax(0,14em) repeat(4,minmax(0,1fr));gap:3px;font-size:13.5px;align-items:center;margin-top:12px}
+.sw .h{text-align:center;color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.cell{height:22px;border-radius:3px;border:0;padding:0;background:color-mix(in srgb,var(--bg) 14%,var(--ink));cursor:default}
+.cell.on{background:var(--hot)}
+.sw .wl{font-size:13px;color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.rig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin:8px 0 0;padding:0;list-style:none;font-size:15px}
+.rig b{font-family:"Space Grotesk",sans-serif}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.top,.grid2{grid-template-columns:minmax(0,1fr)}.plan{grid-template-columns:minmax(0,1fr)}.rig{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{min-height:300px}.th{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.2em;font-size:14px}.fr{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3.2em}.fr .hide{display:none}table{font-size:13px}th,td{padding:6px 4px}.kpi{padding:12px}.gantt{grid-template-columns:minmax(0,7em) repeat(10,minmax(0,1fr));font-size:12px}.gantt .lbl{font-size:13px}.sw{grid-template-columns:minmax(0,8em) repeat(4,minmax(0,1fr))}.mr{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3.6em}.row{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.2em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band" id="inicio">
+ <div class="wrap top">
+  <div>
+   <h1 id="headline"></h1>
+   <p class="lede" id="lede"></p>
+   <div class="seg" role="radiogroup" aria-label="Periodo" id="seg"></div>
+   <div class="kpis" id="kpis" aria-live="polite"></div>
+  </div>
+  <div class="card hero">
+   <h3 id="dotsTitle"></h3>
+   <p class="note">Cada punto es una respuesta. En rosa, las que mencionan el tema elegido en “Por qué fallan”. Pasa el cursor o toca un punto para leerlo.</p>
+   <div class="fig"><svg id="dots" role="img" aria-label="Respuestas de Chili's por puntaje"></svg></div>
+   <div class="legend"><span><i style="background:var(--hot)"></i><span id="legHot"></span></span><span><i style="background:var(--dot);opacity:.8"></i>Con comentario</span><span><i style="background:var(--dot);opacity:.35"></i>Sin comentario</span></div>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="band" id="fallas" style="padding-top:0">
+ <div class="wrap grid2">
+  <div class="card" id="promo">
+   <h2>Pasaron los S/60 y pagaron el envío igual</h2>
+   <p class="note" id="promoNote"></p>
+   <div class="fig" style="min-height:230px"><svg id="price" role="img" aria-label="Montos que citan los clientes frente al umbral de S/60"></svg></div>
+   <div class="legend"><span><i style="background:var(--hot)"></i>Monto exacto citado</span><span><i style="background:none;border:2px solid var(--hot)"></i>“Más de…”: monto mínimo</span></div>
+   <p style="margin-top:14px" id="promoText"></p>
+  </div>
+  <div class="card" id="faltantes">
+   <h2>Lo que falta no es el plato</h2>
+   <p class="note" id="missNote"></p>
+   <div id="missing" style="margin-top:10px"></div>
+   <p style="margin-top:14px" id="missText"></p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="porque" style="padding-top:0">
+ <div class="wrap grid2">
+  <div class="card">
+   <h2>Por qué fallan los pedidos</h2>
+   <p class="note" id="whyNote"></p>
+   <div id="themes" role="group" aria-label="Temas"></div>
+  </div>
+  <div class="card">
+   <h2>Lo que dicen, textual</h2>
+   <div class="chips" id="qchips" role="group" aria-label="Filtro de citas"></div>
+   <p class="note" id="qcount" aria-live="polite"></p>
+   <div class="qwrap" id="qwrap"><div class="quotes" id="quotes"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="tiendas" style="padding-top:0">
+ <div class="wrap card">
+  <div class="grid2">
+   <div>
+    <h2>Ninguna tienda se distingue del resto, todavía</h2>
+    <p class="note" id="storeNote"></p>
+    <div class="forest" id="forest"></div>
+   </div>
+   <div>
+    <h3>Semana a semana</h3>
+    <p class="note">CSAT semanal de octubre y noviembre. Tamaño del punto = respuestas; puntos huecos = semanas parciales (29–31 oct y 29–30 nov).</p>
+    <div class="fig" style="min-height:200px"><svg id="trend" role="img" aria-label="CSAT semanal de Chili's"></svg></div>
+    <p class="note" id="trendNote" style="margin-top:8px"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="plan" style="padding-top:0">
+ <div class="wrap">
+  <div class="card">
+   <h2>Plan de 10 semanas: arreglar, probar y desplegar</h2>
+   <p class="note">Primero se corrige lo que es un bug (no se le hace A/B a un error), después se prueba lo que sí es una apuesta.</p>
+   <div class="plan" id="planCards" style="margin-top:14px"></div>
+   <div class="scroll"><div class="gantt" id="gantt" style="min-width:560px"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band raul" id="raul">
+ <div class="wrap">
+  <h2>Para Raúl: con qué se mide cada paso</h2>
+  <p class="lede" id="raulLede"></p>
+  <div class="grid2" style="margin-top:20px">
+   <div class="card">
+    <h3>El CSAT de Chili's solo detecta cambios grandes</h3>
+    <p class="note">Cambio mínimo detectable si las respuestas se parten en dos grupos (80% de potencia, α = 0,05). La línea punteada marca 10 puntos.</p>
+    <div id="mde" style="display:grid;gap:6px;margin-top:8px"></div>
+   </div>
+   <div class="card">
+    <h3>Checklist en olas: 18 tiendas, 4 periodos de 2 semanas</h3>
+    <p class="note">Cada tienda empieza en control (gris) y pasa a tratamiento (rosa) en su ola. Olas armadas por volumen para equilibrarlas; el orden real debe sortearse.</p>
+    <div class="scroll"><div class="sw" id="sw" style="min-width:320px"></div></div>
+   </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+   <h3>Datos que hay que pedir para medir</h3>
+   <div class="scroll"><table><thead><tr><th>Dato por pedido</th><th>Para qué</th><th>Paso</th></tr></thead><tbody id="dataReq"></tbody></table></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+   <h3>Reglas de rigor</h3>
+   <ul class="rig">
+    <li><b>Antes y después no es un experimento.</b> Para el bug del cupón basta comparar semanas, pero hay que controlar estacionalidad (quincena, feriados) con la misma semana del mes anterior.</li>
+    <li><b>Una métrica principal por test, registrada antes.</b> Ticket promedio para la barra; faltantes cada 100 pedidos para el checklist.</li>
+    <li><b>Chequeo de SRM.</b> Prueba χ² de la proporción de asignación del A/B antes de leer resultados.</li>
+    <li><b>Efecto de diseño en el stepped-wedge.</b> Los pedidos de una misma tienda se parecen: el análisis va con modelo mixto (tienda como efecto aleatorio, periodo como efecto fijo).</li>
+    <li><b>CUPED</b> con el ticket previo del cliente acorta el A/B de la barra.</li>
+    <li><b>El CSAT queda como guardrail.</b> Si cae fuera de su rango habitual, se pausa y se revisa; no se usa para declarar ganador.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <h3>Método y límites</h3>
+  <p id="method"></p>
+  <details><summary>Reglas usadas para contar</summary><ul id="rules" class="note"></ul></details>
+ </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+{
+const D = {"themes":{"tiempo":"Demora / tiempo de entrega","incompleto":"Pedido incompleto / faltantes","error":"Pedido errado / mal preparado","calidad":"Calidad / temperatura del producto","empaque":"Empaque / derrames","promo":"Promos, cupones y costo de delivery","plataforma":"App / web / pagos","tracking":"Tracking y comunicación del pedido","rider":"Repartidor / ruteo","loyalty":"Rewards / fidelización","catalogo":"Catálogo y personalización","soporte":"Encuesta usada como canal de soporte","atencion":"Atención / servicio general"},"periods":{"all":{"summary":{"n":113,"k":45,"csat":0.39823008849557523,"lo":0.312748549183736,"hi":0.49040375273612824,"dist":[51,9,8,8,37],"ones":0.45132743362831856},"themes":{"base":62,"items":[{"key":"incompleto","n":22,"share":0.3548387096774194},{"key":"promo","n":18,"share":0.2903225806451613},{"key":"tiempo","n":14,"share":0.22580645161290322},{"key":"calidad","n":8,"share":0.12903225806451613},{"key":"plataforma","n":5,"share":0.08064516129032258},{"key":"atencion","n":4,"share":0.06451612903225806},{"key":"error","n":4,"share":0.06451612903225806},{"key":"empaque","n":3,"share":0.04838709677419355},{"key":"rider","n":3,"share":0.04838709677419355},{"key":"tracking","n":2,"share":0.03225806451612903},{"key":"loyalty","n":1,"share":0.016129032258064516},{"key":"catalogo","n":1,"share":0.016129032258064516},{"key":"soporte","n":1,"share":0.016129032258064516}]}},"oct":{"summary":{"n":59,"k":23,"csat":0.3898305084745763,"lo":0.27579176065584404,"hi":0.5173389043813289,"dist":[26,6,4,5,18],"ones":0.4406779661016949},"themes":{"base":34,"items":[{"key":"incompleto","n":12,"share":0.35294117647058826},{"key":"promo","n":10,"share":0.29411764705882354},{"key":"tiempo","n":5,"share":0.14705882352941177},{"key":"atencion","n":4,"share":0.11764705882352941},{"key":"calidad","n":4,"share":0.11764705882352941},{"key":"plataforma","n":3,"share":0.08823529411764706},{"key":"rider","n":3,"share":0.08823529411764706},{"key":"empaque","n":2,"share":0.058823529411764705},{"key":"error","n":2,"share":0.058823529411764705},{"key":"loyalty","n":1,"share":0.029411764705882353},{"key":"tracking","n":1,"share":0.029411764705882353},{"key":"catalogo","n":1,"share":0.029411764705882353},{"key":"soporte","n":1,"share":0.029411764705882353}]}},"nov":{"summary":{"n":54,"k":22,"csat":0.4074074074074074,"lo":0.2867801518924045,"hi":0.5403338975114848,"dist":[25,3,4,3,19],"ones":0.46296296296296297},"themes":{"base":28,"items":[{"key":"incompleto","n":10,"share":0.35714285714285715},{"key":"tiempo","n":9,"share":0.32142857142857145},{"key":"promo","n":8,"share":0.2857142857142857},{"key":"calidad","n":4,"share":0.14285714285714285},{"key":"plataforma","n":2,"share":0.07142857142857142},{"key":"error","n":2,"share":0.07142857142857142},{"key":"tracking","n":1,"share":0.03571428571428571},{"key":"empaque","n":1,"share":0.03571428571428571}]}}},"p_csat":0.8487974615377061,"p_ones":0.8120439049932575,"missing":{"base":22,"items":[{"label":"Bebidas","n":6},{"label":"Salsas y cremas","n":5},{"label":"Papas y chips","n":5},{"label":"Cubiertos","n":3},{"label":"Parte del plato","n":3}],"unspecified":4},"promo":{"n":16,"by_score":[10,1,3,2,0],"cites":[{"score":1,"month":10,"text":"No se hizo efectivo el código de descuento que se prometió para evitar el delivery","kind":null,"value":null},{"score":1,"month":11,"text":"No se aplicó el descuento de Delivery","kind":null,"value":null},{"score":1,"month":10,"text":"No me permitió acceder al delivery gratis no podía fregar el código . Mal","kind":null,"value":null},{"score":1,"month":11,"text":"no aceptaron el cupón delivery gratis si consumi 114 soles cuando la publicidad dice mayor a S/60","kind":"exact","value":114},{"score":1,"month":10,"text":"Me indicaron que no ppagapri delivery x compra más de 60, sin embargo me han cobrado 6.50","kind":"min","value":60},{"score":1,"month":11,"text":"Me cobraron delivery y me indicaba que solo faltaba 4 soles completé con un arroz y compraron delive","kind":"min","value":60},{"score":1,"month":11,"text":"Me cobraron delivery a pesar de que pase el monto que indicaban en la web.","kind":"min","value":60},{"score":1,"month":10,"text":"La promoción de descontar el delivery no funciona, esa campaña no es real","kind":null,"value":null},{"score":1,"month":10,"text":"Dicen que el delivery es gratis a partir de 60 soles. Mi pedido es de 99 y me están cobrando el dlvr","kind":"exact","value":99},{"score":1,"month":11,"text":"Decia delivery gratis por mas de 60 soles compre 68 igual me cobraron el delivery publicidad falsa","kind":"exact","value":68},{"score":2,"month":10,"text":"No corrió el cupo de descuento delivery","kind":null,"value":null},{"score":3,"month":11,"text":"tuve que poner 3 veces el cupon descuento no me aceptaba pese a que mi pedido era mas de 60 soles","kind":"min","value":60},{"score":3,"month":10,"text":"NO HICIERO VALER EL CUPON DE DELIVERY GRATIS","kind":null,"value":null},{"score":3,"month":11,"text":"Dice que mas de 60 soles no cobran delivery y de igual manera me lo han cobrado","kind":"min","value":60},{"score":4,"month":10,"text":"Me.devia que po compras de 60 soles el delivery salía gratis, aplica el.bono y pedían mas compras..","kind":null,"value":null},{"score":4,"month":11,"text":"Aplique el cupón CHFREE para aplicar el descuento en envío, mi monto era superior a 70 soles","kind":"min","value":70}],"oct":8,"nov":8,"fee":6.5,"threshold":60},"stores":[{"store":"CH 017 - DOS DE MAYO","n":18,"k":6,"csat":0.3333333333333333,"lo":0.16278554363662856,"hi":0.5625093065574964,"dist":[7,2,3,0,6],"ones":0.3888888888888889,"top":"incompleto","region":"Lima"},{"store":"CH 025 - LA RAMBLA BR","n":12,"k":6,"csat":0.5,"lo":0.2537781703934222,"hi":0.7462218296065778,"dist":[4,1,1,2,4],"ones":0.3333333333333333,"top":"incompleto","region":"Lima"},{"store":"CH 002 - OVALO GUTIERREZ","n":11,"k":4,"csat":0.36363636363636365,"lo":0.15166223614131386,"hi":0.6462032231083628,"dist":[5,1,1,1,3],"ones":0.45454545454545453,"top":"promo","region":"Lima"},{"store":"CH 013 - SAN BORJA","n":10,"k":4,"csat":0.4,"lo":0.16817758120350967,"hi":0.6873304525498135,"dist":[5,1,0,1,3],"ones":0.5,"top":"promo","region":"Lima"},{"store":"CH 003 - SAN MIGUEL","n":9,"k":3,"csat":0.3333333333333333,"lo":0.12058159868274292,"hi":0.6458026525009103,"dist":[6,0,0,0,3],"ones":0.6666666666666666,"top":"tiempo","region":"Lima"},{"store":"CH 005 - MONITOR","n":9,"k":3,"csat":0.3333333333333333,"lo":0.12058159868274292,"hi":0.6458026525009103,"dist":[4,2,0,0,3],"ones":0.4444444444444444,"top":"incompleto","region":"Lima"},{"store":"CH 009 - CHACARILLA","n":7,"k":2,"csat":0.2857142857142857,"lo":0.08221716570901548,"hi":0.6410709098517873,"dist":[4,1,0,2,0],"ones":0.5714285714285714,"top":"promo","region":"Lima"},{"store":"CH 010 - PARDO","n":7,"k":3,"csat":0.42857142857142855,"lo":0.1582169222626268,"hi":0.7495457695909742,"dist":[2,0,2,0,3],"ones":0.2857142857142857,"top":"promo","region":"Lima"},{"store":"CH 023 - PLAZA LIMA SUR","n":7,"k":6,"csat":0.8571428571428571,"lo":0.4868654966809702,"hi":0.9743210440510253,"dist":[1,0,0,0,6],"ones":0.14285714285714285,"top":"incompleto","region":"Lima"},{"store":"CH 029 - EL POLO","n":4,"k":1,"csat":0.25,"lo":0.045586062644636216,"hi":0.6993639475573634,"dist":[2,0,1,1,0],"ones":0.5,"top":"incompleto","region":"Lima"},{"store":"CH 004 - TAIPEI","n":4,"k":2,"csat":0.5,"lo":0.15003570882017145,"hi":0.8499642911798285,"dist":[2,0,0,0,2],"ones":0.5,"top":"promo","region":"Lima"},{"store":"CH 011 - PIURA","n":3,"k":0,"csat":0.0,"lo":0.0,"hi":0.5615060804490177,"dist":[3,0,0,0,0],"ones":1.0,"top":"tiempo","region":"Provincia"},{"store":"CH 018 - REAL PLAZA CHICLAYO","n":3,"k":1,"csat":0.3333333333333333,"lo":0.061490315276160515,"hi":0.7923450448735121,"dist":[2,0,0,0,1],"ones":0.6666666666666666,"top":"calidad","region":"Provincia"},{"store":"CH 014 - TRUJILLO","n":3,"k":1,"csat":0.3333333333333333,"lo":0.061490315276160515,"hi":0.7923450448735121,"dist":[2,0,0,0,1],"ones":0.6666666666666666,"top":"incompleto","region":"Provincia"},{"store":"CH 021 - MALL SUR","n":2,"k":1,"csat":0.5,"lo":0.09452865480086611,"hi":0.905471345199134,"dist":[1,0,0,1,0],"ones":0.5,"top":"incompleto","region":"Lima"},{"store":"CH 012 - SANTA ANITA","n":2,"k":1,"csat":0.5,"lo":0.09452865480086611,"hi":0.905471345199134,"dist":[0,1,0,0,1],"ones":0.0,"top":"incompleto","region":"Lima"},{"store":"CH 028 - NAVARRETE","n":1,"k":0,"csat":0.0,"lo":0.0,"hi":0.7934567085261071,"dist":[1,0,0,0,0],"ones":1.0,"top":"tiempo","region":"Lima"},{"store":"CH 019 - CUZCO","n":1,"k":1,"csat":1.0,"lo":0.20654329147389294,"hi":1.0,"dist":[0,0,0,0,1],"ones":0.0,"top":null,"region":"Provincia"}],"weeks":[{"start":"2026-10-01","end":"2026-10-07","partial":false,"n":10,"csat":0.1},{"start":"2026-10-08","end":"2026-10-14","partial":false,"n":19,"csat":0.3157894736842105},{"start":"2026-10-15","end":"2026-10-21","partial":false,"n":16,"csat":0.625},{"start":"2026-10-22","end":"2026-10-28","partial":false,"n":9,"csat":0.3333333333333333},{"start":"2026-10-29","end":"2026-10-31","partial":true,"n":5,"csat":0.6},{"start":"2026-11-01","end":"2026-11-07","partial":false,"n":8,"csat":0.5},{"start":"2026-11-08","end":"2026-11-14","partial":false,"n":13,"csat":0.6153846153846154},{"start":"2026-11-15","end":"2026-11-21","partial":false,"n":16,"csat":0.3125},{"start":"2026-11-22","end":"2026-11-28","partial":false,"n":14,"csat":0.2857142857142857},{"start":"2026-11-29","end":"2026-11-30","partial":true,"n":3,"csat":0.3333333333333333}],"promo_in_positive":7,"positive_commented":14,"mde":[{"label":"1 mes (nov)","n":54,"mde":0.37305547390892513},{"label":"2 meses (oct–nov)","n":113,"mde":0.25788796492358323},{"label":"Con 400 respuestas","n":400,"mde":0.13706933352435444},{"label":"Con 1.000 respuestas","n":1000,"mde":0.08669025825964695}],"rows":[[11,1,"CH 018 - REAL PLAZA CHICLAYO","2026-11-12","Wings y bonneles con un sabor muy raro, no se que han mandando",["calidad"]],[11,1,"CH 013 - SAN BORJA","2026-11-27","Tardan",["tiempo"]],[10,1,"CH 002 - OVALO GUTIERREZ","2026-10-08","Su web no me dejó poner mi dirección cuando me registré y quise comprar con mi usuario.",["plataforma"]],[10,1,"CH 009 - CHACARILLA","2026-10-07","SIEMPRE HAY PROBLEMAS CON LOS CODIGOS PROMOCIONALES. NO INDICA CUANDO NO APLICAN, ES UNA ESTAFA",["promo"]],[10,1,"CH 013 - SAN BORJA","2026-10-24","Si se pudieran menos estrellas las pondría. Horrible la interfaz y la atención al cliente. Nunca mas",["plataforma","loyalty","atencion"]],[11,1,"CH 018 - REAL PLAZA CHICLAYO","2026-11-03","Se han olvidado mis chips",["incompleto"]],[11,1,"CH 003 - SAN MIGUEL","2026-11-21","Por más que la página se ha actualizado no se puede pagar con Targeta",["plataforma","tracking"]],[10,1,"CH 014 - TRUJILLO","2026-10-27","Pedido incompleto, los tacos vinieron solos. Las cremas derramadas. Pague por cubiertos y no llegó.",["incompleto","empaque"]],[11,1,"CH 005 - MONITOR","2026-11-04","Pedí cubiertos y no me lo trajeron",["incompleto"]],[10,1,"CH 023 - PLAZA LIMA SUR","2026-10-25","Pedi 16 alistas y me llego 14. Mal servicio",["incompleto","atencion"]],[11,1,"CH 017 - DOS DE MAYO","2026-11-28","Ok el delivery, pero no dieron las dos gaseosas coca cola de la promo.",["incompleto","promo"]],[11,1,"CH 003 - SAN MIGUEL","2026-11-12","No trajeron las bebidas",["incompleto"]],[10,1,"CH 002 - OVALO GUTIERREZ","2026-10-16","No se hizo efectivo el código de descuento que se prometió para evitar el delivery",["promo"]],[11,1,"CH 025 - LA RAMBLA BR","2026-11-20","No se aplicó el descuento de Delivery",["promo"]],[10,1,"CH 017 - DOS DE MAYO","2026-10-31","No me permitió acceder al delivery gratis no podía fregar el código . Mal",["error","promo"]],[10,1,"CH 021 - MALL SUR","2026-10-21","No me han colocado las papas fritas en mi pedido",["incompleto"]],[11,1,"CH 002 - OVALO GUTIERREZ","2026-11-06","No mandaron las gaseosas",["incompleto"]],[10,1,"CH 017 - DOS DE MAYO","2026-10-22","No llegaron las salsas que pedimos, llego incompleto",["tiempo","incompleto"]],[11,1,"CH 003 - SAN MIGUEL","2026-11-16","NO ENTREGARON",["tiempo"]],[11,1,"CH 011 - PIURA","2026-11-19","No entregan el pedido completo y hacen que su cliente pierda tiempo y dinero.",["tiempo"]],[11,1,"CH 029 - EL POLO","2026-11-26","no aceptaron el cupón delivery gratis si consumi 114 soles cuando la publicidad dice mayor a S/60",["promo"]],[11,1,"CH 005 - MONITOR","2026-11-09","MUY LARGO",["tiempo"]],[10,1,"CH 004 - TAIPEI","2026-10-11","Me indicaron que no ppagapri delivery x compra más de 60, sin embargo me han cobrado 6.50",["promo"]],[11,1,"CH 017 - DOS DE MAYO","2026-11-15","Me cobraron delivery y me indicaba que solo faltaba 4 soles completé con un arroz y compraron delive",["promo"]],[11,1,"CH 004 - TAIPEI","2026-11-16","Me cobraron delivery a pesar de que pase el monto que indicaban en la web.",["promo","plataforma"]],[10,1,"CH 009 - CHACARILLA","2026-10-09","Llego todos los productos frios",["calidad"]],[10,1,"CH 017 - DOS DE MAYO","2026-10-06","llegó incompleto",["incompleto"]],[10,1,"CH 005 - MONITOR","2026-10-14","La promoción de descontar el delivery no funciona, esa campaña no es real",["promo"]],[10,1,"CH 013 - SAN BORJA","2026-10-12","La carne está cruda",["calidad"]],[10,1,"CH 025 - LA RAMBLA BR","2026-10-14","Incompleto",["incompleto"]],[11,1,"CH 029 - EL POLO","2026-11-01","Incompleto",["incompleto"]],[10,1,"CH 017 - DOS DE MAYO","2026-10-04","Hoy ha sido un día terrible como miembro de mesa que no planee ser y solo quería mi pedido bien y no",[]],[10,1,"CH 003 - SAN MIGUEL","2026-10-08","Ha pasado más una hora y sigue sin llegar mi comida. Espantoso servicio",["tiempo","atencion"]],[10,1,"CH 011 - PIURA","2026-10-27","Faltaron todas las salsas ninguna me mandaron",["incompleto"]],[11,1,"CH 013 - SAN BORJA","2026-11-25","Equivocación en el pedido",["error"]],[11,1,"CH 003 - SAN MIGUEL","2026-11-21","Entregar mas rápido, ya paso 1hora y no llega mi pedido ,muero de hambre gente",["tiempo"]],[10,1,"CH 017 - DOS DE MAYO","2026-10-19","Empaque vino todo roto, se cayo al piso todo el contenido, al repartidor ni le importo.",["empaque","rider"]],[11,1,"CH 003 - SAN MIGUEL","2026-11-23","El pedido llego frio y tarde. Principalmente no llegó lo que pedí y arruinaron mi cena familiar.",["tiempo","incompleto","calidad"]],[10,1,"CH 009 - CHACARILLA","2026-10-11","El Delivery se demo demasiado Es mejor pedir por Pedidos ya No dicen el tiempo, estimado, de entrega",["tracking"]],[10,1,"CH 002 - OVALO GUTIERREZ","2026-10-01","El delivery demora mucho. Se va para otras direcciones antes que la de uno.",["tiempo","rider"]],[10,1,"CH 009 - CHACARILLA","2026-10-18","Dicen que el delivery es gratis a partir de 60 soles. Mi pedido es de 99 y me están cobrando el dlvr",["promo"]],[11,1,"CH 028 - NAVARRETE","2026-11-29","Demora en la entrega 1 hora de es espera",["tiempo"]],[10,1,"CH 013 - SAN BORJA","2026-10-04","deficiente, ponen promociones de hamburguesas y no se puede escoger que debería contener",["promo","catalogo"]],[11,1,"CH 010 - PARDO","2026-11-18","Decia delivery gratis por mas de 60 soles compre 68 igual me cobraron el delivery publicidad falsa",["promo"]],[10,1,"CH 025 - LA RAMBLA BR","2026-10-06","1 hra tardeEnsalada y gaseosa deteriorada por calor, no pusieron cubierto que pagué. Pesima 1ra vez",["tiempo","incompleto","calidad"]],[11,1,"CH 005 - MONITOR","2026-11-27","1 hora tarde, las salsas ni siquiera llegaron a la mitad, nunca llegaron mis bebidas. TERRIBLE",["tiempo","calidad"]],[11,1,"CH 002 - OVALO GUTIERREZ","2026-11-30","no me dieron papas",["incompleto"]],[11,1,"CH 010 - PARDO","2026-11-28","",[]],[11,1,"CH 011 - PIURA","2026-11-19","",[]],[10,1,"CH 014 - TRUJILLO","2026-10-18","",[]],[10,1,"CH 025 - LA RAMBLA BR","2026-10-13","",[]],[10,2,"CH 017 - DOS DE MAYO","2026-10-02","Se pidió otra gaseosa trajeron INKA ZERO y se pido 2 COCA COLA ZERO, la ensalada era muy chico",["error","calidad"]],[11,2,"CH 025 - LA RAMBLA BR","2026-11-28","se olvidaron de ponerle carne a una hamburguesa que pedimos y los nachos vinieron abiertos",["incompleto","empaque"]],[10,2,"CH 005 - MONITOR","2026-10-29","Pedí 2 inca colas y solo me llegó una.",["incompleto"]],[10,2,"CH 012 - SANTA ANITA","2026-10-07","No me vinieron la entrada de chips, solo la salsa de los chips",["incompleto"]],[10,2,"CH 013 - SAN BORJA","2026-10-16","NO ME APLICARON EL DESCUENTO",["promo"]],[10,2,"CH 002 - OVALO GUTIERREZ","2026-10-08","No corrió el cupo de descuento delivery",["promo"]],[11,2,"CH 017 - DOS DE MAYO","2026-11-22","Faltó 1 Papa, Producto Incompleto!! Exceso de demora para entregar el producto",["tiempo","incompleto"]],[10,2,"CH 009 - CHACARILLA","2026-10-14","El servicio de envío es fatal. He visto al motorizado estar casi 8 minutos sin moverse",["tiempo","rider","atencion"]],[11,2,"CH 005 - MONITOR","2026-11-10","",[]],[11,3,"CH 017 - DOS DE MAYO","2026-11-15","tuve que poner 3 veces el cupon descuento no me aceptaba pese a que mi pedido era mas de 60 soles",["promo"]],[10,3,"CH 017 - DOS DE MAYO","2026-10-07","No me vino las gaseosas",["incompleto"]],[10,3,"CH 029 - EL POLO","2026-10-11","No me llegó la salsa de abocado. Me la enviaran??",["incompleto","soporte"]],[10,3,"CH 010 - PARDO","2026-10-28","NO HICIERO VALER EL CUPON DE DELIVERY GRATIS",["promo"]],[11,3,"CH 002 - OVALO GUTIERREZ","2026-11-12","no es lo que espere, el tocino demasiado cocido, el pollo ni que decir, es muy duro para morderlo.",["error","calidad"]],[10,3,"CH 010 - PARDO","2026-10-14","Me gustaría q tenga acceso a pagos con Plin",["plataforma"]],[11,3,"CH 025 - LA RAMBLA BR","2026-11-22","Dice que mas de 60 soles no cobran delivery y de igual manera me lo han cobrado",["promo"]],[11,3,"CH 017 - DOS DE MAYO","2026-11-16","",[]],[11,4,"CH 009 - CHACARILLA","2026-11-21","Quiero mas descuentos",["promo"]],[10,4,"CH 002 - OVALO GUTIERREZ","2026-10-06","Porfis que haya número de los Courrier",["tracking","rider"]],[10,4,"CH 013 - SAN BORJA","2026-10-14","Me.devia que po compras de 60 soles el delivery salía gratis, aplica el.bono y pedían mas compras..",["promo"]],[11,4,"CH 025 - LA RAMBLA BR","2026-11-09","Aplique el cupón CHFREE para aplicar el descuento en envío, mi monto era superior a 70 soles",["promo"]],[10,4,"CH 009 - CHACARILLA","2026-10-15","",[]],[10,4,"CH 021 - MALL SUR","2026-10-20","",[]],[11,4,"CH 025 - LA RAMBLA BR","2026-11-14","",[]],[10,4,"CH 029 - EL POLO","2026-10-18","",[]],[11,5,"CH 017 - DOS DE MAYO","2026-11-16","Rápido y práctico. Muy feliz siempre por pedir por aquí.",[]],[10,5,"CH 019 - CUZCO","2026-10-30","Por faaa si picante",["catalogo"]],[11,5,"CH 003 - SAN MIGUEL","2026-11-05","Para bonus Dni00000000",["loyalty"]],[11,5,"CH 004 - TAIPEI","2026-11-08","Me encantan las promociones y que hayan dado opciones de escoger salsas, ya no pediré x rappi",["promo","catalogo"]],[10,5,"CH 025 - LA RAMBLA BR","2026-10-23","Mas promos, mas cupones , 3 for me el taco texas debe estar 25.90 igual no aumentar 3 so .",["promo"]],[10,5,"CH 010 - PARDO","2026-10-16","Great food and service!",[]],[11,5,"CH 005 - MONITOR","2026-11-26","Excelente!",[]],[11,5,"CH 005 - MONITOR","2026-11-18","Driver , muy rápido,amable , subanle el sueldo .",["rider","atencion"]],[10,5,"CH 017 - DOS DE MAYO","2026-10-28","Bien en general. El Monto mínimo de compra por delivery deba aparecer al principio",["promo"]],[10,5,"CH 010 - PARDO","2026-10-17","Aplique un cupon pero no tengo el detalle del descuento",["promo"]],[10,5,"CH 002 - OVALO GUTIERREZ","2026-10-16","",[]],[10,5,"CH 002 - OVALO GUTIERREZ","2026-10-19","",[]],[11,5,"CH 002 - OVALO GUTIERREZ","2026-11-06","",[]],[10,5,"CH 003 - SAN MIGUEL","2026-10-15","",[]],[10,5,"CH 003 - SAN MIGUEL","2026-10-29","",[]],[10,5,"CH 004 - TAIPEI","2026-10-08","",[]],[10,5,"CH 005 - MONITOR","2026-10-18","",[]],[10,5,"CH 010 - PARDO","2026-10-12","",[]],[10,5,"CH 012 - SANTA ANITA","2026-10-28","",[]],[10,5,"CH 013 - SAN BORJA","2026-10-13","",[]],[11,5,"CH 013 - SAN BORJA","2026-11-21","",[]],[11,5,"CH 013 - SAN BORJA","2026-11-26","",[]],[11,5,"CH 014 - TRUJILLO","2026-11-09","",[]],[10,5,"CH 017 - DOS DE MAYO","2026-10-12","",[]],[11,5,"CH 017 - DOS DE MAYO","2026-11-02","",[]],[11,5,"CH 017 - DOS DE MAYO","2026-11-13","",[]],[11,5,"CH 017 - DOS DE MAYO","2026-11-21","",[]],[11,5,"CH 018 - REAL PLAZA CHICLAYO","2026-11-01","",[]],[10,5,"CH 023 - PLAZA LIMA SUR","2026-10-09","",[]],[10,5,"CH 023 - PLAZA LIMA SUR","2026-10-17","",[]],[10,5,"CH 023 - PLAZA LIMA SUR","2026-10-30","",[]],[11,5,"CH 023 - PLAZA LIMA SUR","2026-11-22","",[]],[11,5,"CH 023 - PLAZA LIMA SUR","2026-11-24","",[]],[11,5,"CH 023 - PLAZA LIMA SUR","2026-11-30","",[]],[11,5,"CH 025 - LA RAMBLA BR","2026-11-08","",[]],[11,5,"CH 025 - LA RAMBLA BR","2026-11-09","",[]],[11,5,"CH 025 - LA RAMBLA BR","2026-11-14","",[]]],"rules":{"promo":"Comentario (cualquier puntaje) que menciona S/60, delivery gratis, descuento o cupón de delivery, CHFREE, 'faltaba 4 soles' o 'pasé el monto'","amounts":"Montos citados: 'consumí N soles', 'pedido es de N', 'compré N' = exacto; 'superior a N', 'era más de N', 'compra más de N' = mínimo; 'faltaba 4 soles, completé', 'pasé el monto' y 'más de 60 soles no cobran… me lo cobraron' = al menos S/60","missing":"Sobre comentarios 1–3★ con tema incompleto: bebidas (gaseosa, bebida, coca, inca), salsas y cremas, papas y chips, cubiertos, parte del plato (hamburguesa, tacos, alitas, carne)"}};
+const SHORT = {tiempo:"Demora",incompleto:"Incompleto",promo:"Promos y delivery",tracking:"Tracking",plataforma:"App, web, pagos",error:"Pedido errado",calidad:"Calidad",rider:"Repartidor",atencion:"Atención",soporte:"Encuesta como soporte",loyalty:"Rewards",catalogo:"Catálogo",empaque:"Empaque"};
+const PER = {all:"Oct + nov", oct:"Octubre", nov:"Noviembre"};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dec = (x, d) => x.toFixed(d).replace(".", ",");
+const int = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const pct = (x, d=0) => dec(x*100, d) + "%";
+const pp = x => { const v = Math.round(x*1000)/10; return (v>0?"+":v<0?"−":"±") + dec(Math.abs(v),1) + " pp"; };
+const pv = p => p < 0.001 ? "p < 0,001" : "p = " + dec(p, 2);
+const fmtD = d => `${+d.slice(8)}/${+d.slice(5,7)}`;
+const tip = document.getElementById("tip");
+function showTip(e, html){ tip.innerHTML = html; tip.style.opacity = 1; const w = tip.offsetWidth, h = tip.offsetHeight; let x = e.clientX + 14, y = e.clientY + 14; if (x + w > innerWidth - 8) x = e.clientX - w - 14; if (y + h > innerHeight - 8) y = e.clientY - h - 14; tip.style.left = Math.max(8,x) + "px"; tip.style.top = Math.max(8,y) + "px"; }
+function hideTip(){ tip.style.opacity = 0; }
+function keepFocus(fn){ const a = document.activeElement, id = a && a.id; fn(); if (id && document.activeElement !== document.getElementById(id)) { const el = document.getElementById(id); if (el) el.focus(); } }
+
+let per = "all", theme = "incompleto", qf = "neg";
+const rowsP = () => D.rows.filter(r => per === "all" || r[0] === (per === "oct" ? 10 : 11));
+const Pd = () => D.periods[per];
+const A = D.periods.all, O = D.periods.oct.summary, N = D.periods.nov.summary;
+const union = p => { const rs = D.rows.filter(r => (p === "all" || r[0] === (p === "oct" ? 10 : 11)) && r[1] <= 3 && r[4]); const u = rs.filter(r => r[5].includes("incompleto") || r[5].includes("promo")); return {u: u.length, n: rs.length, s: u.length / rs.length}; };
+const U = union("all");
+const th = (p, k) => { const t = D.periods[p].themes, it = t.items.find(x => x.key === k); return {n: it ? it.n : 0, base: t.base, share: it ? it.share : 0}; };
+
+document.getElementById("headline").textContent = `Chili's: ${Math.round(U.s*10)} de cada 10 quejas vienen de dos fallas que no necesitan más cocina ni más riders`;
+document.getElementById("lede").textContent = `Acompañamientos que no llegan y una promo de delivery gratis desde S/60 que no se aplica. ${A.summary.n} encuestas CSAT de octubre y noviembre de 2026; el CSAT (${pct(A.summary.csat)}) no cambió entre meses (${pv(D.p_csat)}), así que leemos los dos juntos.`;
+
+function renderSeg(){
+ const box = document.getElementById("seg");
+ if (!box.children.length) box.innerHTML = Object.keys(PER).map(k => `<button role="radio" id="per-${k}" data-p="${k}">${PER[k]}</button>`).join("");
+ box.querySelectorAll("button").forEach(b => { const on = b.dataset.p === per; b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1; });
+}
+function renderKpis(){
+ const S = Pd().summary, u = union(per);
+ const cmp = per === "all" ? `oct ${pct(O.csat)} → nov ${pct(N.csat)}, sin cambio significativo` : `rango probable ${pct(S.lo)}–${pct(S.hi)}`;
+ document.getElementById("kpis").innerHTML = [
+  `<div class="kpi"><b class="num">${pct(S.csat)}</b><span>CSAT <span class="nw">(4–5★)</span>, ${S.n} respuestas<br>${cmp}</span></div>`,
+  `<div class="kpi"><b class="num hot">${pct(S.ones)}</b><span>pusieron 1★<br>${per === "all" ? `${S.dist[0]} de ${S.n} respuestas` : `${S.dist[0]} de ${S.n}`}</span></div>`,
+  `<div class="kpi"><b class="num">${pct(u.s)}</b><span>de las quejas con comentario son faltantes o promo<br>${u.u} de ${u.n}</span></div>`,
+  `<div class="kpi"><b class="num">${per === "all" ? D.promo.n : per === "oct" ? D.promo.oct : D.promo.nov}</b><span>comentarios sobre la promo de delivery gratis<br>${D.promo.oct} en octubre, ${D.promo.nov} en noviembre</span></div>`
+ ].join("");
+ document.getElementById("dotsTitle").textContent = `${S.n} respuestas · ${PER[per].toLowerCase()}`;
+}
+
+const svg = document.getElementById("dots");
+function drawDots(animate){
+ const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
+ const rs = rowsP();
+ const cols = [1,2,3,4,5].map(s => rs.filter(r => r[1] === s).sort((a,b) => (b[5].includes(theme)) - (a[5].includes(theme)) || (b[4]?1:0) - (a[4]?1:0)));
+ const padB = 46, padT = 26, gw = W / 5, maxN = Math.max(8, ...cols.map(c => c.length));
+ const cw = gw - 14, chh = H - padB - padT; let k = 1, cell = 0;
+ for (let j = 1; j <= 40; j++) { const c = Math.min(cw / j, chh / Math.ceil(maxN / j)); if (c > cell) { cell = c; k = j; } }
+ cell = Math.min(cell, 30); const r = Math.max(2, cell / 2 - 0.8);
+ let out = "";
+ cols.forEach((c, i) => {
+  const x0 = i * gw + (gw - k * cell) / 2 + cell / 2;
+  c.forEach((row, j) => { const on = row[5].includes(theme); out += `<circle data-i="${D.rows.indexOf(row)}" cx="${(x0 + (j % k) * cell).toFixed(1)}" cy="${(H - padB - cell/2 - Math.floor(j / k) * cell).toFixed(1)}" r="${r.toFixed(1)}" fill="${on ? "var(--hot)" : "var(--dot)"}" fill-opacity="${on ? 1 : row[4] ? .78 : .38}" style="animation-delay:${j*8 + i*40}ms"/>`; });
+  const lab = i * gw + gw / 2, n = c.length;
+  out += `<text x="${lab}" y="${H - 24}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${i+1}★</text><text x="${lab}" y="${H - 6}" text-anchor="middle">${n}${W > 420 ? " resp." : ""}</text>`;
+  if (n) out += `<text x="${lab}" y="${Math.max(14, H - padB - Math.ceil(n / k) * cell - 8)}" text-anchor="middle" style="fill:var(--ink)">${pct(n / rs.length)}</text>`;
+ });
+ svg.classList.toggle("anim", !!animate); svg.innerHTML = out;
+}
+function recolor(){ svg.querySelectorAll("circle").forEach(c => { const row = D.rows[+c.dataset.i], on = row[5].includes(theme); c.setAttribute("fill", on ? "var(--hot)" : "var(--dot)"); c.setAttribute("fill-opacity", on ? 1 : row[4] ? .78 : .38); }); }
+svg.addEventListener("mousemove", e => { const c = e.target.closest("circle"); if (!c) return hideTip(); const r = D.rows[+c.dataset.i]; showTip(e, `<b>${"★".repeat(r[1])}${"☆".repeat(5-r[1])} · ${esc(r[2].replace(/^CH \d+ - /,""))} · ${fmtD(r[3])}</b>${r[4] ? esc(r[4]) : "<i>Sin comentario</i>"}`); });
+svg.addEventListener("mouseleave", hideTip);
+let lastW = 0; const roDots = new ResizeObserver(() => { if (svg.clientWidth !== lastW) { lastW = svg.clientWidth; drawDots(false); } }); roDots.observe(svg);
+
+/* price line */
+const psvg = document.getElementById("price");
+const cites = D.promo.cites.filter(c => c.kind);
+function drawPrice(){
+ const W = psvg.clientWidth, H = psvg.clientHeight; if (!W || !H) return;
+ const m = {l:16, r:24, t:30, b:34}, max = 120, x = v => m.l + (W - m.l - m.r) * v / max;
+ const sorted = cites.slice().sort((a,b) => a.value - b.value || (a.kind === "exact") - (b.kind === "exact"));
+ const rowH = Math.min(22, (H - m.t - m.b) / Math.max(1, sorted.length));
+ let g = `<rect x="${x(60)}" y="${m.t - 10}" width="${x(max) - x(60)}" height="${H - m.t - m.b + 10}" fill="var(--soft)" opacity=".6"/>`;
+ g += `<text x="${x(60) + 8}" y="${m.t - 14}" style="fill:var(--ink);font-weight:600">Zona de delivery gratis</text>`;
+ g += `<line x1="${x(60)}" x2="${x(60)}" y1="${m.t - 10}" y2="${H - m.b}" stroke="var(--ink)" stroke-width="2"/>`;
+ g += `<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}" stroke="var(--line)"/>`;
+ g += [0,20,40,60,80,100,120].map(v => (W < 420 && v % 40) ? "" : `<text x="${x(v)}" y="${H - m.b + 18}" text-anchor="middle" ${v === 60 ? 'style="fill:var(--ink);font-weight:600"' : ""}>S/${v}</text>`).join("");
+ sorted.forEach((c, i) => {
+  const cy = m.t + rowH * (i + .5), cx = x(c.value), d = i * 70;
+  if (c.kind === "exact") g += `<g class="pd" style="animation-delay:${d}ms" data-c="${D.promo.cites.indexOf(c)}"><circle cx="${cx}" cy="${cy}" r="7" fill="var(--hot)"/><text x="${cx + 12}" y="${cy + 4}" style="fill:var(--ink)">S/${c.value}</text></g>`;
+  else g += `<g class="pd" style="animation-delay:${d}ms" data-c="${D.promo.cites.indexOf(c)}"><line x1="${cx}" x2="${Math.min(cx + 46, x(max))}" y1="${cy}" y2="${cy}" stroke="var(--hot)" stroke-width="2"/><path d="M${Math.min(cx + 46, x(max)) - 6} ${cy - 4}L${Math.min(cx + 46, x(max))} ${cy}L${Math.min(cx + 46, x(max)) - 6} ${cy + 4}" fill="none" stroke="var(--hot)" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="6" fill="var(--panel)" stroke="var(--hot)" stroke-width="2"/><text x="${Math.min(cx + 54, x(max) - 4)}" y="${cy + 4}" ${cx + 54 > x(max) - 60 ? 'text-anchor="end"' : ""}>más de S/${c.value}</text></g>`;
+ });
+ psvg.innerHTML = g;
+}
+psvg.addEventListener("mousemove", e => { const gEl = e.target.closest("[data-c]"); if (!gEl) return hideTip(); const c = D.promo.cites[+gEl.dataset.c]; showTip(e, `<b>${c.score}★ · ${c.month === 10 ? "octubre" : "noviembre"}</b>${esc(c.text)}`); });
+psvg.addEventListener("mouseleave", hideTip);
+const roPrice = new ResizeObserver(() => drawPrice()); roPrice.observe(psvg);
+{
+ const P = D.promo, ex = cites.filter(c => c.kind === "exact").length;
+ document.getElementById("promoNote").textContent = `De los ${P.n} comentarios sobre la promo, ${cites.length} dicen cuánto compraron: ${ex} con el monto exacto y ${cites.length - ex} con “más de…”. Todos quedan sobre el umbral. Pasa el cursor para leerlos.`;
+ document.getElementById("promoText").innerHTML = `<b>${P.by_score[0]} de ${P.n}</b> pusieron 1★, y la falla se repite igual en octubre (${P.oct}) y noviembre (${P.nov}): no se corrigió entre meses. Lo dicen con dureza (“publicidad falsa”, “es una estafa”), y también aparece en comentarios de 4★. El cobro citado es S/${dec(P.fee,2)} por pedido.`;
+ const M = D.missing, mx = Math.max(...M.items.map(i => i.n));
+ document.getElementById("missNote").textContent = `Qué falta, según los ${M.base} comentarios de pedidos incompletos (octubre y noviembre). Un comentario puede nombrar más de una cosa; ${M.unspecified} no dicen qué faltó.`;
+ document.getElementById("missing").innerHTML = M.items.map(i => `<div class="row"><span>${esc(i.label)}</span><span class="track"><span class="bar ${i.label === "Parte del plato" ? "" : "hotbar"}" style="width:${(i.n/mx*100).toFixed(1)}%"></span></span><span class="v">${i.n}</span></div>`).join("");
+ const acc = M.items.filter(i => i.label !== "Parte del plato").reduce((a,i) => a + i.n, 0), plate = M.items.find(i => i.label === "Parte del plato").n;
+ document.getElementById("missText").innerHTML = `Bebidas, salsas, papas y cubiertos suman <b>${acc} menciones</b>; parte del plato, <b>${plate}</b>. Son ítems que se agregan al final, al cerrar la bolsa: se resuelve con un checklist, no con más cocina. Incompleto es el tema #1 de la marca: <b>${pct(th("all","incompleto").share)}</b> de las quejas con comentario.`;
+}
+
+function renderThemes(){
+ const T = Pd().themes, items = T.items;
+ if (!items.find(t => t.key === theme)) theme = items[0].key;
+ const max = Math.max(.4, ...items.map(t => t.share));
+ document.getElementById("whyNote").textContent = `Porcentaje de los ${T.base} comentarios de clientes insatisfechos (1–3★) que menciona cada tema · ${PER[per].toLowerCase()}. Toca un tema para resaltarlo en los puntos y filtrar las citas.`;
+ keepFocus(() => { document.getElementById("themes").innerHTML = items.map(t => `<button class="th" id="th-${t.key}" data-t="${t.key}" aria-pressed="${t.key===theme}" title="${esc(D.themes[t.key])}"><span>${esc(SHORT[t.key])}</span><span class="track" aria-hidden="true"><span class="bar" style="width:${(t.share/max*100).toFixed(1)}%"></span></span><span class="v">${T.base < 10 ? t.n : pct(t.share)}</span></button>`).join(""); });
+ document.getElementById("legHot").textContent = "Menciona " + SHORT[theme].toLowerCase();
+}
+function renderQuotes(){
+ const chips = [["neg","Insatisfechos"],["pos","Satisfechos"],["theme","Tema: " + SHORT[theme].toLowerCase()]];
+ keepFocus(() => { document.getElementById("qchips").innerHTML = chips.map(([k,l]) => `<button class="chip" id="chip-${k}" data-q="${k}" aria-pressed="${qf===k}">${esc(l)}</button>`).join(""); });
+ const list = rowsP().filter(r => r[4]).filter(r => qf === "neg" ? r[1] <= 3 : qf === "pos" ? r[1] >= 4 : r[5].includes(theme)).sort((a,b) => a[1]-b[1] || b[4].length - a[4].length);
+ document.getElementById("qcount").textContent = list.length === 1 ? "1 cita" : list.length + " citas" + (list.length > 6 ? ", desliza para ver todas" : "");
+ const box = document.getElementById("quotes");
+ box.innerHTML = list.length ? list.map(r => `<div class="q ${r[1]<=3?"neg":""}">${esc(r[4])}<small>${r[1]}★ · ${esc(r[2])} · ${fmtD(r[3])}</small></div>`).join("") : `<p class="note">Sin comentarios en este filtro.</p>`;
+ box.scrollTop = 0; fade();
+}
+function fade(){ const q = document.getElementById("quotes"); document.getElementById("qwrap").classList.toggle("more", q.scrollHeight - q.scrollTop - q.clientHeight > 8); }
+document.getElementById("quotes").addEventListener("scroll", fade, {passive:true});
+
+/* stores */
+{
+ const st = D.stores.filter(s => s.n >= 5).sort((a,b) => a.csat - b.csat), rest = D.stores.filter(s => s.n < 5);
+ const avg = A.summary.csat, overlap = st.filter(s => s.lo <= avg && s.hi >= avg).length;
+ document.getElementById("storeNote").textContent = `Tiendas con 5 o más respuestas en octubre y noviembre. La línea punteada es el CSAT de la marca (${pct(avg)}); ${overlap} de ${st.length} rangos la cruzan, así que ninguna es claramente peor o mejor. Las ${rest.length} restantes tienen menos de 5 respuestas (${rest.filter(s => s.region === "Provincia").length} de ellas en provincia).`;
+ document.getElementById("forest").innerHTML = `<div class="fr note" aria-hidden="true"><span>Tienda</span><span style="display:flex;justify-content:space-between"><span>0%</span><span>50%</span><span>100%</span></span><span class="r">CSAT</span><span class="r hide">n</span></div>` + st.map(s => `<div class="fr"><span>${esc(s.store.replace(/^CH \d+ - /,""))}</span><span class="ax"><span class="ref" style="left:${avg*100}%"></span><span class="ci" style="left:${s.lo*100}%;width:${(s.hi-s.lo)*100}%"></span><span class="pt" style="left:${s.csat*100}%"></span></span><span class="r num">${pct(s.csat)}</span><span class="r num note hide">${s.n}</span></div>`).join("");
+}
+const tsvg = document.getElementById("trend");
+function drawTrend(){
+ const W = tsvg.clientWidth, H = tsvg.clientHeight; if (!W || !H) return;
+ const ser = D.weeks, m = {l:46, r:12, t:16, b:26}, iw = W - m.l - m.r, ih = H - m.t - m.b, nW = ser.length;
+ const x = i => m.l + (i + .5) * iw / nW, y = v => m.t + ih * (1 - v), maxN = Math.max(...ser.map(s => s.n)), ns = ser.findIndex(w => w.start === "2026-11-01");
+ let g = `<rect x="${m.l + ns*iw/nW}" y="${m.t}" width="${(nW-ns)*iw/nW}" height="${ih}" fill="var(--soft)" opacity=".55"/><text x="${m.l + ns*iw/nW + 6}" y="${m.t+13}">noviembre</text>`;
+ g += [0,.5,1].map(v => `<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${v*100}%</text>`).join("");
+ const pts = ser.map((s,i) => s.csat == null ? null : [x(i), y(s.csat), s]).filter(Boolean), full = pts.filter(p => !p[2].partial);
+ g += `<path d="${full.map((p,i) => (i?"L":"M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("")}" fill="none" stroke="var(--dot)" stroke-width="2"/>`;
+ g += pts.map(p => { const rr = (2.5 + 5*Math.sqrt(p[2].n/maxN)).toFixed(1), t = `<title>${pct(p[2].csat)} · ${p[2].n} resp.${p[2].partial ? " (semana parcial)" : ""}</title>`; return p[2].partial ? `<circle cx="${p[0]}" cy="${p[1]}" r="${rr}" fill="var(--panel)" stroke="var(--hot)" stroke-width="1.5">${t}</circle>` : `<circle cx="${p[0]}" cy="${p[1]}" r="${rr}" fill="var(--hot)" fill-opacity=".85">${t}</circle>`; }).join("");
+ g += ser.map((w,i) => (W < 520 && i % 2) ? "" : `<text x="${x(i)}" y="${H-6}" text-anchor="middle">${fmtD(w.start)}</text>`).join("");
+ tsvg.innerHTML = g;
+ const nn = ser.filter(s => !s.partial).map(s => s.n);
+ document.getElementById("trendNote").textContent = `Con ${Math.min(...nn)} a ${Math.max(...nn)} respuestas por semana, los saltos semanales son ruido: no hay tendencia que leer.`;
+}
+const roTrend = new ResizeObserver(() => drawTrend()); roTrend.observe(tsvg);
+
+/* plan */
+const twoP = (p1, p2) => Math.ceil(7.84 * (p1*(1-p1) + p2*(1-p2)) / (p1-p2)**2);
+const meanN = (cv, rel) => Math.ceil(15.68 * cv*cv / (rel*rel));
+const PLAN = [
+ {t:"Corregir el cupón de delivery gratis", w:"Semanas 1–2", h:"Que todo pedido de S/60 o más quede sin cobro de envío, con o sin código, y que el umbral se vea desde el inicio del pedido.", m:"% de pedidos ≥ S/60 que pagaron envío (meta: 0%)", g:"Comentarios sobre la promo, reclamos", d:"Corrección + comparación antes/después; no es un A/B", n:"No aplica: se verifica en el 100% de los pedidos"},
+ {t:"Barra “te faltan S/X para delivery gratis”", w:"Semanas 3–6", h:"Ver cuánto falta empuja el ticket por encima del umbral sin descuento extra.", m:"Ticket promedio y % de pedidos ≥ S/60", g:"Margen por pedido, CSAT", d:"A/B por usuario en el checkout", n:`≈ ${int(meanN(.6,.03))} checkouts por grupo para +3% de ticket (CV supuesto 0,6)`},
+ {t:"Checklist de acompañamientos al cerrar la bolsa", w:"Semanas 3–10", h:"Confirmar bebidas, salsas, papas y cubiertos antes de entregar al rider reduce los faltantes a la mitad.", m:"Reembolsos por ítem faltante cada 100 pedidos", g:"Tiempo de despacho", d:"Stepped-wedge: 3 olas de 6 tiendas", n:`≈ ${int(twoP(.03,.015))} pedidos por grupo para pasar de 3% a 1,5% (base supuesta), × efecto de diseño`}
+];
+document.getElementById("planCards").innerHTML = PLAN.map((p,i) => `<div class="card" style="background:var(--bg)"><span class="k">${i+1}</span><h3>${esc(p.t)}</h3><p class="note" style="margin:0">${esc(p.w)}</p><p style="margin-top:10px;font-size:15px">${esc(p.h)}</p><dl><dt>Métrica</dt><dd>${esc(p.m)}</dd><dt>Guardrail</dt><dd>${esc(p.g)}</dd><dt>Diseño</dt><dd>${esc(p.d)}</dd><dt>Tamaño</dt><dd>${esc(p.n)}</dd></dl></div>`).join("");
+const G = [["1. Corregir cupón", [1,2], []], ["   Medir antes/después", [3,4], []], ["2. A/B barra de umbral", [3,4,5,6], []], ["3. Checklist · línea base", [], [3,4]], ["   Ola 1 (6 tiendas)", [5,6,7,8,9,10], []], ["   Ola 2 (6 tiendas)", [7,8,9,10], []], ["   Ola 3 (6 tiendas)", [9,10], []]];
+document.getElementById("gantt").innerHTML = `<span></span>` + Array.from({length:10}, (_,i) => `<span class="h">S${i+1}</span>`).join("") + G.map(([l,on,pre]) => `<span class="lbl">${esc(l.trim())}</span>` + Array.from({length:10}, (_,i) => `<span class="g ${on.includes(i+1) ? "on" : pre.includes(i+1) ? "pre" : ""}"></span>`).join("")).join("");
+
+/* raul */
+document.getElementById("raulLede").textContent = `Con ${N.n} respuestas al mes, el CSAT de Chili's no puede decidir un experimento. Cada paso del plan se mide con datos de pedidos, que existen para el 100% de las órdenes; el CSAT acompaña como alarma.`;
+const mx = .45;
+document.getElementById("mde").innerHTML = D.mde.map(m => `<div class="mr"><span>${esc(m.label)}</span><span class="t"><i style="width:0" data-w="${Math.min(100, m.mde/mx*100).toFixed(1)}"></i><s style="left:${(.10/mx*100).toFixed(1)}%"></s></span><span class="r num">${Math.round(m.mde*100)} pp</span></div>`).join("");
+setTimeout(() => document.querySelectorAll("#mde i").forEach(i => i.style.width = i.dataset.w + "%"), 150);
+{
+ const st = D.stores.slice().sort((a,b) => b.n - a.n || a.store.localeCompare(b.store));
+ const wave = st.map((s,i) => ({s, w: i % 3}));
+ const heads = ["Base (S3–4)","Ola 1 (S5–6)","Ola 2 (S7–8)","Ola 3 (S9–10)"];
+ document.getElementById("sw").innerHTML = `<span></span>` + heads.map(h => `<span class="h">${h}</span>`).join("") + wave.map(({s,w}) => `<span class="wl">${esc(s.store.replace(/^CH \d+ - /,""))}</span>` + [0,1,2,3].map(p => `<span class="cell ${p > w ? "on" : ""}" title="${p > w ? "Con checklist" : "Control"}"></span>`).join("")).join("");
+}
+const REQ = [["¿Se cobró envío? y monto del pedido","Detectar cada pedido ≥ S/60 que pagó envío","1"],["Código de cupón ingresado y resultado (aplicado o rechazado, con motivo)","Saber dónde falla la lógica del cupón","1"],["Variante de la barra asignada al usuario","Leer el A/B y chequear SRM","2"],["Ticket del cliente en los 60 días previos","CUPED para acortar el A/B","2"],["Reembolsos o reclamos por ítem faltante, con el ítem","Métrica principal del checklist","3"],["Tienda, fecha y hora de despacho","Asignar olas y modelar el efecto de la tienda","3"],["order_id en cada respuesta CSAT","Unir encuesta y pedido para usar el CSAT como guardrail","Todos"]];
+document.getElementById("dataReq").innerHTML = REQ.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="n">${esc(r[2])}</td></tr>`).join("");
+
+document.getElementById("method").textContent = `Fuente: carpeta de Google Drive “Noviembre/Chilis” (5 exportaciones CSAT, una por puntaje). Las exportaciones traen respuestas desde el 1 de octubre; este reporte usa octubre y noviembre de 2026 (${A.summary.n} respuestas) y excluye 2 respuestas de diciembre. CSAT = % de respuestas 4–5★ sobre quienes respondieron, no sobre todos los pedidos. Rangos con intervalo de Wilson al 95%; comparaciones con prueba z de dos proporciones. Los temas se codificaron con reglas de palabras clave y revisión manual. Los tamaños de muestra usan supuestos declarados y deben recalcularse con datos reales. Se ocultó un DNI que aparecía en un comentario.`;
+document.getElementById("rules").innerHTML = Object.values(D.rules).map(v => `<li>${esc(v)}</li>`).join("");
+
+function setPer(p, animate, focus){
+ per = p; const T = Pd().themes; if (!T.items.find(t => t.key === theme)) theme = T.items[0].key;
+ renderSeg(); renderKpis(); renderThemes(); drawDots(animate); renderQuotes();
+ if (focus) document.getElementById("per-" + p).focus();
+}
+const seg = document.getElementById("seg");
+seg.addEventListener("click", e => { const b = e.target.closest("button"); if (b && b.dataset.p !== per) setPer(b.dataset.p, true, true); });
+seg.addEventListener("keydown", e => { const ks = Object.keys(PER); if (!["ArrowRight","ArrowLeft"].includes(e.key)) return; e.preventDefault(); const i = ks.indexOf(per); setPer(ks[(i + (e.key === "ArrowRight" ? 1 : ks.length - 1)) % ks.length], true, true); });
+document.getElementById("themes").addEventListener("click", e => { const t = e.target.closest(".th"); if (!t) return; theme = t.dataset.t; qf = "theme"; renderThemes(); recolor(); renderQuotes(); });
+document.getElementById("qchips").addEventListener("click", e => { const c = e.target.closest(".chip"); if (!c) return; qf = c.dataset.q; renderQuotes(); });
+setPer("all", true, false);
+}
+</script>
+</body>
+</html>

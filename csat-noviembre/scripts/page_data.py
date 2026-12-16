@@ -17,7 +17,7 @@ RULES = {
  "sb_venti_nov": ("Starbucks nov, pagó venti y recibió grande", lambda r: r["month"] == 11 and r["brand"] == "SB", r"venti"),
  "sb_route":     ("Starbucks oct–nov, tienda lejana o rider con varias marcas", lambda r: r["brand"] == "SB" and r["month"] in (10, 11), r"esta a 5 minutos|tienda mas lejana|olivar|3 marcas|3 tiendas en plaza norte"),
  "sb_loyalty":   ("Starbucks oct–nov, estrellas/rewards/beneficios/descuento lunes", lambda r: r["brand"] == "SB" and r["month"] in (10, 11), r"estrellas|reward|beneficio|lunes|starbucks card"),
- "ch_freedel":   ("Chili's oct–nov, delivery gratis desde S/60 o cupón de envío", lambda r: r["brand"] == "CH" and r["month"] in (10, 11), r"60|delivery gratis|descuento de delivery|descuento delivery|chfree|evitar el delivery|descontar el delivery|cupo de descuento|cupon de delivery|faltaba 4"),
+ "ch_freedel":   ("Chili's oct–nov, delivery gratis desde S/60 o cupón de envío", lambda r: r["brand"] == "CH" and r["month"] in (10, 11), r"60|delivery gratis|descuento de delivery|descuento delivery|chfree|evitar el delivery|descontar el delivery|cupo de descuento|cupon de delivery|faltaba 4|pase el monto"),
  "mt_welcome":   ("Madam Tusan oct–nov, cupón de registro o primera compra", lambda r: r["brand"] == "MT" and r["month"] in (10, 11), r"cupon|20%|inscrib|registr|primera"),
  "soporte":      ("Oct–nov, encuesta usada para pedir soporte", lambda r: r["month"] in (10, 11), None),
  "soporte_nov":  ("Nov, encuesta usada para pedir soporte (cualquier puntaje)", lambda r: r["month"] == 11, None),
