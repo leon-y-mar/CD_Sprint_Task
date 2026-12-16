@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Experiencia de compra web</title>
+<meta name="claude:search" content="Benchmark de experiencia de compra web para un restaurante cuyo crecimiento se centra en el salón presencial. Prioriza indicadores, compara buenas prácticas de adquisición, conversión y recompra de marcas como Starbucks, Chipotle, Panera, Shake Shack y Yelp, y propone jugadas para la temporada alta con fila. Incluye mockups animados de apps, una calculadora de demanda perdida y fuentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141110);--ink:light-dark(#1a1412,#f5efe9);--mute:light-dark(#6b5f58,#b3a59b);
+--red:#d8341f;--redk:light-dark(#b52714,#ff6a52);--yel:#ffcf3f;--char:#1d1715;--line:light-dark(#e9e1db,#2e2724);--card:light-dark(#f6f1ed,#1e1917)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:112%;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.4vw,56px);font-weight:850}
+h2{font-size:clamp(28px,3.8vw,44px);font-weight:820}
+h3{font-size:19px;font-weight:750;line-height:1.2}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.small{font-size:13.5px;color:var(--mute)}
+.lead{font-size:clamp(17px,1.6vw,20px)}
+nav{position:sticky;top:0;z-index:5;background:var(--char);color:#fff;padding:0 max(5vw,16px)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto}
+nav a{flex:none;text-decoration:none;padding:13px 12px;font-size:14px;font-weight:600;opacity:.8}
+nav a:hover,nav a:focus-visible{opacity:1;color:var(--yel)}
+.scroll{overflow-x:auto;scrollbar-width:none}
+@media(max-width:900px){nav{position:static}}
+
+/* hero */
+.hero{background:var(--red);color:#fff;padding-bottom:0;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero p{color:#ffe9e4}
+.hero .tag{display:inline-block;background:var(--yel);color:var(--char);font-weight:700;font-size:14px;padding:4px 10px;border-radius:99px;margin-bottom:18px}
+.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin:26px 0 clamp(28px,4vw,56px);background:#ffffff33;border-radius:14px;overflow:hidden}
+.verdict div{background:#b9261280;padding:14px 16px}
+.verdict b{display:block;font-size:clamp(20px,2.2vw,26px);font-stretch:112%;line-height:1.1;color:var(--yel)}
+.verdict span{font-size:14px;color:#ffe9e4}
+.stage{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:520px}
+.street{position:absolute;inset:auto -10vw 0 -10vw;height:110px;background:#a5200f}
+.queue{position:absolute;left:-4%;bottom:40px;width:62%;height:140px}
+@media(max-width:820px){.hero .in{grid-template-columns:1fr}.stage{min-height:500px}.verdict{grid-template-columns:1fr}}
+
+/* phone */
+.phone{position:relative;width:min(280px,78vw);aspect-ratio:9/18.5;background:#0d0b0a;border-radius:44px;padding:10px;box-shadow:0 30px 60px -20px #0008,inset 0 0 0 2px #3a3330;z-index:2}
+.phone.sm{width:min(236px,72vw);border-radius:38px;padding:9px}
+.scr{position:relative;height:100%;border-radius:34px;overflow:hidden;background:#fff;color:#1a1412;font-size:13.5px;display:flex;flex-direction:column}
+.phone.sm .scr{border-radius:30px}
+.notch{position:absolute;top:8px;left:50%;translate:-50% 0;width:78px;height:22px;background:#0d0b0a;border-radius:20px;z-index:3}
+.sb{display:flex;justify-content:space-between;padding:10px 22px 0;font-size:12px;font-weight:700}
+.sc{padding:14px 16px;flex:1;display:flex;flex-direction:column;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:4px 10px;font-weight:700;font-size:12.5px}
+.btn{border-radius:14px;padding:11px 12px;text-align:center;font-weight:750;font-size:13.5px}
+.btn.r{background:var(--red);color:#fff}.btn.o{border:1.5px solid #1a141233}
+.ring{width:132px;height:132px;margin:4px auto 0;position:relative}
+.ring svg{width:100%;height:100%;rotate:-90deg}
+.ring .n{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .n b{font-size:44px;font-stretch:115%;line-height:1}
+.qready .ring circle.f{stroke:#1f9d55}
+.qmsg{text-align:center;font-weight:750;font-size:16px;min-height:44px}
+
+/* sections */
+.kpi{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:900px){.kpi{grid-template-columns:1fr}}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 44px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .nm{font-weight:700;line-height:1.25}
+.row .nm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.bars{display:grid;gap:4px}
+.bar{height:9px;border-radius:9px;background:var(--line);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--ink);width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.bar.a i{background:var(--red)}.bar.b i{background:var(--yel)}
+.row .sc2{font-size:24px;font-weight:850;font-stretch:112%;text-align:right}
+.row.top .sc2{color:var(--redk)}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) 44px}.row .bars{grid-column:1/-1;grid-row:2}}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px;color:var(--mute);margin:10px 0 4px}
+.key span::before{content:"";display:inline-block;width:14px;height:8px;border-radius:4px;margin-right:6px;background:var(--ink)}
+.key span.a::before{background:var(--red)}.key span.b::before{background:var(--yel)}
+.chain{background:var(--char);color:#fff;border-radius:20px;padding:22px}
+.chain h3{color:var(--yel)}
+.chain ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:c}
+.chain li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
+.chain li::before{counter-increment:c;content:counter(c);width:28px;height:28px;border-radius:50%;background:var(--red);display:grid;place-content:center;font-weight:800;font-size:14px}
+.chain li b{color:#fff}
+.chain li span{color:#d9cfc9}
+
+.dark{background:var(--char);color:#f5efe9}
+.dark p{color:#d9cfc9}
+.dark .small{color:#b3a59b}
+.dilema{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#ffffff22;border-radius:18px;overflow:hidden;margin:22px 0 34px}
+.dilema div{background:var(--char);padding:20px}
+.dilema b{font-size:20px;font-stretch:112%;display:block;margin-bottom:6px}
+.dilema .p b{color:var(--yel)}.dilema .n b{color:#ff8a76}
+@media(max-width:700px){.dilema{grid-template-columns:1fr}}
+
+.plays{display:grid;gap:16px}
+.play{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(18px,3vw,44px);align-items:center;background:#ffffff0d;border-radius:24px;padding:clamp(18px,3vw,34px)}
+.play:nth-child(even){grid-template-columns:auto minmax(0,1fr)}
+.play:nth-child(even) .ph{order:-1}
+@media(max-width:760px){.play,.play:nth-child(even){grid-template-columns:1fr}.play .ph{order:2!important;justify-self:center}}
+.play h3{font-size:clamp(22px,2.4vw,28px);color:#fff}
+.play .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}
+.play .why div{border-top:2px solid #ffffff2a;padding-top:8px;font-size:14px;color:#d9cfc9}
+.play .why b{display:block;color:var(--yel);font-size:13.5px;margin-bottom:2px}
+.refs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.refs a{font-size:13px;text-decoration:none;border:1px solid #ffffff38;border-radius:99px;padding:5px 10px;color:#f5efe9}
+.refs a:hover,.refs a:focus-visible{background:#fff;color:var(--char)}
+
+/* funnel table */
+.tbl{border-collapse:collapse;width:100%;font-size:15px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:14px 12px;border-bottom:1px solid var(--line)}
+.tbl th{font-size:13.5px;color:var(--mute);font-weight:600}
+.tbl td:first-child{font-weight:800;font-stretch:112%;font-size:18px;width:140px}
+.tbl td a{font-weight:600}
+.stage-tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--yel);color:var(--char);margin-bottom:6px}
+
+/* calc */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:800px){.calc{grid-template-columns:1fr}}
+.field{display:grid;gap:4px;margin-bottom:14px}
+.field label{font-weight:650;font-size:15px;display:flex;justify-content:space-between}
+.field output{font-weight:800;color:var(--redk)}
+input[type=range]{width:100%;accent-color:var(--red);height:44px}
+.out{background:var(--yel);color:var(--char);border-radius:24px;padding:clamp(20px,3vw,34px)}
+.out .big{font-size:clamp(40px,6vw,68px);font-weight:900;font-stretch:115%;line-height:1}
+.out p{color:#3b2f2a;margin:8px 0 0}
+.split{display:flex;height:16px;border-radius:9px;overflow:hidden;margin:16px 0 6px;background:#00000014}
+.split i{display:block;height:100%;transition:width .5s}
+.split i:nth-child(1){background:var(--red)}.split i:nth-child(2){background:var(--char)}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:820px){.road{grid-template-columns:1fr}}
+.road>div{border-radius:20px;padding:22px;background:var(--card)}
+.road>div:first-child{background:var(--red);color:#fff}
+.road>div:first-child .small{color:#ffe1da}
+.road h3{font-size:24px}
+.road ul{margin:0;padding-left:18px;display:grid;gap:8px;font-size:15px}
+.road .m{font-size:13.5px;margin-top:12px;padding-top:10px;border-top:1px solid #0000001a}
+.road>div:first-child .m{border-color:#ffffff44}
+
+.src{columns:2 320px;column-gap:40px;font-size:14.5px;padding-left:18px}
+.src li{margin-bottom:8px;break-inside:avoid}
+
+/* mini UI internals */
+.menu-i{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #eee}
+.menu-i .th{width:38px;height:38px;border-radius:10px}
+.menu-i .add{width:28px;height:28px;border-radius:50%;background:#f1ece8;display:grid;place-content:center;font-weight:800;transition:.25s}
+.menu-i.on .add{background:var(--red);color:#fff;scale:1.15}
+.cart{margin-top:auto;background:var(--char);color:#fff;border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;font-weight:700;transition:.3s}
+.cart.bump{scale:1.04}
+.up{background:#fff4cf;border-radius:12px;padding:8px 10px;font-size:12.5px;opacity:0;translate:0 8px;transition:.4s}
+.up.on{opacity:1;translate:0 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);position:relative;margin:6px 0 2px}
+.steps::before{content:"";position:absolute;top:9px;left:16%;right:16%;height:3px;background:#eee}
+.steps .fill{position:absolute;top:9px;left:16%;height:3px;background:var(--red);width:0;animation:fill 6s infinite}
+.steps span{position:relative;text-align:center;font-size:11.5px;font-weight:650;color:#555}
+.steps span::before{content:"";display:block;width:20px;height:20px;border-radius:50%;margin:0 auto 4px;background:#eee;border:3px solid #fff;animation:dot 6s infinite}
+.steps span:nth-child(3)::before{animation-delay:1.9s}.steps span:nth-child(4)::before{animation-delay:3.8s}
+@keyframes fill{0%{width:0}30%{width:34%}60%,100%{width:68%}}
+@keyframes dot{0%{background:#eee}8%,100%{background:var(--red)}}
+.shelf{flex:1;border-radius:16px;background:#f6f1ed;display:grid;place-content:center;position:relative;overflow:hidden}
+.shelf .bag{width:56px;height:64px;background:var(--red);border-radius:6px 6px 10px 10px;position:relative;animation:drop 6s infinite;margin:0 auto}
+.shelf .bag::before{content:"";position:absolute;top:-14px;left:14px;width:28px;height:20px;border:4px solid var(--red);border-bottom:0;border-radius:14px 14px 0 0}
+.shelf .bag::after{content:"#214";position:absolute;inset:auto 0 12px;text-align:center;color:#fff;font-weight:800;font-size:12px}
+.shelf .plank{width:150px;height:8px;background:#c9b8aa;border-radius:4px;margin-top:2px}
+@keyframes drop{0%,58%{translate:0 -160px;opacity:0}70%{translate:0 0;opacity:1}76%{translate:0 -6px}82%,100%{translate:0 0}}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.stamps i{aspect-ratio:1;border-radius:50%;border:2px dashed #d8c9bf;display:grid;place-content:center;font-style:normal;font-weight:800;font-size:12px;color:#b9a99d}
+.stamps i.on{border:0;background:var(--red);color:#fff;animation:pop .45s}
+.stamps i.gift.on{background:var(--yel);color:var(--char)}
+@keyframes pop{0%{scale:.4}70%{scale:1.15}100%{scale:1}}
+.hours{display:flex;align-items:flex-end;gap:4px;height:110px;padding-top:6px}
+.hours i{flex:1;background:#e7ddd6;border-radius:4px 4px 0 0;height:0;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.hours i.now{background:var(--red)}
+.hours i.pick{background:#1f9d55}
+.hl{display:flex;justify-content:space-between;font-size:10.5px;color:#777}
+.live{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block;animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.25}}
+
+/* queue figures */
+.fig{animation:step 4s ease-in-out infinite}
+@keyframes step{0%,100%{translate:0 0}50%{translate:0 -3px}}
+.walk{animation:walk 8s linear infinite}
+@keyframes walk{0%,30%{translate:0 0;opacity:1}70%{translate:-60px 0;opacity:.15}100%{translate:-60px 0;opacity:0}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-size:13px;font-weight:600;color:var(--mute)}.stack td:empty{display:none}.tbl td:first-child{width:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav><div class="scroll">
+<a href="#kpi">Indicador norte</a><a href="#temporada">Dilema de temporada</a><a href="#embudo">Embudo</a><a href="#calculo">Demanda perdida</a><a href="#ruta">Ruta</a><a href="#fuentes">Fuentes</a>
+</div></nav>
+
+<header class="band hero">
+<div class="in">
+<div>
+<span class="tag">Benchmark · Experiencia de compra web</span>
+<h1>Convierte la fila en un canal: el e-commerce trabaja para el salón</h1>
+<p class="lead">Si el crecimiento está en el salón, el canal digital no debe vender "fuera" del salón: debe identificar, ordenar y traer de vuelta a quien está o quiere estar ahí. El indicador que más fácil se mueve es la <b>venta identificada</b>; la temporada alta es la mejor ocasión para moverlo.</p>
+<div class="verdict">
+<div><b>Venta identificada</b><span>Indicador norte. Cada jugada digital pide un dato del cliente.</span></div>
+<div><b>Fila digital</b><span>Jugada principal de temporada. Retiene a quien hoy no se acerca.</span></div>
+<div><b>Premio solo en salón</b><span>Mecánica de recompra. Devuelve al cliente en horas valle.</span></div>
+</div>
+</div>
+<div class="stage">
+<div class="street"></div>
+<svg class="queue" viewBox="0 0 300 140" aria-hidden="true" id="q"></svg>
+<div class="phone" id="heroPhone" role="img" aria-label="Mockup animado: fila digital que avanza de la posición 7 a la 1 hasta mostrar mesa lista">
+<div class="scr">
+<div class="notch"></div>
+<div class="sb"><span>7:42</span><span>●●● 5G</span></div>
+<div class="sc">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px">Fila del salón</b><span class="pill" style="background:#ffe6e1;color:#b52714"><span class="live"></span> En vivo</span></div>
+<div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#f1ece8" stroke-width="12"/><circle class="f" id="ringF" cx="60" cy="60" r="52" fill="none" stroke="#d8341f" stroke-width="12" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327" style="transition:stroke-dashoffset .8s"/></svg><div class="n"><span style="font-size:12px;color:#777">tu lugar</span><b id="qPos">7</b></div></div>
+<div class="qmsg" id="qMsg">Faltan ~35 min · 4 personas</div>
+<div class="btn r">Pre-ordenar mientras espero</div>
+<div class="btn o">Llego en 15 min, avísame</div>
+<div class="small" style="text-align:center;font-size:11.5px;color:#888">Te enviamos WhatsApp cuando falten 2 mesas</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+
+<section class="band" id="kpi">
+<div class="in">
+<h2>Empieza por la venta identificada: es la puerta a los otros cinco</h2>
+<p class="lead">Evalué cada indicador que planteaste con tres criterios derivados de tu objetivo: qué tan fácil lo mueve el canal digital, qué tanto empuja al salón y qué tan rápido se ve el impacto. Puntaje de 0 a 5 por criterio; es mi criterio, a validar con la data real de la marca.</p>
+<div class="kpi">
+<div>
+<div class="key"><span class="a">Facilidad digital</span><span class="b">Alineación con el salón</span><span>Velocidad de impacto</span></div>
+<div class="rows" id="kpiRows"></div>
+</div>
+<aside class="chain">
+<h3>Por qué en este orden</h3>
+<ol>
+<li><div><b>Identificar.</b> <span>Fila, pre-orden, pago QR y recojo piden celular o DNI. Sin fricción extra, cada TRx queda a nombre de alguien: camino directo al 40%.</span></div></li>
+<li><div><b>Digitalizar on premise.</b> <span>Pre-orden en la fila y pago en mesa ocurren dentro del salón: suman S/. y TRx al canal sin canibalizarlo.</span></div></li>
+<li><div><b>Subir ticket.</b> <span>El menú digital sugiere sin presión del mozo en hora punta. Toast reporta +9% de ticket con order &amp; pay (dato del proveedor).</span></div></li>
+<li><div><b>Activar y repetir.</b> <span>Clientes activos y frecuencia son resultado, no palanca: crecen cuando la base identificada recibe un motivo para volver.</span></div></li>
+<li><div><b>Personalizar.</b> <span>La venta asistida necesita historial. Llega en la fase 3, cuando ya hay meses de compras identificadas.</span></div></li>
+</ol>
+</aside>
+</div>
+<p class="small" style="margin-top:18px">Referencia de techo: en Starbucks EE.UU., los miembros Rewards representan el 58% del gasto y mobile order el 31% de las transacciones (Q4 FY25). Chipotle llega a 36.7% de venta digital (Q3 2025). Tu meta de 40% de TRx identificadas está en ese rango, sin depender de delivery.</p>
+</div>
+</section>
+
+<section class="band dark" id="temporada">
+<div class="in">
+<h2>Temporada alta: la fila es buena noticia y también una fuga</h2>
+<p class="lead">El salón lleno valida la marca. El problema es quien ve la fila desde la vereda (o en un TikTok) y decide no venir. Ese cliente no está perdido: no tiene cómo esperar sin estar ahí.</p>
+<div class="dilema">
+<div class="p"><b>Lo que ya funciona</b>Salón a tope, espera constante, prueba social. La fila hoy es contenido: la prensa sobre TikTok documenta que esperar se volvió parte de la experiencia.</div>
+<div class="n"><b>Lo que se escapa</b>Quien no se acerca, quien se va a los 20 minutos y quien vuelve "otro día" y nunca vuelve. Nadie de ellos queda identificado.</div>
+</div>
+<div class="plays" id="plays">
+
+<article class="play">
+<div>
+<span class="stage-tag">Jugada 1 · Adquisición en temporada</span>
+<h3>Fila digital remota: únete desde donde estés</h3>
+<p>Mostrar la espera en vivo en web y Google Business, y dejar entrar a la fila con solo el celular. El cliente llega cuando le toca. Es la forma más barata de convertir a quien hoy no se acerca en una TRx identificada.</p>
+<div class="why">
+<div><b>Tu criterio</b>Crecer en salón. La fila digital solo existe para sentar gente.</div>
+<div><b>Mueve</b>Venta identificada, clientes activos, TRx on premise.</div>
+<div><b>Evidencia</b>Yelp: quienes se sientan vía app vuelven el doble; 81% dice que es más probable volver.</div>
+</div>
+<div class="refs"><a href="https://techcrunch.com/2016/08/10/yelp-will-soon-let-you-skip-the-line-at-restaurants-thanks-to-nowait-partnership">Yelp Waitlist</a><a href="https://mobbin.com/screens/edcd5fec-fee7-49ba-801a-fa5732358edf?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp">Shake Shack · ETA honesta</a><a href="https://mobbin.com/screens/b4d7a7ed-b344-46c7-9382-079d261b6272?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp">Blank Street · waitlist</a></div>
+</div>
+<div class="ph"><div class="phone sm"><div class="scr"><div class="notch"></div><div class="sb"><span>7:40</span><span>●●●</span></div>
+<div class="sc">
+<b style="font-size:15px">Ahora en el salón</b>
+<div style="display:flex;gap:8px"><span class="pill" style="background:#ffe6e1;color:#b52714"><span class="live"></span> 35 min</span><span class="pill" style="background:#f1ece8">12 grupos</span></div>
+<div style="font-size:12.5px;color:#666">¿Cuántos son?</div>
+<div style="display:flex;gap:6px" id="party"></div>
+<div style="background:#f6f1ed;border-radius:12px;padding:10px;font-size:12.5px">Solo con tu celular. Te avisamos por WhatsApp.</div>
+<div class="btn r" style="margin-top:auto" id="joinBtn">Unirme a la fila</div>
+</div></div></div></div>
+</article>
+
+<article class="play">
+<div>
+<span class="stage-tag">Jugada 2 · Conversión dentro de la espera</span>
+<h3>Pre-orden desde la fila: la comida llega con la mesa</h3>
+<p>Quien ya está en la fila elige y paga (o deja pre-autorizado) antes de sentarse. La cocina adelanta, la mesa rota más rápido y el menú digital hace el upsell que el mozo no alcanza a hacer en hora punta.</p>
+<div class="why">
+<div><b>Tu criterio</b>Venta digitalizada on premise: S/. y TRx que se consumen en el salón.</div>
+<div><b>Mueve</b>Ticket promedio, venta digitalizada, rotación de mesa.</div>
+<div><b>Evidencia</b>Toast: +9% de ticket con mobile order &amp; pay y ~12% con pre-autorización grupal (datos del proveedor).</div>
+</div>
+<div class="refs"><a href="https://pos.toasttab.com/products/pay-at-table">Toast pay at table</a><a href="https://mobbin.com/screens/3a49dd01-dbc5-4e78-b02e-a29134b1fb4a?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp">Grill'd · order at table</a><a href="https://mobbin.com/screens/0fd36307-e55e-4463-8c5f-090a5d3985c2?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp">Gojek · barra de ahorro</a><a href="https://mobbin.com/screens/de97b884-ced9-4762-bfe7-298dd0ab874e?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp">Grab · pedido grupal QR</a></div>
+</div>
+<div class="ph"><div class="phone sm"><div class="scr"><div class="notch"></div><div class="sb"><span>7:52</span><span>●●●</span></div>
+<div class="sc" style="gap:4px">
+<div style="display:flex;justify-content:space-between"><b style="font-size:15px">Pre-orden</b><span class="pill" style="background:#f1ece8">Fila #4</span></div>
+<div id="menu"></div>
+<div class="up" id="upsell">Con tu fondo, el 70% suma <b>chicha morada +S/ 6</b> · Agregar</div>
+<div class="cart" id="cart"><span id="cartN">0 platos</span><span id="cartT">S/ 0</span></div>
+</div></div></div></div>
+</article>
+
+<article class="play">
+<div>
+<span class="stage-tag">Jugada 3 · Rescate de quien no quiere esperar</span>
+<h3>Recojo express con hora fija, más una invitación al salón</h3>
+<p>Para quien no va a esperar, una ventana de recojo con hora prometida y estante propio. La clave no es la venta para llevar: es dejar al cliente identificado y con un motivo para volver a sentarse.</p>
+<div class="why">
+<div><b>Tu criterio</b>El e-commerce acompaña. El recojo captura la demanda, el cupón la devuelve al salón.</div>
+<div><b>Mueve</b>Venta identificada, clientes activos, frecuencia.</div>
+<div><b>Evidencia</b>Chipotle y Starbucks prometen hora y avisan estado; Starbucks suma encuesta y reorden al cierre.</div>
+</div>
+<div class="refs"><a href="https://mobbin.com/screens/6536b5e2-7c9c-49c5-83cb-b1df8fa4cf5f?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp">Chipotle · estante de recojo</a><a href="https://mobbin.com/screens/36dbab3c-396f-4827-be89-8acc3ea14976?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp">Starbucks · listo en 4-7 min</a><a href="https://mobbin.com/screens/ab46c49b-fc7d-44c0-90a0-158858a02210?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp">Wonder · listo para recoger</a></div>
+</div>
+<div class="ph"><div class="phone sm"><div class="scr"><div class="notch"></div><div class="sb"><span>7:20</span><span>●●●</span></div>
+<div class="sc">
+<div style="font-size:12px;color:#777">Recojo express · Pedido #214</div>
+<b style="font-size:26px;font-stretch:115%;line-height:1">Listo 7:20 pm</b>
+<div class="steps"><div class="fill"></div><span>Recibido</span><span>Preparando</span><span>En estante</span></div>
+<div class="shelf"><div class="bag"></div><div class="plank"></div></div>
+<div style="background:#fff4cf;border-radius:12px;padding:9px 10px;font-size:12.5px"><b>Vuelve a sentarte:</b> postre gratis en salón, lun a jue antes de las 6 pm.</div>
+</div></div></div></div>
+</article>
+
+<article class="play">
+<div>
+<span class="stage-tag">Jugada 4 · Redistribuir demanda</span>
+<h3>Horas valle visibles: la misma marca, sin espera</h3>
+<p>Mostrar la curva de ocupación por hora (como "horas populares" de Google Maps) y premiar la visita en valle. Así la temporada alta llena también las horas vacías y la fila deja de ser la única forma de vivir el salón.</p>
+<div class="why">
+<div><b>Tu criterio</b>Crecer en salón sin tensar más la hora punta.</div>
+<div><b>Mueve</b>Frecuencia, TRx en salón, clientes activos.</div>
+<div><b>Evidencia</b>Domino's "Emergency Pizza": premio a futuro que garantiza la segunda visita; superó a cualquier 2x1, según su CEO.</div>
+</div>
+<div class="refs"><a href="https://fortune.com/2024/04/29/dominos-pizza-stock-popping-emergency-pizza-loyalty-program-psychology-russell-weiner/">Domino's Emergency Pizza</a><a href="https://mobbin.com/screens/222d1a4b-1c90-4bd6-9f89-1b4f3489aee3?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp">OpenTable · priority notify</a></div>
+</div>
+<div class="ph"><div class="phone sm"><div class="scr"><div class="notch"></div><div class="sb"><span>3:10</span><span>●●●</span></div>
+<div class="sc">
+<b style="font-size:15px">¿Cuándo venir hoy?</b>
+<div style="font-size:12.5px;color:#666"><span class="live"></span> Ahora: espera de 35 min</div>
+<div class="hours" id="hours"></div>
+<div class="hl"><span>12</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span></div>
+<div style="background:#e8f6ee;border-radius:12px;padding:9px 10px;font-size:12.5px;color:#14532d"><b>4:00 pm · sin espera.</b> Ven a esa hora y llévate un postre.</div>
+<div class="btn r">Guardar mesa a las 4 pm</div>
+</div></div></div></div>
+</article>
+
+<article class="play">
+<div>
+<span class="stage-tag">Jugada 5 · Recompra</span>
+<h3>Sellos que solo se canjean sentándose</h3>
+<p>Un programa simple de visitas (no de puntos por S/.) donde el premio vive en el salón. Cada pedido digital suma un sello, pero el canje exige volver a sentarse. La recompra digital empuja la frecuencia presencial.</p>
+<div class="why">
+<div><b>Tu criterio</b>Frecuencia (recompra por cliente) medida en salón.</div>
+<div><b>Mueve</b>Frecuencia, clientes activos, venta identificada.</div>
+<div><b>Evidencia</b>Circana: miembros de loyalty hacen 22% más visitas al año. Panera: 1 de cada 4 compras es de un suscriptor Sip Club.</div>
+</div>
+<div class="refs"><a href="https://mobbin.com/screens/b8f7aeb7-13ea-46b0-b439-b6970082217f?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp">Panera · visitas al premio</a><a href="https://mobbin.com/screens/d7e6bcb4-276a-4f96-9472-dfb93d0e1235?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp">Burger King · Royal Perks</a><a href="https://mobbin.com/screens/122d0bfe-c102-483b-960b-4af2f0126006?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp">Blackbird · visitas y gasto</a><a href="https://mobbin.com/screens/c942e748-e1d1-4472-a0ec-1b98b04e5518?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp">Shake Shack · favoritos</a></div>
+</div>
+<div class="ph"><div class="phone sm"><div class="scr"><div class="notch"></div><div class="sb"><span>9:41</span><span>●●●</span></div>
+<div class="sc">
+<b style="font-size:15px">Hola de nuevo, Andrea</b>
+<div style="font-size:12.5px;color:#666" id="stampTxt">3 visitas para tu premio</div>
+<div class="stamps" id="stamps"></div>
+<div style="background:#f6f1ed;border-radius:12px;padding:10px;font-size:12.5px"><b>Tu último pedido</b><br>Lomo saltado · Chicha morada<div class="btn o" style="margin-top:8px;padding:8px">Repetir para el salón</div></div>
+<div class="btn r" style="margin-top:auto">Unirme a la fila</div>
+</div></div></div></div>
+</article>
+</div>
+<p class="small" style="margin-top:16px">Menús, nombres, horas y precios de los mockups son ejemplos ilustrativos. Las animaciones son recreaciones propias inspiradas en las pantallas enlazadas de Mobbin, no capturas.</p>
+</div>
+</section>
+
+<section class="band" id="embudo">
+<div class="in">
+<h2>Buenas prácticas por etapa, filtradas por tu objetivo</h2>
+<p class="lead">Lo que hacen los referentes, y lo que conviene adoptar cuando el canal digital no es el destino sino el acompañante del salón.</p>
+<div class="scroll"><table class="tbl stack">
+<thead><tr><th>Etapa</th><th>Práctica referente</th><th>Quién lo hace</th><th>Adaptación al salón</th></tr></thead>
+<tbody id="funnel"></tbody>
+</table></div>
+</div>
+</section>
+
+<section class="band" id="calculo" style="background:var(--card)">
+<div class="in calc">
+<div>
+<h2>Cuánto vale la gente que no se acerca</h2>
+<p>Una forma de dimensionar la jugada de temporada. Mueve los valores con tus datos; los iniciales son de ejemplo.</p>
+<div class="field"><label for="cW">Personas por día que desisten por la fila <output id="oW"></output></label><input id="cW" type="range" min="10" max="400" step="5" value="120"></div>
+<div class="field"><label for="cT">Ticket promedio por persona (S/) <output id="oT"></output></label><input id="cT" type="range" min="20" max="150" step="1" value="55"></div>
+<div class="field"><label for="cR">% recuperable con fila digital y recojo <output id="oR"></output></label><input id="cR" type="range" min="5" max="60" step="1" value="25"></div>
+<div class="field"><label for="cD">Días de temporada <output id="oD"></output></label><input id="cD" type="range" min="1" max="60" step="1" value="20"></div>
+</div>
+<div class="out" aria-live="polite">
+<div style="font-weight:700">Venta recuperable en la temporada</div>
+<div class="big" id="res">S/ 0</div>
+<div class="split"><i id="sA"></i><i id="sB"></i></div>
+<div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:600"><span>Salón vía fila digital (70%)</span><span>Recojo express (30%)</span></div>
+<p id="resTx"></p>
+<p style="font-size:13px">Supuesto: 70% de lo recuperado se sienta en el salón y 30% pide recojo. Ajusta este reparto cuando tengas la data piloto.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="ruta">
+<div class="in">
+<h2>Ruta en tres fases, cada una con su indicador</h2>
+<div class="road">
+<div><span class="small">Fase 1 · antes de la próxima temporada</span><h3>Identificar</h3><ul><li>Espera en vivo en web y Google Business.</li><li>Fila digital con solo celular y aviso por WhatsApp.</li><li>Pago QR en mesa con boleta al correo.</li></ul><div class="m"><b>Mide:</b> % de TRx identificadas (meta 40%), personas en fila digital que se sientan.</div></div>
+<div><span class="small">Fase 2 · durante la temporada</span><h3>Digitalizar en salón</h3><ul><li>Pre-orden desde la fila con upsell contextual.</li><li>Recojo express con hora fija y estante.</li><li>Cupón de vuelta canjeable solo en salón y horas valle.</li></ul><div class="m"><b>Mide:</b> venta digitalizada on premise (S/. y TRx), ticket con y sin pre-orden, canje del cupón.</div></div>
+<div><span class="small">Fase 3 · después de la temporada</span><h3>Hacer volver</h3><ul><li>Sellos por visita con premio en salón.</li><li>"Repetir mi pedido" y favoritos.</li><li>Recomendaciones según historial para venta asistida.</li></ul><div class="m"><b>Mide:</b> clientes activos a 90 días, frecuencia por cliente, % de decisión asistida.</div></div>
+</div>
+<p class="small" style="margin-top:18px">Riesgo a vigilar: si la fila digital se llena de gente que no llega, el salón pierde mesas. Mitigación habitual: confirmar llegada a 2 mesas de su turno y liberar el lugar a los 10 minutos.</p>
+</div>
+</section>
+
+<section class="band" id="fuentes" style="border-top:1px solid var(--line)">
+<div class="in">
+<h2>Fuentes</h2>
+<ol class="src">
+<li><a href="https://s203.q4cdn.com/326826266/files/doc_financials/2025/q4/Q4-FY25-Digital-IR-Dashboard.pdf">Starbucks, Q4 FY25 Digital IR Dashboard</a>. 58% del gasto de miembros Rewards, 31% de TRx por mobile order (EE.UU., tiendas propias).</li>
+<li><a href="https://newsroom.chipotle.com/2025-10-29-CHIPOTLE-ANNOUNCES-THIRD-QUARTER-2025-RESULTS">Chipotle, resultados Q3 2025</a>. Venta digital 36.7%.</li>
+<li><a href="https://www.mediapost.com/publications/article/347560/yelp-debuts-search-and-waitlist-features-announce.html">MediaPost sobre Yelp Waitlist</a>. Retorno 2x y 81% más propensos a volver (dato de Yelp).</li>
+<li><a href="https://pos.toasttab.com/products/pay-at-table">Toast, pay at table</a> y <a href="https://www.restaurantdive.com/news/toast-adds-enhanced-tools-to-contactless-order-and-pay-platform/598440/">Restaurant Dive</a>. +9% y ~12% de ticket: cifras del proveedor, no auditadas.</li>
+<li><a href="https://fortune.com/2024/04/29/dominos-pizza-stock-popping-emergency-pizza-loyalty-program-psychology-russell-weiner/">Fortune, Domino's Emergency Pizza</a>.</li>
+<li><a href="https://www.nrn.com/restaurant-loyalty/how-restaurants-are-transforming-loyalty-programs-to-drive-frequency">Nation's Restaurant News</a>, dato de Circana: +22% visitas de miembros (correlación, no causalidad).</li>
+<li><a href="https://www.mintel.com/new-market-trends-market-news/trend-update-the-state-of-foodservice-subscriptions/">Mintel, suscripciones en foodservice</a>. Panera: 1 de cada 4 compras de suscriptores.</li>
+<li><a href="https://www.dazeddigital.com/life-culture/article/71303/1/when-did-waiting-in-line-become-the-activity-tiktok-reels-trend-queues">Dazed, filas como tendencia en TikTok</a> y <a href="https://www.foxnews.com/food-drink/americans-paying-people-wait-line-tiktok-famous-food">Fox News, line sitters</a>. No consulté TikTok directamente: es cobertura de prensa sobre la tendencia.</li>
+<li><a href="https://www.infobae.com/peru/2026/04/01/estas-son-las-apps-de-delivery-mas-utilizadas-en-peru-por-que-se-han-expandido-tanto/">Infobae Perú, apps de delivery más usadas (2026)</a>. Contexto local; no encontré datos públicos de loyalty propio en cadenas peruanas.</li>
+<li>Mobbin: pantallas de Shake Shack, Blank Street, Chipotle, Starbucks, Wonder, Grill'd, Gojek, Grab, Panera, Burger King, OpenTable, Blackbird, enlazadas en cada jugada.</li>
+</ol>
+</div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* KPI rows */
+const K=[
+ {n:'Venta identificada',d:'Meta 40% de TRx',s:[5,5,5],top:1},
+ {n:'Venta digitalizada',d:'S/. y TRx on premise',s:[4,5,4]},
+ {n:'Ticket promedio',d:'Venta por transacción',s:[4,4,5]},
+ {n:'Clientes activos',d:'Resultado de identificar',s:[3,4,3]},
+ {n:'Venta personalizada',d:'% de decisión asistida',s:[2,4,2]},
+ {n:'Frecuencia',d:'Recompra por cliente',s:[2,5,2]}
+];
+$('#kpiRows').innerHTML=K.map(k=>{const t=k.s.reduce((a,b)=>a+b,0);return `<div class="row${k.top?' top':''}"><div class="nm">${k.n}<small>${k.d}</small></div><div class="bars">${k.s.map((v,i)=>`<div class="bar ${['a','b',''][i]}"><i data-w="${v*20}"></i></div>`).join('')}</div><div class="sc2">${t}</div></div>`}).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');io.unobserve(e.target)}}),{threshold:.2});
+io.observe($('#kpiRows'));
+
+/* funnel table */
+const M=u=>`https://mobbin.com/screens/${u}?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp`;
+const F=[
+ ['Adquisición','Mostrar disponibilidad en vivo antes de que el cliente decida.',`Yelp Waitlist, <a href="${M('222d1a4b-1c90-4bd6-9f89-1b4f3489aee3')}">OpenTable</a>`,'Espera en vivo en web y ficha de Google. La fila se vuelve un CTA, no una barrera.'],
+ ['Adquisición','Lista de espera como contenido y exclusividad.',`<a href="${M('b4d7a7ed-b344-46c7-9382-079d261b6272')}">Blank Street Regulars</a>`,'Convertir la fila de temporada en un momento compartible, con acceso prioritario para miembros.'],
+ ['Conversión','Promesa de hora honesta y explicada.',`<a href="${M('edcd5fec-fee7-49ba-801a-fa5732358edf')}">Shake Shack</a>, <a href="${M('36dbab3c-396f-4827-be89-8acc3ea14976')}">Starbucks</a>`,'Dar rango de espera, no un número exacto, y avisar cuando cambia. Baja la ansiedad y el abandono.'],
+ ['Conversión','Pedir desde la mesa o la fila, con upsell en el menú.',`<a href="${M('3a49dd01-dbc5-4e78-b02e-a29134b1fb4a')}">Grill'd</a>, <a href="${M('0fd36307-e55e-4463-8c5f-090a5d3985c2')}">Gojek</a>, Toast`,'Pre-orden en fila y pago QR. El upsell contextual reemplaza al mozo en hora punta.'],
+ ['Conversión','Estado del pedido en tres pasos y lugar físico claro.',`<a href="${M('6536b5e2-7c9c-49c5-83cb-b1df8fa4cf5f')}">Chipotle</a>, <a href="${M('ab46c49b-fc7d-44c0-90a0-158858a02210')}">Wonder</a>`,'Estante de recojo separado de la fila del salón, para no mezclar flujos.'],
+ ['Recompra','Progreso visible hacia el siguiente premio, contado en visitas.',`<a href="${M('b8f7aeb7-13ea-46b0-b439-b6970082217f')}">Panera</a>, <a href="${M('122d0bfe-c102-483b-960b-4af2f0126006')}">Blackbird</a>`,'Sellos por visita, con premio canjeable solo en salón.'],
+ ['Recompra','Repetir pedido en un toque.',`<a href="${M('c942e748-e1d1-4472-a0ec-1b98b04e5518')}">Shake Shack</a>, <a href="${M('98010620-99bc-4e54-ad5f-76eafd10fcb6')}">Subway</a>`,'"Repetir para el salón": precarga la pre-orden de la próxima visita.'],
+ ['Recompra','Premio a futuro que asegura la segunda visita.','Domino’s Emergency Pizza','Cupón de vuelta para horas valle tras un recojo o una espera larga.']
+];
+$('#funnel').innerHTML=F.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+
+/* hero queue illustration */
+const people=[0,1,2,3,4,5,6,7];
+const cols=['#ffcf3f','#fff','#ffb4a6','#1d1715','#fff','#ffcf3f','#ffb4a6','#fff'];
+$('#q').innerHTML=`<rect x="250" y="20" width="46" height="120" rx="4" fill="#1d1715"/><rect x="256" y="28" width="34" height="40" rx="3" fill="#ffcf3f" opacity=".85"/>`+
+people.map(i=>{const x=232-i*30,c=cols[i],w=i>5?' walk':'';return `<g class="fig${w}" style="animation-delay:${i*.3}s"><circle cx="${x}" cy="${72}" r="9" fill="${c}"/><rect x="${x-11}" y="84" width="22" height="40" rx="10" fill="${c}"/></g>`}).join('');
+
+/* hero queue phone */
+const pos=$('#qPos'),msg=$('#qMsg'),ring=$('#ringF'),ph=$('#heroPhone');
+let p=7;
+const setQ=()=>{pos.textContent=p;ring.style.strokeDashoffset=327*(p-1)/7;
+ if(p===1){ph.classList.add('qready');msg.innerHTML='Tu mesa está lista<br><span style="font-size:13px;font-weight:500">Mesa 12 · tienes 10 min</span>'}
+ else{ph.classList.remove('qready');msg.textContent=`Faltan ~${(p-1)*6} min · ${p-1} grupos`}};
+setQ();
+if(!reduce)setInterval(()=>{p=p===1?7:p-1;setQ()},1500);
+
+/* party size */
+const party=$('#party');let ps=1;
+const drawParty=()=>party.innerHTML=[1,2,3,4,'5+'].map((n,i)=>`<span class="pill" style="flex:1;justify-content:center;padding:8px 0;background:${i===ps?'#1d1715':'#f1ece8'};color:${i===ps?'#fff':'#1a1412'}">${n}</span>`).join('');
+drawParty();
+if(!reduce)setInterval(()=>{ps=(ps+1)%4;drawParty()},1800);
+
+/* pre-order */
+const items=[['Lomo saltado',42,'#c46a2b'],['Ají de gallina',36,'#f2b134'],['Causa limeña',28,'#f4d35e'],['Picarones',18,'#a4522a']];
+const menu=$('#menu');
+menu.innerHTML=items.map((t,i)=>`<div class="menu-i" id="mi${i}"><div class="th" style="background:${t[2]}"></div><div><b style="font-size:13px">${t[0]}</b><div style="font-size:12px;color:#777">S/ ${t[1]}</div></div><div class="add">+</div></div>`).join('');
+const seq=[0,1,'u',3];let k=0,tot=0,n=0;
+const cart=$('#cart'),up=$('#upsell');
+const tick=()=>{
+ if(k===seq.length){k=0;tot=0;n=0;items.forEach((_,i)=>$('#mi'+i).classList.remove('on'));up.classList.remove('on');}
+ else{const s=seq[k++];
+  if(s==='u'){up.classList.add('on');tot+=6}
+  else{$('#mi'+s).classList.add('on');tot+=items[s][1];n++}
+  cart.classList.add('bump');setTimeout(()=>cart.classList.remove('bump'),250)}
+ $('#cartN').textContent=`${n} plato${n===1?'':'s'}`;$('#cartT').textContent='S/ '+tot};
+tick();
+if(!reduce)setInterval(tick,1400);
+
+/* hours */
+const H=[30,55,70,40,18,12,25,60,95,100,80,45];
+const hours=$('#hours');
+hours.innerHTML=H.map((v,i)=>`<i class="${i===8?'now':i===4?'pick':''}" data-h="${v}"></i>`).join('');
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){hours.querySelectorAll('i').forEach((b,i)=>setTimeout(()=>b.style.height=b.dataset.h+'%',reduce?0:i*70));io2.unobserve(e.target)}}),{threshold:.3});
+io2.observe(hours);
+
+/* stamps */
+const st=$('#stamps');let sv=2;
+const drawS=()=>{st.innerHTML=[1,2,3,4,5].map(i=>`<i class="${i<=sv?'on':''}${i===5?' gift':''}">${i===5?'★':i}</i>`).join('');
+ $('#stampTxt').textContent=sv>=5?'¡Premio listo! Canjéalo en el salón':`${5-sv} visita${5-sv===1?'':'s'} para tu premio`};
+drawS();
+if(!reduce)setInterval(()=>{sv=sv>=5?1:sv+1;drawS()},1600);
+
+/* calculator */
+const f=n=>'S/ '+Math.round(n).toLocaleString('es-PE');
+const calc=()=>{const w=+$('#cW').value,t=+$('#cT').value,r=+$('#cR').value,d=+$('#cD').value;
+ $('#oW').textContent=w;$('#oT').textContent='S/ '+t;$('#oR').textContent=r+'%';$('#oD').textContent=d;
+ const people=w*r/100*d,tot=people*t;
+ $('#res').textContent=f(tot);$('#sA').style.width='70%';$('#sB').style.width='30%';
+ $('#resTx').textContent=`${Math.round(people).toLocaleString('es-PE')} personas identificadas en la temporada: ${Math.round(people*.7).toLocaleString('es-PE')} se sientan en el salón y ${Math.round(people*.3).toLocaleString('es-PE')} recogen. Cada una entra a la base para la fase de recompra.`};
+['#cW','#cT','#cR','#cD'].forEach(id=>$(id).addEventListener('input',calc));
+calc();
+}
+</script>
+</body>
+</html>
