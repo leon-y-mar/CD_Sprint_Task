@@ -74,7 +74,7 @@ svg text{font:13px Inter,sans-serif;fill:var(--mute)}
 .q small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
 .chip{font:500 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
-.chip[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--hot);color:var(--bg);box-shadow:inset 0 -3px 0 var(--hot)}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 th{font-weight:600;color:var(--mute);font-size:14px}
@@ -93,33 +93,33 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .plan dl{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:4px 10px;margin:12px 0 0;font-size:14px}
 .plan dt{color:var(--mute)}
 .plan dd{margin:0}
-.gantt{display:grid;grid-template-columns:minmax(0,12em) repeat(10,minmax(0,1fr));gap:3px;margin-top:16px;font-size:13px;align-items:center}
+.gantt{display:grid;grid-template-columns:minmax(0,12em) repeat(10,minmax(0,1fr));gap:3px;margin-top:16px;font-size:13px;align-items:center;min-width:560px}
 .gantt .h{color:var(--mute);text-align:center}
 .gantt .lbl{font-size:14px;padding-right:8px}
 .gantt .g{height:26px;border-radius:3px;background:var(--soft)}
 .gantt .g.on{background:var(--hot)}
 .gantt .g.pre{background:var(--dot);opacity:.55}
-.raul{background:var(--ink);color:var(--bg)}
-.raul .card{background:color-mix(in srgb,var(--bg) 6%,var(--ink));border-color:color-mix(in srgb,var(--bg) 18%,var(--ink));color:var(--bg)}
-.raul .note,.raul th,.raul .lede{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
-.raul th,.raul td{border-color:color-mix(in srgb,var(--bg) 18%,var(--ink))}
+.raul{--rb:light-dark(#06222e,#031820);--rf:#e6f4f9;background:var(--rb);color:var(--rf)}
+.raul .card{background:color-mix(in srgb,var(--rf) 6%,var(--rb));border-color:color-mix(in srgb,var(--rf) 18%,var(--rb));color:var(--rf)}
+.raul .note,.raul th,.raul .lede{color:color-mix(in srgb,var(--rf) 70%,var(--rb))}
+.raul th,.raul td{border-color:color-mix(in srgb,var(--rf) 18%,var(--rb))}
 .raul code{font-size:13.5px;overflow-wrap:anywhere}
 .mr{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px;min-height:32px}
-.mr .t{position:relative;height:16px;background:color-mix(in srgb,var(--bg) 12%,var(--ink));border-radius:2px}
+.mr .t{position:relative;height:16px;background:color-mix(in srgb,var(--rf) 12%,var(--rb));border-radius:2px}
 .mr .t i{position:absolute;left:0;top:0;bottom:0;background:var(--hot);border-radius:2px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
-.mr .t s{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed color-mix(in srgb,var(--bg) 80%,var(--ink))}
+.mr .t s{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed color-mix(in srgb,var(--rf) 80%,var(--rb))}
 .sw{display:grid;grid-template-columns:minmax(0,14em) repeat(4,minmax(0,1fr));gap:3px;font-size:13.5px;align-items:center;margin-top:12px}
-.sw .h{text-align:center;color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
-.cell{height:22px;border-radius:3px;border:0;padding:0;background:color-mix(in srgb,var(--bg) 14%,var(--ink));cursor:default}
+.sw .h{text-align:center;color:color-mix(in srgb,var(--rf) 70%,var(--rb))}
+.cell{height:22px;border-radius:3px;border:0;padding:0;background:color-mix(in srgb,var(--rf) 14%,var(--rb));cursor:default}
 .cell.on{background:var(--hot)}
-.sw .wl{font-size:13px;color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.sw .wl{font-size:13px;color:color-mix(in srgb,var(--rf) 70%,var(--rb))}
 .rig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin:8px 0 0;padding:0;list-style:none;font-size:15px}
 .rig b{font-family:"Space Grotesk",sans-serif}
 details{margin-top:10px}
 summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 footer{font-size:14px;color:var(--mute)}
 @media(max-width:900px){.top,.grid2{grid-template-columns:minmax(0,1fr)}.plan{grid-template-columns:minmax(0,1fr)}.rig{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.fig{min-height:300px}.th{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.2em;font-size:14px}.fr{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3.2em}.fr .hide{display:none}table{font-size:13px}th,td{padding:6px 4px}.kpi{padding:12px}.gantt{grid-template-columns:minmax(0,7em) repeat(10,minmax(0,1fr));font-size:12px}.gantt .lbl{font-size:13px}.sw{grid-template-columns:minmax(0,8em) repeat(4,minmax(0,1fr))}.mr{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3.6em}.row{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.2em}}
+@media(max-width:600px){.fig{min-height:300px}.th{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.2em;font-size:14px}.fr{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3.2em 2em}table{font-size:13px}th,td{padding:6px 4px}.kpi{padding:12px}.gantt{grid-template-columns:minmax(0,6.2em) repeat(10,minmax(0,1fr));font-size:11px;min-width:0;gap:2px}.gantt .lbl{font-size:12px;overflow-wrap:anywhere;line-height:1.2}.gantt .g{height:22px}.sw{grid-template-columns:minmax(0,8em) repeat(4,minmax(0,1fr))}.mr{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3.6em}.row{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.2em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -146,11 +146,12 @@ footer{font-size:14px;color:var(--mute)}
 <section class="band" id="fallas" style="padding-top:0">
  <div class="wrap grid2">
   <div class="card" id="promo">
-   <h2>Pasaron los S/60 y pagaron el envío igual</h2>
+   <h2>Pasaron los S/60 y el envío gratis no se aplicó</h2>
    <p class="note" id="promoNote"></p>
    <div class="fig" style="min-height:230px"><svg id="price" role="img" aria-label="Montos que citan los clientes frente al umbral de S/60"></svg></div>
    <div class="legend"><span><i style="background:var(--hot)"></i>Monto exacto citado</span><span><i style="background:none;border:2px solid var(--hot)"></i>“Más de…”: monto mínimo</span></div>
    <p style="margin-top:14px" id="promoText"></p>
+   <details><summary>Leer los comentarios con monto</summary><ul class="note" id="promoList"></ul></details>
   </div>
   <div class="card" id="faltantes">
    <h2>Lo que falta no es el plato</h2>
@@ -181,7 +182,7 @@ footer{font-size:14px;color:var(--mute)}
  <div class="wrap card">
   <div class="grid2">
    <div>
-    <h2>Ninguna tienda se distingue del resto, todavía</h2>
+    <h2>Ninguna tienda es claramente peor que el resto</h2>
     <p class="note" id="storeNote"></p>
     <div class="forest" id="forest"></div>
    </div>
@@ -201,7 +202,7 @@ footer{font-size:14px;color:var(--mute)}
    <h2>Plan de 10 semanas: arreglar, probar y desplegar</h2>
    <p class="note">Primero se corrige lo que es un bug (no se le hace A/B a un error), después se prueba lo que sí es una apuesta.</p>
    <div class="plan" id="planCards" style="margin-top:14px"></div>
-   <div class="scroll"><div class="gantt" id="gantt" style="min-width:560px"></div></div>
+   <div class="scroll"><div class="gantt" id="gantt" role="img" aria-label="Cronograma: semanas 1–2 corregir cupón; 3–4 medir antes y después; 3–6 A/B de la barra; 3–4 línea base del checklist; ola 1 desde la semana 5, ola 2 desde la 7, ola 3 desde la 9, todas hasta la 10"></div></div>
   </div>
  </div>
 </section>
@@ -219,7 +220,7 @@ footer{font-size:14px;color:var(--mute)}
    <div class="card">
     <h3>Checklist en olas: 18 tiendas, 4 periodos de 2 semanas</h3>
     <p class="note">Cada tienda empieza en control (gris) y pasa a tratamiento (rosa) en su ola. Olas armadas por volumen para equilibrarlas; el orden real debe sortearse.</p>
-    <div class="scroll"><div class="sw" id="sw" style="min-width:320px"></div></div>
+    <div class="scroll"><div class="sw" id="sw" role="img" style="min-width:320px"></div></div>
    </div>
   </div>
   <div class="card" style="margin-top:14px">
@@ -268,16 +269,19 @@ function showTip(e, html){ tip.innerHTML = html; tip.style.opacity = 1; const w 
 function hideTip(){ tip.style.opacity = 0; }
 function keepFocus(fn){ const a = document.activeElement, id = a && a.id; fn(); if (id && document.activeElement !== document.getElementById(id)) { const el = document.getElementById(id); if (el) el.focus(); } }
 
-let per = "all", theme = "incompleto", qf = "neg";
+let per = "all", theme = "incompleto", qf = "neg", fellBack = "";
 const rowsP = () => D.rows.filter(r => per === "all" || r[0] === (per === "oct" ? 10 : 11));
 const Pd = () => D.periods[per];
 const A = D.periods.all, O = D.periods.oct.summary, N = D.periods.nov.summary;
-const union = p => { const rs = D.rows.filter(r => (p === "all" || r[0] === (p === "oct" ? 10 : 11)) && r[1] <= 3 && r[4]); const u = rs.filter(r => r[5].includes("incompleto") || r[5].includes("promo")); return {u: u.length, n: rs.length, s: u.length / rs.length}; };
+const inP = (r, p) => p === "all" || r[0] === (p === "oct" ? 10 : 11);
+const union = p => { const rs = D.rows.filter(r => inP(r, p) && r[1] <= 3 && r[4]); const u = rs.filter(r => r[5].includes("incompleto") || r[6]); return {u: u.length, n: rs.length, s: u.length / rs.length}; };
+const fdNeg = p => D.rows.filter(r => inP(r, p) && r[1] <= 3 && r[6]).length;
+const cut = t => t.length === 100 ? t + "…" : t;
 const U = union("all");
 const th = (p, k) => { const t = D.periods[p].themes, it = t.items.find(x => x.key === k); return {n: it ? it.n : 0, base: t.base, share: it ? it.share : 0}; };
 
-document.getElementById("headline").textContent = `Chili's: ${Math.round(U.s*10)} de cada 10 quejas vienen de dos fallas que no necesitan más cocina ni más riders`;
-document.getElementById("lede").textContent = `Acompañamientos que no llegan y una promo de delivery gratis desde S/60 que no se aplica. ${A.summary.n} encuestas CSAT de octubre y noviembre de 2026; el CSAT (${pct(A.summary.csat)}) no cambió entre meses (${pv(D.p_csat)}), así que leemos los dos juntos.`;
+document.getElementById("headline").textContent = `Chili's: ${U.s*10 < Math.round(U.s*10) ? "casi " : ""}${Math.round(U.s*10)} de cada 10 quejas con comentario vienen de dos fallas que no se resuelven con más cocina ni más riders`;
+document.getElementById("lede").textContent = `Acompañamientos que no llegan y una promo de delivery gratis desde S/60 que no se aplica: ${U.u} de ${U.n} quejas. Son ${A.summary.n} encuestas CSAT de octubre y noviembre de 2026; no hay diferencia detectable entre meses (${pct(O.csat)} vs ${pct(N.csat)}, ${pv(D.p_csat)}), así que leemos los dos juntos.`;
 
 function renderSeg(){
  const box = document.getElementById("seg");
@@ -286,12 +290,12 @@ function renderSeg(){
 }
 function renderKpis(){
  const S = Pd().summary, u = union(per);
- const cmp = per === "all" ? `oct ${pct(O.csat)} → nov ${pct(N.csat)}, sin cambio significativo` : `rango probable ${pct(S.lo)}–${pct(S.hi)}`;
+ const cmp = per === "all" ? `oct ${pct(O.csat)} → nov ${pct(N.csat)}, sin diferencia detectable` : `rango probable ${pct(S.lo)}–${pct(S.hi)}`;
  document.getElementById("kpis").innerHTML = [
   `<div class="kpi"><b class="num">${pct(S.csat)}</b><span>CSAT <span class="nw">(4–5★)</span>, ${S.n} respuestas<br>${cmp}</span></div>`,
   `<div class="kpi"><b class="num hot">${pct(S.ones)}</b><span>pusieron 1★<br>${per === "all" ? `${S.dist[0]} de ${S.n} respuestas` : `${S.dist[0]} de ${S.n}`}</span></div>`,
-  `<div class="kpi"><b class="num">${pct(u.s)}</b><span>de las quejas con comentario son faltantes o promo<br>${u.u} de ${u.n}</span></div>`,
-  `<div class="kpi"><b class="num">${per === "all" ? D.promo.n : per === "oct" ? D.promo.oct : D.promo.nov}</b><span>comentarios sobre la promo de delivery gratis<br>${D.promo.oct} en octubre, ${D.promo.nov} en noviembre</span></div>`
+  `<div class="kpi"><b class="num">${pct(u.s)}</b><span>de las quejas con comentario son faltantes o la promo de delivery<br>${u.u} de ${u.n}</span></div>`,
+  `<div class="kpi"><b class="num">${fdNeg(per)}</b><span>quejas (1–3★) por la promo de delivery gratis<br>${per === "all" ? `${fdNeg("oct")} en octubre, ${fdNeg("nov")} en noviembre` : per === "oct" ? `noviembre: ${fdNeg("nov")}` : `octubre: ${fdNeg("oct")}`}</span></div>`
  ].join("");
  document.getElementById("dotsTitle").textContent = `${S.n} respuestas · ${PER[per].toLowerCase()}`;
 }
@@ -316,7 +320,7 @@ function drawDots(animate){
  svg.classList.toggle("anim", !!animate); svg.innerHTML = out;
 }
 function recolor(){ svg.querySelectorAll("circle").forEach(c => { const row = D.rows[+c.dataset.i], on = row[5].includes(theme); c.setAttribute("fill", on ? "var(--hot)" : "var(--dot)"); c.setAttribute("fill-opacity", on ? 1 : row[4] ? .78 : .38); }); }
-svg.addEventListener("mousemove", e => { const c = e.target.closest("circle"); if (!c) return hideTip(); const r = D.rows[+c.dataset.i]; showTip(e, `<b>${"★".repeat(r[1])}${"☆".repeat(5-r[1])} · ${esc(r[2].replace(/^CH \d+ - /,""))} · ${fmtD(r[3])}</b>${r[4] ? esc(r[4]) : "<i>Sin comentario</i>"}`); });
+svg.addEventListener("mousemove", e => { const c = e.target.closest("circle"); if (!c) return hideTip(); const r = D.rows[+c.dataset.i]; showTip(e, `<b>${"★".repeat(r[1])}${"☆".repeat(5-r[1])} · ${esc(r[2].replace(/^CH \d+ - /,""))} · ${fmtD(r[3])}</b>${r[4] ? esc(cut(r[4])) : "<i>Sin comentario</i>"}`); });
 svg.addEventListener("mouseleave", hideTip);
 let lastW = 0; const roDots = new ResizeObserver(() => { if (svg.clientWidth !== lastW) { lastW = svg.clientWidth; drawDots(false); } }); roDots.observe(svg);
 
@@ -332,26 +336,28 @@ function drawPrice(){
  g += `<text x="${x(60) + 8}" y="${m.t - 14}" style="fill:var(--ink);font-weight:600">Zona de delivery gratis</text>`;
  g += `<line x1="${x(60)}" x2="${x(60)}" y1="${m.t - 10}" y2="${H - m.b}" stroke="var(--ink)" stroke-width="2"/>`;
  g += `<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}" stroke="var(--line)"/>`;
- g += [0,20,40,60,80,100,120].map(v => (W < 420 && v % 40) ? "" : `<text x="${x(v)}" y="${H - m.b + 18}" text-anchor="middle" ${v === 60 ? 'style="fill:var(--ink);font-weight:600"' : ""}>S/${v}</text>`).join("");
+ g += [0,20,40,60,80,100,120].map(v => (W < 420 && v % 40 && v !== 60) || (W < 420 && v === 80) ? "" : `<text x="${x(v)}" y="${H - m.b + 18}" text-anchor="middle" ${v === 60 ? 'style="fill:var(--ink);font-weight:600"' : ""}>S/${v}</text>`).join("");
  sorted.forEach((c, i) => {
   const cy = m.t + rowH * (i + .5), cx = x(c.value), d = i * 70;
-  if (c.kind === "exact") g += `<g class="pd" style="animation-delay:${d}ms" data-c="${D.promo.cites.indexOf(c)}"><circle cx="${cx}" cy="${cy}" r="7" fill="var(--hot)"/><text x="${cx + 12}" y="${cy + 4}" style="fill:var(--ink)">S/${c.value}</text></g>`;
+  if (c.kind === "exact") g += `<g class="pd" style="animation-delay:${d}ms" data-c="${D.promo.cites.indexOf(c)}"><circle cx="${cx}" cy="${cy}" r="7" fill="var(--hot)"/><text x="${cx > W - 70 ? cx - 12 : cx + 12}" y="${cy + 4}" ${cx > W - 70 ? 'text-anchor="end"' : ""} style="fill:var(--ink)">S/${c.value}</text></g>`;
   else g += `<g class="pd" style="animation-delay:${d}ms" data-c="${D.promo.cites.indexOf(c)}"><line x1="${cx}" x2="${Math.min(cx + 46, x(max))}" y1="${cy}" y2="${cy}" stroke="var(--hot)" stroke-width="2"/><path d="M${Math.min(cx + 46, x(max)) - 6} ${cy - 4}L${Math.min(cx + 46, x(max))} ${cy}L${Math.min(cx + 46, x(max)) - 6} ${cy + 4}" fill="none" stroke="var(--hot)" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="6" fill="var(--panel)" stroke="var(--hot)" stroke-width="2"/><text x="${Math.min(cx + 54, x(max) - 4)}" y="${cy + 4}" ${cx + 54 > x(max) - 60 ? 'text-anchor="end"' : ""}>más de S/${c.value}</text></g>`;
  });
  psvg.innerHTML = g;
 }
-psvg.addEventListener("mousemove", e => { const gEl = e.target.closest("[data-c]"); if (!gEl) return hideTip(); const c = D.promo.cites[+gEl.dataset.c]; showTip(e, `<b>${c.score}★ · ${c.month === 10 ? "octubre" : "noviembre"}</b>${esc(c.text)}`); });
+psvg.addEventListener("mousemove", e => { const gEl = e.target.closest("[data-c]"); if (!gEl) return hideTip(); const c = D.promo.cites[+gEl.dataset.c]; showTip(e, `<b>${c.score}★ · ${c.month === 10 ? "octubre" : "noviembre"}</b>${esc(cut(c.text))}`); });
 psvg.addEventListener("mouseleave", hideTip);
 const roPrice = new ResizeObserver(() => drawPrice()); roPrice.observe(psvg);
 {
  const P = D.promo, ex = cites.filter(c => c.kind === "exact").length;
- document.getElementById("promoNote").textContent = `De los ${P.n} comentarios sobre la promo, ${cites.length} dicen cuánto compraron: ${ex} con el monto exacto y ${cites.length - ex} con “más de…”. Todos quedan sobre el umbral. Pasa el cursor para leerlos.`;
- document.getElementById("promoText").innerHTML = `<b>${P.by_score[0]} de ${P.n}</b> pusieron 1★, y la falla se repite igual en octubre (${P.oct}) y noviembre (${P.nov}): no se corrigió entre meses. Lo dicen con dureza (“publicidad falsa”, “es una estafa”), y también aparece en comentarios de 4★. El cobro citado es S/${dec(P.fee,2)} por pedido.`;
+ const neg = fdNeg("all");
+ document.getElementById("promoNote").textContent = `De las ${neg} quejas (1–3★) sobre la promo, ${cites.length} dicen cuánto compraron: ${ex} con el monto exacto y ${cites.length - ex} con “más de…” o “completé el monto”. Las ${cites.length} quedan en o sobre el umbral. Octubre y noviembre; pasa el cursor o abre la lista de abajo para leerlas.`;
+ document.getElementById("promoText").innerHTML = `<b>${P.by_score[0]} de ${neg}</b> quejas pusieron 1★. Hubo ${fdNeg("oct")} en octubre y ${fdNeg("nov")} en noviembre, y seguía fallando a fines de mes (último reclamo: ${fmtD(P.last)}). Lo dicen con dureza: “publicidad falsa”, “esa campaña no es real”. El cobro citado es S/${dec(P.fee,2)} por pedido. Otros ${P.n - neg} comentarios de 4★ también la mencionan.`;
+ document.getElementById("promoList").innerHTML = cites.slice().sort((a,b) => b.value - a.value).map(c => `<li>${c.kind === "exact" ? "S/" + c.value : "≥ S/" + c.value} · ${c.score}★ · “${esc(cut(c.text))}”</li>`).join("");
  const M = D.missing, mx = Math.max(...M.items.map(i => i.n));
  document.getElementById("missNote").textContent = `Qué falta, según los ${M.base} comentarios de pedidos incompletos (octubre y noviembre). Un comentario puede nombrar más de una cosa; ${M.unspecified} no dicen qué faltó.`;
  document.getElementById("missing").innerHTML = M.items.map(i => `<div class="row"><span>${esc(i.label)}</span><span class="track"><span class="bar ${i.label === "Parte del plato" ? "" : "hotbar"}" style="width:${(i.n/mx*100).toFixed(1)}%"></span></span><span class="v">${i.n}</span></div>`).join("");
  const acc = M.items.filter(i => i.label !== "Parte del plato").reduce((a,i) => a + i.n, 0), plate = M.items.find(i => i.label === "Parte del plato").n;
- document.getElementById("missText").innerHTML = `Bebidas, salsas, papas y cubiertos suman <b>${acc} menciones</b>; parte del plato, <b>${plate}</b>. Son ítems que se agregan al final, al cerrar la bolsa: se resuelve con un checklist, no con más cocina. Incompleto es el tema #1 de la marca: <b>${pct(th("all","incompleto").share)}</b> de las quejas con comentario.`;
+ document.getElementById("missText").innerHTML = `Bebidas, salsas, papas y cubiertos suman <b>${acc} menciones</b>; parte del plato, <b>${plate}</b>. Casi todos son ítems que se agregan al final, al cerrar la bolsa: eso se resuelve con un checklist, no con más cocina. Incompleto es el tema #1 de la marca: <b>${pct(th("all","incompleto").share)}</b> de las quejas con comentario.`;
 }
 
 function renderThemes(){
@@ -366,9 +372,10 @@ function renderQuotes(){
  const chips = [["neg","Insatisfechos"],["pos","Satisfechos"],["theme","Tema: " + SHORT[theme].toLowerCase()]];
  keepFocus(() => { document.getElementById("qchips").innerHTML = chips.map(([k,l]) => `<button class="chip" id="chip-${k}" data-q="${k}" aria-pressed="${qf===k}">${esc(l)}</button>`).join(""); });
  const list = rowsP().filter(r => r[4]).filter(r => qf === "neg" ? r[1] <= 3 : qf === "pos" ? r[1] >= 4 : r[5].includes(theme)).sort((a,b) => a[1]-b[1] || b[4].length - a[4].length);
- document.getElementById("qcount").textContent = list.length === 1 ? "1 cita" : list.length + " citas" + (list.length > 6 ? ", desliza para ver todas" : "");
+ document.getElementById("qcount").textContent = (fellBack ? `${fellBack} no aparece en ${PER[per].toLowerCase()}; se muestra ${SHORT[theme].toLowerCase()}. ` : "") + (list.length === 1 ? "1 cita" : list.length + " citas" + (list.length > 6 ? ", desliza para ver todas" : ""));
+ fellBack = "";
  const box = document.getElementById("quotes");
- box.innerHTML = list.length ? list.map(r => `<div class="q ${r[1]<=3?"neg":""}">${esc(r[4])}<small>${r[1]}★ · ${esc(r[2])} · ${fmtD(r[3])}</small></div>`).join("") : `<p class="note">Sin comentarios en este filtro.</p>`;
+ box.innerHTML = list.length ? list.map(r => `<div class="q ${r[1]<=3?"neg":""}">${esc(cut(r[4]))}<small>${r[1]}★ · ${esc(r[2])} · ${fmtD(r[3])}</small></div>`).join("") : `<p class="note">Sin comentarios en este filtro.</p>`;
  box.scrollTop = 0; fade();
 }
 function fade(){ const q = document.getElementById("quotes"); document.getElementById("qwrap").classList.toggle("more", q.scrollHeight - q.scrollTop - q.clientHeight > 8); }
@@ -378,8 +385,9 @@ document.getElementById("quotes").addEventListener("scroll", fade, {passive:true
 {
  const st = D.stores.filter(s => s.n >= 5).sort((a,b) => a.csat - b.csat), rest = D.stores.filter(s => s.n < 5);
  const avg = A.summary.csat, overlap = st.filter(s => s.lo <= avg && s.hi >= avg).length;
- document.getElementById("storeNote").textContent = `Tiendas con 5 o más respuestas en octubre y noviembre. La línea punteada es el CSAT de la marca (${pct(avg)}); ${overlap} de ${st.length} rangos la cruzan, así que ninguna es claramente peor o mejor. Las ${rest.length} restantes tienen menos de 5 respuestas (${rest.filter(s => s.region === "Provincia").length} de ellas en provincia).`;
- document.getElementById("forest").innerHTML = `<div class="fr note" aria-hidden="true"><span>Tienda</span><span style="display:flex;justify-content:space-between"><span>0%</span><span>50%</span><span>100%</span></span><span class="r">CSAT</span><span class="r hide">n</span></div>` + st.map(s => `<div class="fr"><span>${esc(s.store.replace(/^CH \d+ - /,""))}</span><span class="ax"><span class="ref" style="left:${avg*100}%"></span><span class="ci" style="left:${s.lo*100}%;width:${(s.hi-s.lo)*100}%"></span><span class="pt" style="left:${s.csat*100}%"></span></span><span class="r num">${pct(s.csat)}</span><span class="r num note hide">${s.n}</span></div>`).join("");
+ const out = st.filter(s => s.lo > avg || s.hi < avg);
+ document.getElementById("storeNote").textContent = `Tiendas con 5 o más respuestas en octubre y noviembre. La línea punteada es el CSAT de la marca (${pct(avg)}); ${overlap} de ${st.length} rangos la cruzan. ${out.map(s => `Solo ${s.store.replace(/^CH \d+ - /,"").toLowerCase().replace(/\b\w/g, c => c.toUpperCase())} (${s.k} de ${s.n}) queda ${s.lo > avg ? "por encima" : "por debajo"}`).join("; ")}, pero con tan pocas respuestas y ${st.length} comparaciones puede ser azar. Las ${rest.length} restantes tienen menos de 5 respuestas (${rest.filter(s => s.region === "Provincia").length} de ellas en provincia).`;
+ document.getElementById("forest").innerHTML = `<div class="fr note" aria-hidden="true"><span>Tienda</span><span style="display:flex;justify-content:space-between"><span>0%</span><span>50%</span><span>100%</span></span><span class="r">CSAT</span><span class="r">n</span></div>` + st.map(s => `<div class="fr"><span>${esc(s.store.replace(/^CH \d+ - /,""))}</span><span class="ax"><span class="ref" style="left:${avg*100}%"></span><span class="ci" style="left:${s.lo*100}%;width:${(s.hi-s.lo)*100}%"></span><span class="pt" style="left:${s.csat*100}%"></span></span><span class="r num">${pct(s.csat)}</span><span class="r num note">${s.n}</span></div>`).join("");
 }
 const tsvg = document.getElementById("trend");
 function drawTrend(){
@@ -407,7 +415,7 @@ const PLAN = [
  {t:"Checklist de acompañamientos al cerrar la bolsa", w:"Semanas 3–10", h:"Confirmar bebidas, salsas, papas y cubiertos antes de entregar al rider reduce los faltantes a la mitad.", m:"Reembolsos por ítem faltante cada 100 pedidos", g:"Tiempo de despacho", d:"Stepped-wedge: 3 olas de 6 tiendas", n:`≈ ${int(twoP(.03,.015))} pedidos por grupo para pasar de 3% a 1,5% (base supuesta), × efecto de diseño`}
 ];
 document.getElementById("planCards").innerHTML = PLAN.map((p,i) => `<div class="card" style="background:var(--bg)"><span class="k">${i+1}</span><h3>${esc(p.t)}</h3><p class="note" style="margin:0">${esc(p.w)}</p><p style="margin-top:10px;font-size:15px">${esc(p.h)}</p><dl><dt>Métrica</dt><dd>${esc(p.m)}</dd><dt>Guardrail</dt><dd>${esc(p.g)}</dd><dt>Diseño</dt><dd>${esc(p.d)}</dd><dt>Tamaño</dt><dd>${esc(p.n)}</dd></dl></div>`).join("");
-const G = [["1. Corregir cupón", [1,2], []], ["   Medir antes/después", [3,4], []], ["2. A/B barra de umbral", [3,4,5,6], []], ["3. Checklist · línea base", [], [3,4]], ["   Ola 1 (6 tiendas)", [5,6,7,8,9,10], []], ["   Ola 2 (6 tiendas)", [7,8,9,10], []], ["   Ola 3 (6 tiendas)", [9,10], []]];
+const G = [["1. Corregir cupón", [1,2], []], ["Antes/después", [3,4], []], ["2. A/B barra", [3,4,5,6], []], ["3. Checklist: base", [], [3,4]], ["   Ola 1 (6 tiendas)", [5,6,7,8,9,10], []], ["   Ola 2 (6 tiendas)", [7,8,9,10], []], ["   Ola 3 (6 tiendas)", [9,10], []]];
 document.getElementById("gantt").innerHTML = `<span></span>` + Array.from({length:10}, (_,i) => `<span class="h">S${i+1}</span>`).join("") + G.map(([l,on,pre]) => `<span class="lbl">${esc(l.trim())}</span>` + Array.from({length:10}, (_,i) => `<span class="g ${on.includes(i+1) ? "on" : pre.includes(i+1) ? "pre" : ""}"></span>`).join("")).join("");
 
 /* raul */
@@ -419,22 +427,23 @@ setTimeout(() => document.querySelectorAll("#mde i").forEach(i => i.style.width 
  const st = D.stores.slice().sort((a,b) => b.n - a.n || a.store.localeCompare(b.store));
  const wave = st.map((s,i) => ({s, w: i % 3}));
  const heads = ["Base (S3–4)","Ola 1 (S5–6)","Ola 2 (S7–8)","Ola 3 (S9–10)"];
+ document.getElementById("sw").setAttribute("aria-label", `Stepped-wedge: ${wave.length} tiendas en 3 olas de ${wave.length/3}; todas en control en la línea base, la ola 1 pasa a checklist en semanas 5–6, la ola 2 en 7–8 y la ola 3 en 9–10.`);
  document.getElementById("sw").innerHTML = `<span></span>` + heads.map(h => `<span class="h">${h}</span>`).join("") + wave.map(({s,w}) => `<span class="wl">${esc(s.store.replace(/^CH \d+ - /,""))}</span>` + [0,1,2,3].map(p => `<span class="cell ${p > w ? "on" : ""}" title="${p > w ? "Con checklist" : "Control"}"></span>`).join("")).join("");
 }
 const REQ = [["¿Se cobró envío? y monto del pedido","Detectar cada pedido ≥ S/60 que pagó envío","1"],["Código de cupón ingresado y resultado (aplicado o rechazado, con motivo)","Saber dónde falla la lógica del cupón","1"],["Variante de la barra asignada al usuario","Leer el A/B y chequear SRM","2"],["Ticket del cliente en los 60 días previos","CUPED para acortar el A/B","2"],["Reembolsos o reclamos por ítem faltante, con el ítem","Métrica principal del checklist","3"],["Tienda, fecha y hora de despacho","Asignar olas y modelar el efecto de la tienda","3"],["order_id en cada respuesta CSAT","Unir encuesta y pedido para usar el CSAT como guardrail","Todos"]];
 document.getElementById("dataReq").innerHTML = REQ.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="n">${esc(r[2])}</td></tr>`).join("");
 
-document.getElementById("method").textContent = `Fuente: carpeta de Google Drive “Noviembre/Chilis” (5 exportaciones CSAT, una por puntaje). Las exportaciones traen respuestas desde el 1 de octubre; este reporte usa octubre y noviembre de 2026 (${A.summary.n} respuestas) y excluye 2 respuestas de diciembre. CSAT = % de respuestas 4–5★ sobre quienes respondieron, no sobre todos los pedidos. Rangos con intervalo de Wilson al 95%; comparaciones con prueba z de dos proporciones. Los temas se codificaron con reglas de palabras clave y revisión manual. Los tamaños de muestra usan supuestos declarados y deben recalcularse con datos reales. Se ocultó un DNI que aparecía en un comentario.`;
+document.getElementById("method").textContent = `Fuente: carpeta de Google Drive “Noviembre/Chilis” (5 exportaciones CSAT, una por puntaje). Las exportaciones traen respuestas desde el 1 de octubre; este reporte usa octubre y noviembre de 2026 (${A.summary.n} respuestas) y excluye 2 respuestas de diciembre. CSAT = % de respuestas 4–5★ sobre quienes respondieron, no sobre todos los pedidos. Rangos con intervalo de Wilson al 95%; comparaciones con prueba z de dos proporciones. Las exportaciones cortan los comentarios a 100 caracteres (${D.rows.filter(r => r[4] && r[4].length === 100).length} llegan al límite; se marcan con “…”). Los temas se codificaron con reglas de palabras clave y revisión manual. Los tamaños de muestra usan supuestos declarados y deben recalcularse con datos reales. Se ocultó un DNI que aparecía en un comentario.`;
 document.getElementById("rules").innerHTML = Object.values(D.rules).map(v => `<li>${esc(v)}</li>`).join("");
 
 function setPer(p, animate, focus){
- per = p; const T = Pd().themes; if (!T.items.find(t => t.key === theme)) theme = T.items[0].key;
+ per = p; const T = Pd().themes; if (!T.items.find(t => t.key === theme)) { if (qf === "theme") fellBack = SHORT[theme]; theme = T.items[0].key; }
  renderSeg(); renderKpis(); renderThemes(); drawDots(animate); renderQuotes();
  if (focus) document.getElementById("per-" + p).focus();
 }
 const seg = document.getElementById("seg");
 seg.addEventListener("click", e => { const b = e.target.closest("button"); if (b && b.dataset.p !== per) setPer(b.dataset.p, true, true); });
-seg.addEventListener("keydown", e => { const ks = Object.keys(PER); if (!["ArrowRight","ArrowLeft"].includes(e.key)) return; e.preventDefault(); const i = ks.indexOf(per); setPer(ks[(i + (e.key === "ArrowRight" ? 1 : ks.length - 1)) % ks.length], true, true); });
+seg.addEventListener("keydown", e => { const ks = Object.keys(PER), i = ks.indexOf(per), L = ks.length; const j = {ArrowRight: (i+1)%L, ArrowDown: (i+1)%L, ArrowLeft: (i+L-1)%L, ArrowUp: (i+L-1)%L, Home: 0, End: L-1}[e.key]; if (j === undefined) return; e.preventDefault(); if (j !== i) setPer(ks[j], true, true); });
 document.getElementById("themes").addEventListener("click", e => { const t = e.target.closest(".th"); if (!t) return; theme = t.dataset.t; qf = "theme"; renderThemes(); recolor(); renderQuotes(); });
 document.getElementById("qchips").addEventListener("click", e => { const c = e.target.closest(".chip"); if (!c) return; qf = c.dataset.q; renderQuotes(); });
 setPer("all", true, false);

@@ -36,15 +36,17 @@ ITEMS = [("Bebidas", r"gaseosa|bebida|coca|inca|inka"), ("Salsas y cremas", r"sa
          ("Papas y chips", r"papa|chips"), ("Cubiertos", r"cubierto"),
          ("Parte del plato", r"hamburguesa|tacos|alitas|alistas|carne")]
 inc = [r for r in CH if r["score"] <= 3 and "incompleto" in r["themes"]]
-out["missing"] = dict(base=len(inc), items=[dict(label=l, n=sum(bool(re.search(p, norm(r["comment"]))) for r in inc)) for l, p in ITEMS])
-out["missing"]["unspecified"] = sum(1 for r in inc if not any(re.search(p, norm(r["comment"])) for _, p in ITEMS))
+NOT_MISSING = r"gaseosa deteriorada|cremas derramadas|solo la salsa"  # items that did arrive (damaged/spilled/only part)
+mt = lambda r: re.sub(NOT_MISSING, "", norm(r["comment"]))
+out["missing"] = dict(base=len(inc), items=[dict(label=l, n=sum(bool(re.search(p, mt(r))) for r in inc)) for l, p in ITEMS])
+out["missing"]["unspecified"] = sum(1 for r in inc if not any(re.search(p, mt(r)) for _, p in ITEMS))
 
 # Free-delivery promo: every comment, any score
 FD = r"60|delivery gratis|descuento de delivery|descuento delivery|chfree|evitar el delivery|descontar el delivery|cupo de descuento|cupon de delivery|faltaba 4|pase el monto"
 fd = [r for r in CH if r["comment"] and re.search(FD, norm(r["comment"]))]
 AMT = [  # (regex over normalized comment, kind, value) -> amounts customers cite
     (r"consumi (\d{2,3}) soles", "exact"), (r"pedido es de (\d{2,3})", "exact"), (r"compre (\d{2,3})", "exact"),
-    (r"superior a (\d{2,3}) soles", "min"), (r"pedido era mas de (\d{2,3}) soles", "min"), (r"compra mas de (\d{2,3}),", "min"),
+    (r"superior a (\d{2,3}) soles", "min"), (r"pedido era mas de (\d{2,3}) soles", "min"),
 ]
 cites = []
 for r in fd:
@@ -53,7 +55,8 @@ for r in fd:
         m = re.search(pat, t)
         if m: hit = (kind, int(m.group(1))); break
     if not hit and re.search(r"faltaba 4 soles", t): hit = ("min", 60)
-    if not hit and re.search(r"pase el monto|mas de 60 soles no cobran", t): hit = ("min", 60)
+    if not hit and re.search(r"pase el monto", t): hit = ("min", 60)
+    if r["score"] >= 4: hit = None  # 4-5 stars: does not say the fee was charged
     cites.append(dict(score=r["score"], month=r["month"], text=r["comment"], kind=hit[0] if hit else None, value=hit[1] if hit else None))
 out["promo"] = dict(n=len(fd), by_score=[sum(1 for r in fd if r["score"] == s) for s in range(1, 6)], cites=cites,
                     oct=sum(1 for r in fd if r["month"] == 10), nov=sum(1 for r in fd if r["month"] == 11),
@@ -88,11 +91,13 @@ p = out["periods"]["all"]["summary"]["csat"]
 out["mde"] = [dict(label=l, n=nn, mde=2.8*math.sqrt(2*p*(1-p)/(nn/2))) for l, nn in
               (("1 mes (nov)", nv["n"]), ("2 meses (oct–nov)", len(CH)), ("Con 400 respuestas", 400), ("Con 1.000 respuestas", 1000))]
 
-out["rows"] = [[r["month"], r["score"], r["store"], r["date"], r["comment"], r["themes"]] for r in CH]
+out["rows"] = [[r["month"], r["score"], r["store"], r["date"], r["comment"], r["themes"], bool(r["comment"] and re.search(FD, norm(r["comment"])))] for r in CH]
+out["promo"]["last"] = max(r["date"] for r in fd if r["score"] <= 3)
 out["rules"] = {
     "promo": "Comentario (cualquier puntaje) que menciona S/60, delivery gratis, descuento o cupón de delivery, CHFREE, 'faltaba 4 soles' o 'pasé el monto'",
-    "amounts": "Montos citados: 'consumí N soles', 'pedido es de N', 'compré N' = exacto; 'superior a N', 'era más de N', 'compra más de N' = mínimo; 'faltaba 4 soles, completé', 'pasé el monto' y 'más de 60 soles no cobran… me lo cobraron' = al menos S/60",
-    "missing": "Sobre comentarios 1–3★ con tema incompleto: bebidas (gaseosa, bebida, coca, inca), salsas y cremas, papas y chips, cubiertos, parte del plato (hamburguesa, tacos, alitas, carne)",
+    "amounts": "Montos citados, solo en quejas 1–3★: 'consumí N soles', 'pedido es de N', 'compré N' = exacto; 'superior a N', 'era más de N' = mínimo; 'faltaba 4 soles, completé' y 'pasé el monto' = al menos S/60. No cuentan 'compra más de 60' ni 'más de 60 no cobran' (citan la regla, no su pedido)",
+    "missing": "Sobre comentarios 1–3★ con tema incompleto: bebidas (gaseosa, bebida, coca, inca), salsas y cremas, papas y chips, cubiertos, parte del plato (hamburguesa, tacos, alitas, carne). No cuentan ítems que sí llegaron: 'gaseosa deteriorada', 'cremas derramadas', 'solo la salsa'",
+    "union": "Titular: comentarios 1–3★ con tema incompleto o que mencionan la promo de delivery gratis (misma regla que la promo)",
 }
 (ROOT/"data"/"chilis-data.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
 A = out["periods"]["all"]["summary"]
