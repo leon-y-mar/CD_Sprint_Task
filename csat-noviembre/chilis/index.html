@@ -119,7 +119,7 @@ details{margin-top:10px}
 summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 footer{font-size:14px;color:var(--mute)}
 @media(max-width:900px){.top,.grid2{grid-template-columns:minmax(0,1fr)}.plan{grid-template-columns:minmax(0,1fr)}.rig{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.fig{min-height:300px}.th{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.2em;font-size:14px}.fr{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3.2em 2em}table{font-size:13px}th,td{padding:6px 4px}.kpi{padding:12px}.gantt{grid-template-columns:minmax(0,6.2em) repeat(10,minmax(0,1fr));font-size:11px;min-width:0;gap:2px}.gantt .lbl{font-size:12px;overflow-wrap:anywhere;line-height:1.2}.gantt .g{height:22px}.sw{grid-template-columns:minmax(0,8em) repeat(4,minmax(0,1fr))}.mr{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3.6em}.row{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.2em}}
+@media(max-width:600px){.fig{min-height:300px}.th{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.2em;font-size:14px}.fr{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3.2em 2em}.fr .mid{display:none}table{font-size:13px}th,td{padding:6px 4px}.kpi{padding:12px}.gantt{grid-template-columns:minmax(0,6.2em) repeat(10,minmax(0,1fr));font-size:11px;min-width:0;gap:2px}.gantt .lbl{font-size:12px;overflow-wrap:anywhere;line-height:1.2}.gantt .g{height:22px}.sw{grid-template-columns:minmax(0,8em) repeat(4,minmax(0,1fr))}.mr{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3.6em}.row{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.2em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -163,7 +163,7 @@ footer{font-size:14px;color:var(--mute)}
 </section>
 
 <section class="band" id="porque" style="padding-top:0">
- <div class="wrap grid2">
+ <div class="wrap grid2" style="align-items:start">
   <div class="card">
    <h2>Por qué fallan los pedidos</h2>
    <p class="note" id="whyNote"></p>
@@ -295,7 +295,7 @@ function renderKpis(){
   `<div class="kpi"><b class="num">${pct(S.csat)}</b><span>CSAT <span class="nw">(4–5★)</span>, ${S.n} respuestas<br>${cmp}</span></div>`,
   `<div class="kpi"><b class="num hot">${pct(S.ones)}</b><span>pusieron 1★<br>${per === "all" ? `${S.dist[0]} de ${S.n} respuestas` : `${S.dist[0]} de ${S.n}`}</span></div>`,
   `<div class="kpi"><b class="num">${pct(u.s)}</b><span>de las quejas con comentario son faltantes o la promo de delivery<br>${u.u} de ${u.n}</span></div>`,
-  `<div class="kpi"><b class="num">${fdNeg(per)}</b><span>quejas (1–3★) por la promo de delivery gratis<br>${per === "all" ? `${fdNeg("oct")} en octubre, ${fdNeg("nov")} en noviembre` : per === "oct" ? `noviembre: ${fdNeg("nov")}` : `octubre: ${fdNeg("oct")}`}</span></div>`
+  `<div class="kpi"><b class="num">${fdNeg(per)}</b><span>quejas (1–3★) por la promo de delivery gratis<br>${per === "all" ? `${fdNeg("oct")} en octubre, ${fdNeg("nov")} en noviembre` : per === "oct" ? `${fdNeg("nov")} en noviembre, para comparar` : `${fdNeg("oct")} en octubre, para comparar`}</span></div>`
  ].join("");
  document.getElementById("dotsTitle").textContent = `${S.n} respuestas · ${PER[per].toLowerCase()}`;
 }
@@ -387,7 +387,7 @@ document.getElementById("quotes").addEventListener("scroll", fade, {passive:true
  const avg = A.summary.csat, overlap = st.filter(s => s.lo <= avg && s.hi >= avg).length;
  const out = st.filter(s => s.lo > avg || s.hi < avg);
  document.getElementById("storeNote").textContent = `Tiendas con 5 o más respuestas en octubre y noviembre. La línea punteada es el CSAT de la marca (${pct(avg)}); ${overlap} de ${st.length} rangos la cruzan. ${out.map(s => `Solo ${s.store.replace(/^CH \d+ - /,"").toLowerCase().replace(/\b\w/g, c => c.toUpperCase())} (${s.k} de ${s.n}) queda ${s.lo > avg ? "por encima" : "por debajo"}`).join("; ")}, pero con tan pocas respuestas y ${st.length} comparaciones puede ser azar. Las ${rest.length} restantes tienen menos de 5 respuestas (${rest.filter(s => s.region === "Provincia").length} de ellas en provincia).`;
- document.getElementById("forest").innerHTML = `<div class="fr note" aria-hidden="true"><span>Tienda</span><span style="display:flex;justify-content:space-between"><span>0%</span><span>50%</span><span>100%</span></span><span class="r">CSAT</span><span class="r">n</span></div>` + st.map(s => `<div class="fr"><span>${esc(s.store.replace(/^CH \d+ - /,""))}</span><span class="ax"><span class="ref" style="left:${avg*100}%"></span><span class="ci" style="left:${s.lo*100}%;width:${(s.hi-s.lo)*100}%"></span><span class="pt" style="left:${s.csat*100}%"></span></span><span class="r num">${pct(s.csat)}</span><span class="r num note">${s.n}</span></div>`).join("");
+ document.getElementById("forest").innerHTML = `<div class="fr note" aria-hidden="true"><span>Tienda</span><span style="display:flex;justify-content:space-between"><span>0%</span><span class="mid">50%</span><span>100%</span></span><span class="r">CSAT</span><span class="r">n</span></div>` + st.map(s => `<div class="fr"><span>${esc(s.store.replace(/^CH \d+ - /,""))}</span><span class="ax"><span class="ref" style="left:${avg*100}%"></span><span class="ci" style="left:${s.lo*100}%;width:${(s.hi-s.lo)*100}%"></span><span class="pt" style="left:${s.csat*100}%"></span></span><span class="r num">${pct(s.csat)}</span><span class="r num note">${s.n}</span></div>`).join("");
 }
 const tsvg = document.getElementById("trend");
 function drawTrend(){
@@ -415,7 +415,7 @@ const PLAN = [
  {t:"Checklist de acompañamientos al cerrar la bolsa", w:"Semanas 3–10", h:"Confirmar bebidas, salsas, papas y cubiertos antes de entregar al rider reduce los faltantes a la mitad.", m:"Reembolsos por ítem faltante cada 100 pedidos", g:"Tiempo de despacho", d:"Stepped-wedge: 3 olas de 6 tiendas", n:`≈ ${int(twoP(.03,.015))} pedidos por grupo para pasar de 3% a 1,5% (base supuesta), × efecto de diseño`}
 ];
 document.getElementById("planCards").innerHTML = PLAN.map((p,i) => `<div class="card" style="background:var(--bg)"><span class="k">${i+1}</span><h3>${esc(p.t)}</h3><p class="note" style="margin:0">${esc(p.w)}</p><p style="margin-top:10px;font-size:15px">${esc(p.h)}</p><dl><dt>Métrica</dt><dd>${esc(p.m)}</dd><dt>Guardrail</dt><dd>${esc(p.g)}</dd><dt>Diseño</dt><dd>${esc(p.d)}</dd><dt>Tamaño</dt><dd>${esc(p.n)}</dd></dl></div>`).join("");
-const G = [["1. Corregir cupón", [1,2], []], ["Antes/después", [3,4], []], ["2. A/B barra", [3,4,5,6], []], ["3. Checklist: base", [], [3,4]], ["   Ola 1 (6 tiendas)", [5,6,7,8,9,10], []], ["   Ola 2 (6 tiendas)", [7,8,9,10], []], ["   Ola 3 (6 tiendas)", [9,10], []]];
+const G = [["1. Corregir cupón", [1,2], []], ["Antes / después", [3,4], []], ["2. A/B barra", [3,4,5,6], []], ["3. Checklist: base", [], [3,4]], ["   Ola 1 (6 tiendas)", [5,6,7,8,9,10], []], ["   Ola 2 (6 tiendas)", [7,8,9,10], []], ["   Ola 3 (6 tiendas)", [9,10], []]];
 document.getElementById("gantt").innerHTML = `<span></span>` + Array.from({length:10}, (_,i) => `<span class="h">S${i+1}</span>`).join("") + G.map(([l,on,pre]) => `<span class="lbl">${esc(l.trim())}</span>` + Array.from({length:10}, (_,i) => `<span class="g ${on.includes(i+1) ? "on" : pre.includes(i+1) ? "pre" : ""}"></span>`).join("")).join("");
 
 /* raul */
